@@ -616,6 +616,7 @@ p { margin: 0; }
 .hero { padding-bottom: clamp(36px, 4.4vw, 60px); }
 
 /* --- Buscador del inicio --- */
+.finder-search-bar { position: relative; }
 .finder-search-input::-webkit-search-cancel-button,
 .finder-search-input::-webkit-search-decoration { -webkit-appearance: none; appearance: none; }
 .finder-search-input::placeholder { color: rgba(211, 218, 214, 0.82); }
