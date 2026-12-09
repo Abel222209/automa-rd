@@ -17,13 +17,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (menuToggle && mobileDrawer) {
-    menuToggle.addEventListener('click', () => {
-      const isOpen = mobileDrawer.classList.toggle('open');
-      menuToggle.setAttribute('aria-expanded', String(isOpen));
-    });
-    mobileDrawer.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => { mobileDrawer.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); });
-    });
+    const setMenu = (open) => {
+      mobileDrawer.classList.toggle('open', open);
+      menuToggle.setAttribute('aria-expanded', String(open));
+      menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+    };
+    menuToggle.addEventListener('click', () => setMenu(!mobileDrawer.classList.contains('open')));
+    mobileDrawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
   }
 
   const faqItems = document.querySelectorAll('.faq-item');
