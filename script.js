@@ -1,0 +1,394 @@
+document.addEventListener('DOMContentLoaded', () => {
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hasGsap = typeof window.gsap !== 'undefined';
+  const header = document.querySelector('.site-header');
+  const progress = document.getElementById('scroll-progress');
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) header.classList.toggle('scrolled', y > 24);
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = max > 0 ? `${Math.min(100, (y / max) * 100)}%` : '0%';
+    }
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const menuToggle = document.getElementById('menu-toggle');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  if (menuToggle && mobileDrawer) {
+    menuToggle.addEventListener('click', () => {
+      const isOpen = mobileDrawer.classList.toggle('open');
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+    });
+    mobileDrawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => { mobileDrawer.classList.remove('open'); menuToggle.setAttribute('aria-expanded', 'false'); });
+    });
+  }
+
+  const faqItems = document.querySelectorAll('.faq-item');
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector('.faq-trigger');
+    if (!trigger) return;
+    trigger.addEventListener('click', () => {
+      const isOpen = item.getAttribute('data-open') === 'true';
+      faqItems.forEach((other) => { other.setAttribute('data-open', 'false'); const b = other.querySelector('.faq-trigger'); if (b) b.setAttribute('aria-expanded', 'false'); });
+      if (!isOpen) { item.setAttribute('data-open', 'true'); trigger.setAttribute('aria-expanded', 'true'); }
+    });
+  });
+
+  const contactForm = document.getElementById('contact-form');
+  if (contactForm) {
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const g = (id) => (document.getElementById(id)?.value || '').trim();
+      const pageTitle = (document.body.dataset.pageTitle || '').trim();
+      const lines = ['Hola Automatiza RD, quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.', pageTitle ? `Página consultada: ${pageTitle}` : '', `Nombre: ${g('f-nombre')}`, `Empresa: ${g('f-empresa')}`, `WhatsApp: ${g('f-whatsapp')}`, `Proceso a automatizar: ${g('f-proceso')}`].filter(Boolean);
+      window.open(`https://wa.me/18498028229?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const animateCounter = (el) => {
+    if (el.dataset.counted) return;
+    el.dataset.counted = 'true';
+    const target = parseInt(el.dataset.count || '0', 10), prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '', start = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - start) / 850);
+      el.textContent = `${prefix}${Math.round(target * (1 - Math.pow(1 - t, 3)))}${suffix}`;
+      if (t < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+  if (hasGsap && !reducedMotion && typeof window.ScrollTrigger !== 'undefined') {
+    window.gsap.registerPlugin(window.ScrollTrigger);
+    revealEls.forEach((el) => {
+      window.gsap.fromTo(el, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: () => el.classList.add('is-visible') } });
+    });
+    document.querySelectorAll('[data-count]').forEach((el) => window.ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => animateCounter(el) }));
+  } else if ('IntersectionObserver' in window) {
+    const revObs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { entry.target.classList.add('is-visible'); revObs.unobserve(entry.target); } }); }, { threshold: 0.08, rootMargin: '0px 0px -24px 0px' });
+    revealEls.forEach((el) => revObs.observe(el));
+    const cntObs = new IntersectionObserver((entries) => { entries.forEach((entry) => { if (entry.isIntersecting) { animateCounter(entry.target); cntObs.unobserve(entry.target); } }); }, { threshold: 0.3 });
+    document.querySelectorAll('[data-count]').forEach((el) => cntObs.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('is-visible'));
+    document.querySelectorAll('[data-count]').forEach(animateCounter);
+  }
+
+  const finderSolutions = {
+    whatsapp: { label: 'WhatsApp Business + IA', title: 'Agente de IA para WhatsApp y pedidos a despacho', desc: 'Automatizamos respuestas 24/7, captura de pedidos por WhatsApp directo a tu pantalla de despacho, calificación de clientes y derivación al equipo humano.', simHref: '#inicio', simLabel: 'Ver simulador WhatsApp', pageHref: '/chatbot-whatsapp-empresas-rd/', pageLabel: 'Ver guía Chatbot WhatsApp' },
+    inventario: { label: 'Control de inventario con IA', title: 'Inventario actualizado con alertas y fechas de alta demanda', desc: 'Control continuo de entradas y salidas, alertas cuando baja el stock y recomendación de cuándo comprar según las fechas específicas de alta demanda.', simHref: '#sim-inventario', simLabel: 'Ver simulador Inventario', pageHref: '/automatizacion-de-procesos-rd/', pageLabel: 'Ver guía de procesos' },
+    cobranzas: { label: 'Cobranzas y facturación', title: 'Cobros y recordatorios automáticos por WhatsApp', desc: 'Envío ordenado de facturas, recordatorios amables por WhatsApp antes y después del vencimiento, pausa automática al pagar o responder y escalamiento humano.', simHref: '#sim-cobranzas', simLabel: 'Ver simulador Cobranzas', pageHref: '/cobros-recordatorios-whatsapp/', pageLabel: 'Ver página Cobros WhatsApp' },
+    citas: { label: 'Control de citas (cualquier sector)', title: 'Agenda y recordatorios por WhatsApp sin citas perdidas', desc: 'Reserva de citas 24/7 por WhatsApp, recordatorios 48h/24h/2h con Confirmar o Reprogramar y lista de espera para clínicas, dentistas o cualquier sector económico.', simHref: '#sim-clinica', simLabel: 'Ver simulador Citas', pageHref: '/citas-clinicas-dentistas-whatsapp/', pageLabel: 'Ver página Citas Clínicas' },
+    crm: { label: 'CRM a medida para pymes', title: 'CRM adaptado a tu negocio y conectado a WhatsApp', desc: 'Cada lead de WhatsApp, web o anuncios se registra sin duplicados, se asigna al vendedor y dispara recordatorios de seguimiento comercial.', simHref: '#sim-crm', simLabel: 'Ver simulador CRM', pageHref: '/crm-whatsapp-pymes-rd/', pageLabel: 'Ver página CRM WhatsApp' },
+    llamadas: { label: 'Call center con IA y voz', title: 'Agentes de voz que contestan todas las llamadas', desc: 'Atención telefónica inmediata para responder consultas, tomar pedidos o agendar citas y transferir a un asesor humano solo lo necesario.', simHref: '#sim-voz', simLabel: 'Ver simulador Llamadas', pageHref: '/automatizacion-restaurantes-pedidos-whatsapp/', pageLabel: 'Ver caso Restaurante y Voz' },
+    marketplace: { label: 'Tienda online y pasarela', title: 'Marketplace propio con pasarela de pago integrada', desc: 'Tu catálogo en línea recibiendo pedidos 24/7, cobrando con tarjeta de forma segura y confirmando pedidos directo a inventario y despacho.', simHref: '#sim-marketplace', simLabel: 'Ver simulador Marketplace', pageHref: '/automatizacion-de-procesos-rd/', pageLabel: 'Ver catálogo completo' },
+    dealer: { label: 'Dealers y venta de vehículos', title: 'CRM para dealers, depuración y financiamiento a bancos', desc: 'Captamos y depuramos interesados (compra, venta o parte de pago), enviamos expedientes a los bancos, agendamos test drive y llevamos inventario vivo.', simHref: '#sim-dealer', simLabel: 'Ver simulador Dealer', pageHref: '/crm-whatsapp-pymes-rd/', pageLabel: 'Ver página CRM y Dealers' },
+    restaurante: { label: 'Restaurantes y entregas', title: 'Agente de voz y pedidos por WhatsApp para restaurantes', desc: 'Atiende llamadas y mensajes de pedidos al instante, pasa la orden a cocina/despacho y permite pago en línea o en efectivo contra entrega.', simHref: '#metricas', simLabel: 'Ver caso real Restaurante', pageHref: '/automatizacion-restaurantes-pedidos-whatsapp/', pageLabel: 'Ver página Restaurantes' },
+    seo: { label: 'SEO + Posicionamiento en IA', title: 'Posicionamiento en Google y para inteligencias artificiales', desc: 'Estructuramos tu web para subir en Google y para que cuando alguien pregunte a una IA por tu servicio, encuentre y recomiende tu empresa.', simHref: '#sim-seo', simLabel: 'Ver simulador SEO' },
+    ialocal: { label: 'Nuestro laboratorio · IA local', title: 'Inteligencia artificial local sin pagar ChatGPT, OpenAI ni Claude', desc: 'Procesamos tus automatizaciones e IA dentro de nuestro laboratorio propio, manteniendo tus datos privados y bajo tu control sin APIs externas.', simHref: '#ia-local', simLabel: 'Ver simulador IA Local', keywords: 'ia local laboratorio data center privacidad sin pagar chatgpt openai claude anthropic nube servidor' },
+    neuromarketing: { label: 'Neuromarketing en punto de venta', title: 'Estudio de comportamiento del cliente en tienda (cámaras y pasillos)', desc: 'Monitoreo de pasillos con cámaras para analizar en qué zonas pasan más tiempo los clientes, qué recorridos hacen y cuánto duran frente a cada exhibición de productos en supermercados y comercios de alto tráfico.', simHref: '#sim-neuromarketing', simLabel: 'Ver mapa de calor demo', keywords: 'supermercado supermercados camaras neuromarketing comportamiento del cliente pasillos estudio de mercado exhibicion retail tienda mapa de calor zonas trafico' }
+  };
+  const solutionKeywords = {
+    whatsapp: 'whatsapp chat mensajes pedidos despacho bot chatbot atencion cliente responder',
+    inventario: 'inventario stock productos almacen compras reposicion reabastecimiento alta demanda entradas salidas',
+    cobranzas: 'cobranzas cobros facturas facturacion pagos vencidas recordatorios cuentas por cobrar contabilidad',
+    citas: 'citas agenda calendario clinica clinicas dentista dentistas medico consultorio recordatorios peluqueria barbero',
+    crm: 'crm leads prospectos clientes seguimiento ventas embudo integracion sistemas excel correo',
+    llamadas: 'llamadas telefono voz call center recepcion contestar agente de voz',
+    marketplace: 'marketplace tienda online ecommerce pasarela de pago carrito ventas internet tarjeta',
+    dealer: 'dealer dealers vehiculos carros autos concesionario financiamiento bancos test drive parte de pago',
+    restaurante: 'restaurante restaurantes comida delivery pedidos llamadas cocina efectivo contra entrega hoteleria',
+    seo: 'seo google posicionamiento buscadores web visibilidad trafico organico inteligencias artificiales'
+  };
+  Object.keys(solutionKeywords).forEach((k) => { if (finderSolutions[k]) finderSolutions[k].keywords = solutionKeywords[k]; });
+  const finderPrompts = ['¿Quieres automatizar tus cobranzas por WhatsApp?', '¿Perdiste una llamada de un cliente en hora pico?', '¿Necesitas pasar pedidos de WhatsApp directo a despacho?', '¿Quieres alertas de inventario antes de quedarte sin stock?', '¿Buscas un CRM a medida para tus vendedores?'];
+  const promptTextEl = document.getElementById('finder-prompt-text');
+  let promptIdx = 0;
+  if (promptTextEl) {
+    setInterval(() => {
+      promptIdx = (promptIdx + 1) % finderPrompts.length;
+      if (hasGsap && !reducedMotion) {
+        window.gsap.to(promptTextEl, { opacity: 0, y: -6, duration: 0.24, onComplete: () => { promptTextEl.textContent = finderPrompts[promptIdx]; window.gsap.fromTo(promptTextEl, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }); } });
+      } else { promptTextEl.textContent = finderPrompts[promptIdx]; }
+    }, 3400);
+  }
+  const marqueeTrack = document.getElementById('finder-marquee-track');
+  if (marqueeTrack && hasGsap && !reducedMotion) window.gsap.to(marqueeTrack, { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
+
+  const finderChips = document.querySelectorAll('.finder-chip');
+  function selectFinderSolution(key) {
+    const sol = finderSolutions[key];
+    if (!sol) return;
+    finderChips.forEach((chip) => { const a = chip.dataset.solution === key; chip.classList.toggle('active', a); chip.setAttribute('aria-pressed', String(a)); });
+    const box = document.getElementById('finder-result');
+    if (box && hasGsap && !reducedMotion) window.gsap.fromTo(box, { opacity: 0.35, y: 8 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' });
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('finder-res-kicker', `SOLUCIÓN RECOMENDADA · ${sol.label.toUpperCase()}`);
+    set('finder-res-title', sol.title);
+    set('finder-res-desc', sol.desc);
+    const simLink = document.getElementById('finder-res-sim');
+    if (simLink) { simLink.href = sol.simHref; simLink.textContent = sol.simLabel; }
+    const pageLink = document.getElementById('finder-res-page');
+    if (pageLink) { pageLink.href = sol.pageHref || '/automatizacion-de-procesos-rd/'; pageLink.textContent = sol.pageLabel || 'Ver guía de servicios'; }
+    const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.`;
+    const waBtn = document.getElementById('finder-res-wa');
+    if (waBtn) waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(waMsg)}`;
+    const mailSub = `Solicitud de visita y levantamiento — ${sol.label} (Automatiza RD)`;
+    const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero agendar una visita para hacer el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
+    const mailBtn = document.getElementById('finder-res-mail');
+    if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
+  }
+  finderChips.forEach((chip) => chip.addEventListener('click', () => {
+    if (finderSearch) { finderSearch.value = ''; finderClear?.classList.remove('show'); finderChips.forEach((c) => c.classList.remove('is-hidden')); finderMatchCount?.classList.remove('show'); }
+    selectFinderSolution(chip.dataset.solution);
+  }));
+  if (finderChips.length) selectFinderSolution('whatsapp');
+
+  const finderSearch = document.getElementById('finder-search');
+  const finderClear = document.getElementById('finder-search-clear');
+  const finderMatchCount = document.getElementById('finder-match-count');
+  const norm = (s) => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+  function showNoMatchState(rawQuery) {
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('finder-res-kicker', 'EVALUACIÓN PERSONALIZADA');
+    set('finder-res-title', 'No encontramos ese servicio exacto en la lista');
+    set('finder-res-desc', `No encontramos ese servicio exacto para «${rawQuery}», escríbenos por WhatsApp o correo y lo evaluamos para ti.`);
+    const simLink = document.getElementById('finder-res-sim'); if (simLink) { simLink.href = '#contacto'; simLink.textContent = 'Ir al formulario de contacto'; }
+    const pageLink = document.getElementById('finder-res-page'); if (pageLink) { pageLink.href = '/automatizacion-de-procesos-rd/'; pageLink.textContent = 'Explorar guía completa'; }
+    const waBtn = document.getElementById('finder-res-wa'); if (waBtn) waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`)}`;
+    const mailBtn = document.getElementById('finder-res-mail'); if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(`Consulta personalizada: ${rawQuery} — Automatiza RD`)}&body=${encodeURIComponent(`Hola Automatiza RD,\n\nBusqué «${rawQuery}» en su sitio web y me gustaría que evaluemos cómo pueden ayudarnos.\n\nNombre:\nEmpresa:\nWhatsApp:`)}`;
+  }
+  function filterFinderByText(raw) {
+    const q = norm(raw).trim();
+    finderClear?.classList.toggle('show', q.length > 0);
+    if (!q) { finderChips.forEach((c) => c.classList.remove('is-hidden')); finderMatchCount?.classList.remove('show'); selectFinderSolution('whatsapp'); return; }
+    const tokens = q.split(/\s+/).filter(Boolean), matchedKeys = [];
+    finderChips.forEach((chip) => {
+      const key = chip.dataset.solution, sol = finderSolutions[key];
+      const hay = norm(`${chip.textContent} ${sol.label} ${sol.title} ${sol.desc} ${sol.keywords || ''}`);
+      const ok = tokens.every((tok) => hay.includes(tok));
+      chip.classList.toggle('is-hidden', !ok);
+      if (ok) matchedKeys.push(key);
+    });
+    if (finderMatchCount) { finderMatchCount.classList.add('show'); finderMatchCount.textContent = matchedKeys.length ? `${matchedKeys.length} ${matchedKeys.length === 1 ? 'solución encontrada' : 'soluciones encontradas'} para «${raw.trim()}»` : `0 coincidencias exactas para «${raw.trim()}»`; }
+    if (matchedKeys.length > 0) selectFinderSolution(matchedKeys[0]);
+    else { finderChips.forEach((c) => c.classList.remove('active')); showNoMatchState(raw.trim()); }
+  }
+  finderSearch?.addEventListener('input', (e) => filterFinderByText(e.target.value));
+  finderClear?.addEventListener('click', () => { if (finderSearch) { finderSearch.value = ''; finderSearch.focus(); } filterFinderByText(''); });
+
+  const servicesGrid = document.getElementById('services-grid');
+  const toggleServicesBtn = document.getElementById('btn-toggle-services');
+  if (servicesGrid && toggleServicesBtn) {
+    toggleServicesBtn.addEventListener('click', () => {
+      const expanded = servicesGrid.classList.toggle('show-all');
+      toggleServicesBtn.setAttribute('aria-expanded', String(expanded));
+      toggleServicesBtn.textContent = expanded ? 'Mostrar solo los servicios destacados' : 'Ver todos los servicios (13)';
+    });
+  }
+
+  const heatZonesData = {
+    entrada: { name: 'Entrada y bienvenida', time: '0 min 35 s (demo)', level: 'Atención media', note: 'Zona de transición rápida donde el cliente orienta su recorrido inicial.' },
+    pasillo: { name: 'Pasillo central', time: '2 min 40 s (demo)', level: 'Atención alta', note: 'Alto flujo de paso y paradas frecuentes frente a cabeceras de góndola.' },
+    exhibicion: { name: 'Área de exhibición de productos', time: '3 min 15 s (demo)', level: 'Atención muy alta', note: 'Zona clave donde el monitoreo permite medir qué exhibiciones detienen al comprador.' },
+    carnes: { name: 'Área de carnes', time: '2 min 10 s (demo)', level: 'Atención alta', note: 'Permanencia sostenida mientras el cliente compara cortes y espera despacho.' },
+    lacteos: { name: 'Lácteos y refrigerados', time: '1 min 55 s (demo)', level: 'Atención media-alta', note: 'Recorrido habitual de compra recurrente con paradas breves.' },
+    caja: { name: 'Zona de caja y salida', time: '2 min 25 s (demo)', level: 'Atención media', note: 'Útil para evaluar tiempos de espera en fila y exhibición de impulso.' }
+  };
+  const heatButtons = document.querySelectorAll('.heat-zone');
+  function selectHeatZone(key) {
+    const z = heatZonesData[key]; if (!z) return;
+    heatButtons.forEach((b) => { const a = b.dataset.zone === key; b.classList.toggle('active', a); b.setAttribute('aria-pressed', String(a)); });
+    const out = document.getElementById('sim-heat-readout'), bdg = document.getElementById('sim-heat-badge');
+    if (out) out.innerHTML = `<strong>${z.name}</strong> &middot; Tiempo promedio: <strong>${z.time}</strong> &middot; ${z.level}<br>${z.note}`;
+    if (bdg) { bdg.textContent = z.level; bdg.classList.add('ok'); }
+  }
+  heatButtons.forEach((b) => b.addEventListener('click', () => selectHeatZone(b.dataset.zone)));
+  document.getElementById('btn-reset-heat')?.addEventListener('click', () => selectHeatZone('exhibicion'));
+  if (heatButtons.length) selectHeatZone('exhibicion');
+
+  const waScenarios = [
+    { clientMsg: 'Buenas, envíenme 4 cajas de agua y 2 sacos de arroz para el local de Los Jardines.', agentMsg: 'Pedido capturado: 4 cajas de agua + 2 sacos de arroz. Confirmado y enviado a despacho.', orderId: 'PED-408', items: ['4x Caja de agua (24u)', '2x Saco de arroz 50 lb'], zone: 'Los Jardines, Santiago', total: 'Total calculado automáticamente' },
+    { clientMsg: 'Hola, necesito 6 galones de pintura blanca mate y 3 rodillos para entrega hoy.', agentMsg: 'Listo: 6 galones pintura mate + 3 rodillos. Ticket generado en despacho.', orderId: 'PED-409', items: ['6x Pintura blanca mate (gal)', '3x Rodillo profesional 9"'], zone: 'Villa Olga, Santiago', total: 'Total calculado automáticamente' }
+  ];
+  let waIdx = 0, waTimers = [];
+  function runWaDispatchSim() {
+    waTimers.forEach(clearTimeout); waTimers = [];
+    const sc = waScenarios[waIdx % waScenarios.length]; waIdx++;
+    const bC = document.getElementById('sim-wa-client'), bA = document.getElementById('sim-wa-agent'), tk = document.getElementById('sim-dispatch-ticket');
+    const idEl = document.getElementById('sim-dispatch-id'), itEl = document.getElementById('sim-dispatch-items'), zEl = document.getElementById('sim-dispatch-zone'), tEl = document.getElementById('sim-dispatch-total'), sb = document.getElementById('sim-dispatch-badge');
+    const steps = document.querySelectorAll('#sim-dispatch-steps .d-step');
+    if (!bC || !bA || !tk) return;
+    bC.classList.remove('show'); bA.classList.remove('show'); tk.classList.remove('show', 'ready'); steps.forEach((s) => s.classList.remove('active', 'done'));
+    if (sb) { sb.textContent = 'Esperando mensaje'; sb.classList.remove('ok'); }
+    waTimers.push(setTimeout(() => { bC.textContent = sc.clientMsg; bC.classList.add('show'); if (sb) sb.textContent = 'Agente leyendo...'; }, 220));
+    waTimers.push(setTimeout(() => { bA.textContent = sc.agentMsg; bA.classList.add('show'); if (idEl) idEl.textContent = sc.orderId; if (itEl) itEl.innerHTML = sc.items.map((i) => `<div class="dispatch-row"><span>${i}</span><strong>OK</strong></div>`).join(''); if (zEl) zEl.textContent = sc.zone; if (tEl) tEl.textContent = sc.total; tk.classList.add('show'); if (steps[0]) steps[0].classList.add('done'); if (steps[1]) steps[1].classList.add('active'); if (sb) sb.textContent = 'En preparación'; }, 1050));
+    waTimers.push(setTimeout(() => { tk.classList.add('ready'); if (steps[1]) { steps[1].classList.remove('active'); steps[1].classList.add('done'); } if (steps[2]) steps[2].classList.add('done'); if (sb) { sb.textContent = 'Listo para entregar'; sb.classList.add('ok'); } }, 2150));
+  }
+  document.getElementById('btn-sim-wa')?.addEventListener('click', runWaDispatchSim);
+  runWaDispatchSim();
+
+  let invLow = false;
+  function toggleInventorySim() {
+    invLow = !invLow;
+    const fill = document.getElementById('sim-inv-fill'), qty = document.getElementById('sim-inv-qty'), aR = document.getElementById('sim-inv-alert'), oR = document.getElementById('sim-inv-order'), bdg = document.getElementById('sim-inv-badge'), btn = document.getElementById('btn-sim-inv');
+    if (!fill) return;
+    fill.style.width = invLow ? '18%' : '78%'; fill.classList.toggle('low', invLow);
+    if (qty) qty.textContent = invLow ? '9 uds (mínimo: 20)' : '78 uds (mínimo: 20)';
+    aR?.classList.toggle('highlight', invLow); oR?.classList.toggle('success', invLow);
+    if (bdg) { bdg.textContent = invLow ? 'Reabastecimiento listo' : 'Stock saludable'; bdg.classList.toggle('ok', !invLow); }
+    if (btn) btn.textContent = invLow ? 'Restablecer stock' : 'Simular baja de stock';
+  }
+  document.getElementById('btn-sim-inv')?.addEventListener('click', toggleInventorySim);
+  setTimeout(toggleInventorySim, 1400);
+
+  let cobStep = 0;
+  function renderCobranzas() {
+    const r1 = document.getElementById('sim-cob-1'), r2 = document.getElementById('sim-cob-2'), p1 = document.getElementById('sim-cob-p1'), p2 = document.getElementById('sim-cob-p2'), bdg = document.getElementById('sim-cob-badge');
+    if (!r1 || !r2) return;
+    r1.classList.remove('highlight', 'paid'); r2.classList.remove('highlight', 'paid');
+    if (cobStep === 0) { p1.className = 'sim-pill alert'; p1.textContent = 'Vencida'; p2.className = 'sim-pill warn'; p2.textContent = 'Vence mañana'; bdg.textContent = 'Pendiente de cobro'; bdg.classList.remove('ok'); }
+    else if (cobStep === 1) { r1.classList.add('highlight'); r2.classList.add('highlight'); p1.className = 'sim-pill warn'; p1.textContent = 'Aviso WhatsApp enviado'; p2.className = 'sim-pill warn'; p2.textContent = 'Recordatorio enviado'; bdg.textContent = 'Recordatorios activos'; bdg.classList.remove('ok'); }
+    else { r1.classList.add('paid'); r2.classList.add('paid'); p1.className = 'sim-pill ok'; p1.textContent = 'Pago recibido'; p2.className = 'sim-pill ok'; p2.textContent = 'Confirmado'; bdg.textContent = 'Cobros conciliados'; bdg.classList.add('ok'); }
+  }
+  document.getElementById('btn-sim-cob')?.addEventListener('click', () => { cobStep = (cobStep + 1) % 3; renderCobranzas(); });
+  document.getElementById('btn-reset-cob')?.addEventListener('click', () => { cobStep = 0; renderCobranzas(); });
+  setTimeout(() => { cobStep = 1; renderCobranzas(); }, 1800);
+
+  let crmStage = 0;
+  function renderCrm() {
+    const rows = [1, 2, 3].map((n) => document.getElementById(`sim-crm-${n}`)), bdg = document.getElementById('sim-crm-badge');
+    rows.forEach((r, i) => { if (!r) return; r.classList.remove('highlight', 'success'); if (i < crmStage) r.classList.add('success'); if (i === crmStage) r.classList.add('highlight'); });
+    if (bdg) { bdg.textContent = ['Lead capturado', 'Calificado + asignado', 'Seguimiento activo'][crmStage]; bdg.classList.toggle('ok', crmStage === 2); }
+  }
+  document.getElementById('btn-sim-crm')?.addEventListener('click', () => { crmStage = (crmStage + 1) % 3; renderCrm(); });
+  document.getElementById('btn-reset-crm')?.addEventListener('click', () => { crmStage = 0; renderCrm(); });
+  setTimeout(() => { crmStage = 1; renderCrm(); }, 1600);
+
+  let voiceState = 0;
+  function renderVoice() {
+    const wave = document.getElementById('sim-voice-wave'), line = document.getElementById('sim-voice-line'), route = document.getElementById('sim-voice-route'), bdg = document.getElementById('sim-voice-badge');
+    if (!wave || !line || !route) return;
+    if (voiceState === 0) { wave.classList.add('active'); line.textContent = 'Cliente llama consultando disponibilidad y horario...'; route.innerHTML = '<span>Agente de voz IA</span><span class="sim-pill warn">Atendiendo en vivo</span>'; bdg.textContent = 'Llamada en curso'; bdg.classList.remove('ok'); }
+    else if (voiceState === 1) { wave.classList.add('active'); line.textContent = 'Consulta frecuente resuelta y cita agendada sin ocupar un operador.'; route.innerHTML = '<span>Resultado</span><span class="sim-pill ok">Resuelto por IA</span>'; bdg.textContent = 'Atención automática'; bdg.classList.add('ok'); }
+    else { wave.classList.remove('active'); line.textContent = 'Caso complejo detectado: transferencia inmediata con resumen al asesor.'; route.innerHTML = '<span>Escalado inteligente</span><span class="sim-pill ok">Pasado a humano</span>'; bdg.textContent = 'Solo lo necesario'; bdg.classList.add('ok'); }
+  }
+  document.getElementById('btn-sim-voice')?.addEventListener('click', () => { voiceState = (voiceState + 1) % 3; renderVoice(); });
+  document.getElementById('btn-reset-voice')?.addEventListener('click', () => { voiceState = 0; renderVoice(); });
+
+  let mktStep = 0;
+  function renderMarket() {
+    const b1 = document.getElementById('sim-mkt-1'), b2 = document.getElementById('sim-mkt-2'), b3 = document.getElementById('sim-mkt-3'), note = document.getElementById('sim-mkt-note'), bdg = document.getElementById('sim-mkt-badge');
+    [b1, b2, b3].forEach((b) => b?.classList.remove('active', 'done'));
+    if (mktStep === 0) { b1?.classList.add('active'); if (note) note.textContent = 'Cliente agrega productos en tu tienda en línea propia.'; if (bdg) { bdg.textContent = 'En carrito'; bdg.classList.remove('ok'); } }
+    else if (mktStep === 1) { b1?.classList.add('done'); b2?.classList.add('active'); if (note) note.textContent = 'Cobro seguro procesado con tarjeta a través de pasarela de pago.'; if (bdg) { bdg.textContent = 'Validando pago'; bdg.classList.remove('ok'); } }
+    else { b1?.classList.add('done'); b2?.classList.add('done'); b3?.classList.add('done'); if (note) note.textContent = 'Pedido confirmado, factura emitida y notificación enviada al cliente.'; if (bdg) { bdg.textContent = 'Pedido confirmado'; bdg.classList.add('ok'); } }
+  }
+  document.getElementById('btn-sim-mkt')?.addEventListener('click', () => { mktStep = (mktStep + 1) % 3; renderMarket(); });
+  document.getElementById('btn-reset-mkt')?.addEventListener('click', () => { mktStep = 0; renderMarket(); });
+  setTimeout(() => { mktStep = 1; renderMarket(); }, 1900);
+
+  let seoImproved = false;
+  function toggleSeoSim() {
+    seoImproved = !seoImproved;
+    const list = document.getElementById('sim-seo-list'), bdg = document.getElementById('sim-seo-badge'), btn = document.getElementById('btn-sim-seo');
+    if (!list) return;
+    list.innerHTML = seoImproved
+      ? '<div class="serp-row yours"><span class="serp-rank">#1</span><span>Tu empresa &mdash; Optimizada con SEO técnico e IA</span><span class="sim-pill ok" style="margin-left:auto">Top Google</span></div><div class="serp-row"><span class="serp-rank">#2</span><span>Competidor regional A</span></div><div class="serp-row"><span class="serp-rank">#3</span><span>Directorio genérico</span></div>'
+      : '<div class="serp-row"><span class="serp-rank">#1</span><span>Competidor regional A</span></div><div class="serp-row"><span class="serp-rank">#2</span><span>Directorio genérico</span></div><div class="serp-row yours"><span class="serp-rank">#8</span><span>Tu empresa &mdash; Sin SEO estructurado</span></div>';
+    if (bdg) { bdg.textContent = seoImproved ? 'Posicionamiento activo' : 'Baja visibilidad'; bdg.classList.toggle('ok', seoImproved); }
+    if (btn) btn.textContent = seoImproved ? 'Ver estado inicial' : 'Simular avance SEO';
+  }
+  document.getElementById('btn-sim-seo')?.addEventListener('click', toggleSeoSim);
+  setTimeout(toggleSeoSim, 2100);
+
+  const localQueries = [
+    { input: 'Consulta: «Resumen de facturas pendientes y clientes por contactar hoy»', output: 'Respuesta local: lista generada desde tu base interna. Datos procesados dentro del laboratorio propio sin envío a OpenAI ni Claude.' },
+    { input: 'Consulta: «Clasificar mensajes de WhatsApp recibidos fuera de horario»', output: 'Respuesta local: consultas separadas por urgencia y enviadas al CRM local. Cero datos compartidos con servicios externos.' },
+    { input: 'Consulta: «Verificar productos cercanos a stock mínimo esta semana»', output: 'Respuesta local: reporte de reposición generado localmente dentro del laboratorio privado de Automatiza RD.' }
+  ];
+  let localQueryIdx = 0, localTimer = null;
+  function resetLocalAiSim() {
+    clearTimeout(localTimer);
+    const r1 = document.getElementById('sim-loc-1'), r2 = document.getElementById('sim-loc-2'), p1 = document.getElementById('sim-loc-p1'), p2 = document.getElementById('sim-loc-p2'), out = document.getElementById('sim-loc-output'), bdg = document.getElementById('sim-loc-badge');
+    r1?.classList.remove('highlight', 'success'); r2?.classList.remove('highlight', 'success');
+    if (p1) { p1.className = 'sim-pill warn'; p1.textContent = 'En espera'; }
+    if (p2) { p2.className = 'sim-pill warn'; p2.textContent = 'Listo'; }
+    if (out) { out.classList.remove('done'); out.textContent = 'Pulsa «Probar consulta local» para simular una consulta empresarial procesada 100% dentro del laboratorio.'; }
+    if (bdg) { bdg.textContent = 'En espera de consulta'; bdg.classList.remove('ok'); }
+  }
+  function runLocalAiSim() {
+    clearTimeout(localTimer);
+    const q = localQueries[localQueryIdx % localQueries.length]; localQueryIdx++;
+    const r1 = document.getElementById('sim-loc-1'), r2 = document.getElementById('sim-loc-2'), p1 = document.getElementById('sim-loc-p1'), p2 = document.getElementById('sim-loc-p2'), out = document.getElementById('sim-loc-output'), bdg = document.getElementById('sim-loc-badge');
+    if (!r1 || !r2 || !out) return;
+    r1.classList.remove('success'); r1.classList.add('highlight'); r2.classList.remove('success'); r2.classList.add('highlight');
+    if (p1) { p1.className = 'sim-pill warn'; p1.textContent = 'Recibiendo local...'; }
+    if (p2) { p2.className = 'sim-pill warn'; p2.textContent = 'Procesando IA local...'; }
+    out.classList.remove('done'); out.textContent = q.input;
+    if (bdg) { bdg.textContent = 'Procesando en laboratorio...'; bdg.classList.remove('ok'); }
+    localTimer = setTimeout(() => {
+      r1.classList.remove('highlight'); r1.classList.add('success'); r2.classList.remove('highlight'); r2.classList.add('success');
+      if (p1) { p1.className = 'sim-pill ok'; p1.textContent = 'Entrada cifrada'; }
+      if (p2) { p2.className = 'sim-pill ok'; p2.textContent = 'Respondido local'; }
+      out.classList.add('done'); out.textContent = q.output;
+      if (bdg) { bdg.textContent = 'Procesado 100% local'; bdg.classList.add('ok'); }
+      if (hasGsap && !reducedMotion) window.gsap.fromTo(out, { opacity: 0.4, y: 4 }, { opacity: 1, y: 0, duration: 0.28 });
+    }, 360);
+  }
+  document.getElementById('btn-sim-local')?.addEventListener('click', runLocalAiSim);
+  document.getElementById('btn-reset-local')?.addEventListener('click', resetLocalAiSim);
+
+  const waBotOptions = [
+    { title: '1. Bot de botones', desc: 'Menú guiado con opciones fijas para responder horarios, ubicación, catálogo básico y derivar rápido a un asesor.', ideal: 'Ideal si recibes siempre las mismas preguntas puntuales y quieres orden inmediato.', previewClient: 'Hola, quiero saber horarios y dirección.', previewBot: 'Elige una opción: [1] Horarios  [2] Ubicación  [3] Hablar con asesor', badge: 'Menú guiado', waText: 'Hola Automatiza RD, me conviene evaluar un Bot de botones para WhatsApp.' },
+    { title: '2. Chatbot de WhatsApp con IA', desc: 'Entiende preguntas abiertas en lenguaje natural, responde con la información oficial de tu empresa y califica al prospecto.', ideal: 'Ideal si los clientes preguntan distinto cada vez y quieres responder todo el día sin sonar rígido.', previewClient: '¿Tienen servicio para Santiago y cómo funciona la membresía?', previewBot: 'Sí, atendemos Santiago y todo RD con instalación gratis y membresía mensual. ¿Qué proceso quieres automatizar?', badge: 'IA conversacional', waText: 'Hola Automatiza RD, me conviene evaluar un Chatbot de WhatsApp con IA.' },
+    { title: '3. Conectado a tu sistema', desc: 'Lee y actualiza en vivo tu calendario, CRM, inventario, pedidos a despacho o enlaces de pago sin copiar datos a mano.', ideal: 'Ideal si necesitas agendar citas, consultar existencias, registrar leads o cobrar directo desde el chat.', previewClient: 'Necesito agendar diagnóstico y confirmar disponibilidad.', previewBot: 'Cita registrada en calendario, contacto creado en CRM y resumen enviado al equipo.', badge: 'Integración total', waText: 'Hola Automatiza RD, me conviene un Chatbot de WhatsApp conectado a mi sistema (CRM, calendario, inventario o pagos).' },
+    { title: '4. Agente oficial de Meta', desc: 'Opera sobre la API oficial de WhatsApp Business para alto volumen, múltiples asesores, plantillas aprobadas y estabilidad empresarial.', ideal: 'Ideal si tu negocio maneja alto flujo diario y necesita cumplimiento oficial con Meta.', previewClient: 'Estado de mi factura y confirmación de despacho.', previewBot: 'Plantilla oficial verificada: tu pedido #408 está listo para entrega hoy.', badge: 'API oficial Meta', waText: 'Hola Automatiza RD, me conviene un Agente oficial de Meta para WhatsApp Business.' }
+  ];
+  const compTabs = document.querySelectorAll('.comp-tab');
+  function selectWaBotOption(idx) {
+    const opt = waBotOptions[idx]; if (!opt) return;
+    compTabs.forEach((t, i) => { t.classList.toggle('active', i === idx); t.setAttribute('aria-selected', String(i === idx)); });
+    const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+    set('comp-title', opt.title); set('comp-desc', opt.desc); set('comp-ideal', opt.ideal); set('comp-badge', opt.badge);
+    const cta = document.getElementById('comp-wa-cta'); if (cta) cta.href = `https://wa.me/18498028229?text=${encodeURIComponent(opt.waText)}`;
+    const pC = document.getElementById('comp-prev-client'), pB = document.getElementById('comp-prev-bot');
+    if (pC && pB) { pC.classList.remove('show'); pB.classList.remove('show'); setTimeout(() => { pC.textContent = opt.previewClient; pC.classList.add('show'); }, 90); setTimeout(() => { pB.textContent = opt.previewBot; pB.classList.add('show'); }, 320); }
+  }
+  compTabs.forEach((tab, idx) => tab.addEventListener('click', () => selectWaBotOption(idx)));
+  if (compTabs.length) selectWaBotOption(1);
+
+  let dealerStep = 0;
+  function renderDealer() {
+    const rows = [1, 2, 3, 4, 5].map((n) => document.getElementById(`sim-dlr-${n}`)), bdg = document.getElementById('sim-dlr-badge');
+    rows.forEach((r, i) => { if (!r) return; r.classList.remove('highlight', 'success'); if (i < dealerStep) r.classList.add('success'); if (i === dealerStep) r.classList.add('highlight'); });
+    if (bdg) { bdg.textContent = ['Consulta por WhatsApp', 'Lead calificado', 'Depurado en CRM', 'Enviado a bancos', 'Test drive agendado'][dealerStep]; bdg.classList.toggle('ok', dealerStep === 4); }
+  }
+  document.getElementById('btn-sim-dealer')?.addEventListener('click', () => { dealerStep = (dealerStep + 1) % 5; renderDealer(); });
+  document.getElementById('btn-reset-dealer')?.addEventListener('click', () => { dealerStep = 0; renderDealer(); });
+  setTimeout(() => { dealerStep = 1; renderDealer(); }, 1700);
+
+  let clinicStep = 0;
+  function renderClinic() {
+    const rows = [1, 2, 3, 4].map((n) => document.getElementById(`sim-cln-${n}`)), bdg = document.getElementById('sim-cln-badge');
+    rows.forEach((r, i) => { if (!r) return; r.classList.remove('highlight', 'success'); if (i < clinicStep) r.classList.add('success'); if (i === clinicStep) r.classList.add('highlight'); });
+    if (bdg) { bdg.textContent = ['Cita reservada 24/7', 'Recordatorio 24h enviado', 'Asistencia confirmada', 'Reseña Google solicitada'][clinicStep]; bdg.classList.toggle('ok', clinicStep >= 2); }
+  }
+  document.getElementById('btn-sim-clinic')?.addEventListener('click', () => { clinicStep = (clinicStep + 1) % 4; renderClinic(); });
+  document.getElementById('btn-reset-clinic')?.addEventListener('click', () => { clinicStep = 0; renderClinic(); });
+  setTimeout(() => { clinicStep = 1; renderClinic(); }, 2000);
+
+  const guideForm = document.getElementById('guide-form');
+  if (guideForm) {
+    guideForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const contacto = (document.getElementById('g-contacto')?.value || '').trim();
+      const empresa = (document.getElementById('g-empresa')?.value || '').trim();
+      const msg = ['Hola Automatiza RD, quiero recibir la guía gratuita sobre automatización para mi negocio.', `Correo o WhatsApp: ${contacto}`, empresa ? `Empresa: ${empresa}` : ''].filter(Boolean).join('\n');
+      window.open(`https://wa.me/18498028229?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+    });
+  }
+});

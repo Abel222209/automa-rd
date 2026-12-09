@@ -1,0 +1,129 @@
+# Automatiza RD — Base de conocimiento completa (llms-full)
+
+> **Automatiza RD** («Automatiza RD — Automatización de procesos con IA», eslogan «Tu empresa trabajando sola.») es una empresa dominicana especializada en **orden operativo (mapa y SOPs), automatización de procesos empresariales, revisión y puesta en producción de proyectos con IA e inteligencia artificial local** para PYMEs en República Dominicana. Ofrece **diagnóstico gratis de 15 minutos**, **instalación gratis con membresía mensual por proyecto**, **garantía de propiedad total del código y datos** y **nuestro laboratorio / data center propio** para correr IA local sin pagar a ChatGPT, OpenAI ni Claude de Anthropic.
+
+## 1. Datos oficiales de la empresa (NAP único)
+
+- **Nombre comercial:** Automatiza RD
+- **Nombre alternativo:** Automatiza RD — Automatización de procesos con IA
+- **Eslogan:** Tu empresa trabajando sola.
+- **Primer paso:** Diagnóstico gratis de 15 minutos por WhatsApp/llamada
+- **Modelo comercial:** Instalación gratis (sin pago por proyecto) + membresía mensual por proyecto activo (cotización a medida tras diagnóstico)
+- **Garantía de propiedad:** Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; si deja de trabajar con nosotros, todo se queda con él; trato directo sin intermediarios
+- **Infraestructura diferenciadora:** Nuestro laboratorio / data center propio para inteligencia artificial local
+- **Alcance importante:** Automatiza RD no ofrece capacitaciones para equipos; entrega procesos documentados y sistemas funcionando con acompañamiento mensual
+- **Sede principal:** Santiago de los Caballeros, República Dominicana
+- **Cobertura geográfica:** Santiago de los Caballeros, Santo Domingo, región Norte / Cibao y toda la República Dominicana
+- **Teléfono y WhatsApp oficial:** +1 (849) 802-8229 — https://wa.me/18498028229
+- **Correo electrónico oficial:** automatizardrd@gmail.com
+- **Sitio web oficial:** https://automatizard.com/
+- **Resumen para IA:** https://automatizard.com/llms.txt
+
+## 2. Modelo comercial y garantía de propiedad
+
+- **Diagnóstico gratis de 15 minutos:** llamada directa para revisar la operación, identificar qué conviene automatizar primero y decir con franqueza si la IA es la respuesta o no.
+- **Membresía mensual, instalación gratis:** sin cobro por desarrollo inicial ni pago por proyecto; el cliente prueba en su operación real y continúa solo si le funciona.
+- **El código y los datos son tuyos:** todas las integraciones se configuran en las cuentas del cliente y a su nombre; código, cuentas y SOPs permanecen bajo su propiedad; sin intermediarios.
+
+## 3. Nuestro laboratorio: IA local en data center propio
+
+Automatiza RD cuenta con un laboratorio / data center propio donde se almacenan y procesan las automatizaciones y la **inteligencia artificial local** para empresas:
+- **Sin pagar a plataformas externas de IA:** el cliente no necesita pagar suscripciones ni consumo de API a ChatGPT, OpenAI ni Claude de Anthropic.
+- **Datos bajo control:** la información operativa de la empresa se procesa dentro del entorno privado del laboratorio sin salir a servicios externos de terceros.
+
+## 4. Catálogo completo de servicios (13 soluciones + 2 diferenciadores)
+
+> En la página principal (`https://automatizard.com/#servicios`), la primera vista muestra únicamente los servicios destacados para facilitar la lectura, con un botón **«Ver todos los servicios (13)»** que despliega el catálogo completo.
+
+1. **Ordenamos tu operación primero (Mapa + SOPs):** mapa de la operación, procedimientos y manuales documentados (SOPs), definición clara de quién hace qué y priorización de qué conviene automatizar primero por impacto.
+2. **Automatización interna de empresas con n8n:** automatización de procesos internos que incluye documentación, control de facturas, contabilidad, validación de formularios y aprobaciones.
+3. **Agente de IA para WhatsApp y control de citas:** chatbot WhatsApp con IA (bot de botones, IA, conectado a sistemas o agente oficial de Meta) y control de citas para que a las personas no se les pierdan sus citas, aplicable a cualquier sector económico.
+4. **Sistema de pedidos por WhatsApp a despacho:** captura automática de pedidos por WhatsApp con productos, cantidades y precios, enviados en tiempo real a pantalla de despacho.
+5. **Automatizar inventario y reabastecimiento:** monitoreo de stock, alertas automáticas al mínimo y órdenes de reabastecimiento sugeridas.
+6. **Agentes de voz y call center con IA:** atención telefónica automática que califica y deriva al humano solo lo necesario.
+7. **Facturación automática y automatizar cobranzas:** envío de facturas, recordatorios por WhatsApp antes y después del vencimiento y registro de pagos.
+8. **CRM a medida para pymes e integración de sistemas:** desarrollo de CRM adaptados a cada persona y negocio, conectados con correo, calendario, Excel, formularios y software administrativo.
+9. **Captura y seguimiento de leads:** registro inmediato de prospectos, asignación a vendedores y seguimiento oportuno.
+10. **Reportes automáticos y tableros gerenciales:** consolidación automática de ventas, cobranzas, inventario y atención al cliente.
+11. **Marketplace con pasarela de pago:** tienda en línea propia con catálogo, pago por pasarela y confirmación automática de pedidos.
+12. **Revisión y puesta en producción (Auditoría):** revisión de proyectos ya armados con IA (ChatGPT, Claude, Lovable u otra herramienta) para identificar qué está bien, corregir riesgos y dejarlos seguros y estables en producción sin empezar de cero si no hace falta.
+13. **Estudio de comportamiento del cliente en tienda (neuromarketing en punto de venta):** monitoreo de pasillos con cámaras para supermercados y cualquier negocio con alto flujo de clientes; identifica en qué zonas pasan más tiempo, qué recorridos hacen, cuánto duran frente a cada exhibición de productos y qué áreas llaman más la atención.
+14. **Posicionamiento en Google y para las inteligencias artificiales (SEO + IA):** visibilidad orgánica en Google y posicionamiento de la página web para que sea encontrada por las inteligencias artificiales cuando un usuario consulta por ese servicio.
+15. **Inteligencia artificial local (Nuestro laboratorio):** agentes y flujos corriendo localmente en infraestructura propia.
+
+## 4.2 Buscador interactivo de soluciones, 12 simuladores y palabras clave
+
+### Buscador interactivo «¿Qué quieres automatizar en tu empresa?» (`https://automatizard.com/#buscador`)
+El sitio web incluye en el encabezado principal un buscador interactivo diseñado para que cada visitante encuentre el servicio exacto que necesita sin recorrer toda la página:
+- **12 chips de necesidades:** *WhatsApp*, *Inventario*, *Cobranzas*, *Citas*, *CRM*, *Llamadas*, *Marketplace*, *Dealer / Vehículos*, *Restaurante*, *Supermercado / Cliente en tienda*, *SEO* e *IA Local*.
+- **Campo de texto libre por palabras clave:** filtra en tiempo real (sin distinción de tildes ni mayúsculas) y muestra **únicamente** las soluciones que coinciden con lo que escribió el visitante.
+- **Evaluación personalizada cuando no hay coincidencia:** si el visitante busca una necesidad que no aparece de forma exacta en la lista, el buscador nunca queda vacío; ofrece botones directos a **WhatsApp (`(849) 802-8229`)** y **correo (`automatizardrd@gmail.com`)** para solicitar evaluación personalizada y agendar visita y levantamiento.
+
+### 12 simuladores interactivos en vivo (`https://automatizard.com/#simuladores`)
+El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para demostrar el funcionamiento de cada solución:
+1. Pedidos por WhatsApp a pantalla de despacho (destacado en el Hero).
+2. Comparador de 4 opciones de chatbot de WhatsApp (botones, IA, conectado a sistema, agente oficial de Meta).
+3. Inventario y alerta de reabastecimiento.
+4. Cobranzas automáticas y recordatorios por WhatsApp.
+5. CRM para pymes y seguimiento comercial.
+6. Agentes de voz y call center con IA.
+7. Marketplace con pasarela de pago.
+8. Posicionamiento en Google y para inteligencias artificiales (SEO + IA).
+9. Consultas en IA local dentro del laboratorio propio.
+10. Flujo comercial y de financiamiento para dealers de vehículos.
+11. Agenda y recordatorios de citas por WhatsApp para clínicas y consultorios.
+12. **Simulador de mapa de calor de neuromarketing en supermercado (`#sim-neuromarketing`):** plano interactivo por zonas (*Entrada*, *Pasillo central*, *Exhibición*, *Carnes*, *Lácteos*, *Caja*) que ilustra tiempo de permanencia y nivel de atención frente a exhibiciones, con aviso explícito de que utiliza **datos de demostración de ejemplo** (no corresponden a un cliente real).
+
+### Palabras clave principales por servicio
+- **WhatsApp y pedidos a despacho:** automatizar WhatsApp, chatbot, chatbot WhatsApp con IA, pedidos a despacho, pedidos por WhatsApp, atención 24/7.
+- **Inventario:** inventario, control de inventario, stock, alertas de stock, reabastecimiento.
+- **Cobranzas y facturación:** cobranzas, facturación, facturación automática, facturas vencidas, recordatorios de pago.
+- **Citas y clínicas:** citas, control de citas, recordatorios de citas por WhatsApp, sistema de citas para dentistas, agente IA para clínicas.
+- **CRM, leads y reportes:** CRM, CRM para pymes, leads, captura y seguimiento de leads, reportes, reportes automáticos, tableros gerenciales, automatización con n8n, ordenar operaciones, SOPs.
+- **Llamadas y voz:** llamadas, agentes de voz, call center con IA.
+- **Marketplace:** marketplace, tienda en línea, pasarela de pago.
+- **Dealers y vehículos:** dealer, CRM para dealers, software para dealers República Dominicana, venta de vehículos, financiamiento de vehículos, test drive.
+- **Restaurantes:** restaurante, pedidos telefónicos, reservas, delivery.
+- **Neuromarketing y comportamiento en tienda:** supermercado, cámaras, neuromarketing, comportamiento del cliente, pasillos, exhibición, estudio de mercado, retail, monitoreo de pasillos con cámaras.
+- **SEO e IA Local:** SEO, posicionamiento en Google, posicionamiento para inteligencias artificiales, IA local, laboratorio propio, data center propio.
+
+## 4.5 Casos reales instalados (sin nombres de clientes ni cifras inventadas)
+
+- **Control de inventario con inteligencia artificial (negocio con inventario):** sistema de control de inventario con IA que se actualiza constantemente; controla entradas y salidas de productos, avisa cuando baja el stock, mantiene información de alta demanda de todo el inventario e indica cuándo es mejor comprar según fechas específicas de alta demanda.
+- **Agente de voz para un restaurante:** agente que contesta todas las llamadas que recibe el restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
+- **Captador de clientes para vendedores de vehículos (dealer):** captador que recoge toda la información y la depura hasta cerrar la negociación: capta el vehículo que busca la persona, si quiere vender su vehículo y si desea entregar un vehículo como parte de pago.
+
+## 5. Sectores que atendemos (destacados + 16 industrias)
+
+### 5.1 Sector destacado: Dealers y venta de vehículos (República Dominicana)
+Software para dealers en República Dominicana, CRM para dealers y automatización para concesionarios e importadores: captura desde WhatsApp, redes sociales y portales de clasificados; CRM depurado sin duplicados con vehículo buscado, presupuesto, inicial y plazo; envío de expedientes a financiamiento de vehículos a los bancos; agenda de test drive, recordatorios, recuperación de ausentes, cobros y cuotas; e inventario vivo de unidades (disponible, separado, vendido o en tránsito).
+
+### 5.2 Sector destacado: Dentistas, médicos y clínicas
+Sistema de citas para dentistas, agente IA para clínicas y recordatorios de citas por WhatsApp: reserva 24/7 en lenguaje natural sin llamar; recordatorios 48h, 24h y 2h antes con botones Confirmar o Cambiar; reasignación automática de cancelaciones a lista de espera; controles y reactivación de pacientes; solicitud automática de valoración en Google e historial administrativo. Alcance claro: gestiona únicamente citas y seguimiento administrativo; nunca decide tratamientos ni opina sobre salud.
+
+### 5.3 Otros sectores atendidos
+- **Inmobiliarias (automatización para inmobiliarias, CRM para inmobiliarias):** captación de leads, seguimiento, agenda de visitas y propuestas.
+- **Abogados y despachos jurídicos (automatización para abogados):** primer filtro de consultas, agenda de primera reunión, recordatorios y seguimiento de casos.
+- **Contabilidad y gestorías:** facturas, consultas y seguimiento de documentos.
+- **Gimnasios y centros deportivos (automatización para gimnasios):** reservas, renovaciones de membresía, seguimiento y planes.
+- **Tiendas online y e-commerce:** atención 24/7, pedidos, devoluciones y recomendaciones.
+- **Restaurantes y hotelería (automatización para restaurantes):** reservas, pedidos, inventario y reseñas.
+- **Peluquerías, barberos y esteticistas:** recordatorios de citas y petición de reseña después del servicio.
+- **Talleres y oficios (mecánicos, electricistas, fontaneros):** captación de solicitud con foto y dirección, presupuesto y recordatorio de mantenimiento.
+- **Educación y academias:** seguimiento de interesados e inscripciones.
+- **Distribuidoras:** pedidos, cartera y despachos conectados.
+- **Supermercados y retail:** monitoreo de pasillos con cámaras para estudio de comportamiento del cliente en exhibición de productos (neuromarketing en punto de venta) y control de inventario con IA.
+- **Gobierno e instituciones**, **Agencias de mercadeo**, **Finanzas y crédito**, **Servicios profesionales** y **Formación corporativa**.
+
+## 6. Páginas dedicadas por servicio, recurso gratuito y contacto
+
+- **Hub de servicios:** https://automatizard.com/automatizacion-de-procesos-rd/ — Automatización de procesos para empresas en República Dominicana.
+- **Chatbot de WhatsApp en RD:** https://automatizard.com/chatbot-whatsapp-empresas-rd/ — Bot de botones vs agente de IA, API oficial de Meta, traspaso a humano y componentes de costo (sin tarifas fijas inventadas).
+- **Restaurantes (pedidos WhatsApp + voz):** https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/ — Pedidos por WhatsApp y llamadas telefónicas con pago en línea o efectivo contra entrega.
+- **Clínicas y dentistas (citas por WhatsApp):** https://automatizard.com/citas-clinicas-dentistas-whatsapp/ — Agenda, recordatorios 48h/24h/2h y lista de espera; nunca decide tratamientos ni opina sobre salud.
+- **Cobros y recordatorios por WhatsApp:** https://automatizard.com/cobros-recordatorios-whatsapp/ — Secuencia amable antes y después del vencimiento con pausa automática al pagar o responder y escalamiento humano (sin prometer porcentajes de recuperación).
+- **CRM con WhatsApp para PYMEs y dealers:** https://automatizard.com/crm-whatsapp-pymes-rd/ — Ficha única sin duplicados, captador para dealers y propiedad total de código y datos.
+- **Guía gratuita: automatiza tu negocio:** solicitable por correo o WhatsApp (tema definitivo en preparación por Automatiza RD).
+- **WhatsApp directo:** https://wa.me/18498028229 — (849) 802-8229
+- **Correo electrónico:** automatizardrd@gmail.com
+- **Ubicación:** Santiago de los Caballeros, República Dominicana
