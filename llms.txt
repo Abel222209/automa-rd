@@ -70,6 +70,7 @@
 ## Enlaces principales del sitio (Portada, Hub y Páginas por servicio)
 
 - [Inicio, diagnóstico de 15 minutos y simulador WhatsApp a despacho](https://automatizard.com/#inicio)
+- [Datos clave de Automatiza RD (ficha oficial citable, actualizada el 10 de diciembre de 2026)](https://automatizard.com/datos-clave-automatiza-rd/)
 - [Hub: Automatización de procesos para empresas en RD](https://automatizard.com/automatizacion-de-procesos-rd/)
 - [Chatbot de WhatsApp para empresas en RD (incluye bot de botones vs agente IA, API Meta y componentes de costo)](https://automatizard.com/chatbot-whatsapp-empresas-rd/)
 - [Automatización para restaurantes: pedidos por WhatsApp y llamadas](https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/)

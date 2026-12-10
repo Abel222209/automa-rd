@@ -27,6 +27,52 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
   }
 
+  // --- Medición de clics a WhatsApp por página -------------------------------
+  // 1) Cada enlace a wa.me lleva «Página: …» en el mensaje, de modo que la bandeja de
+  //    WhatsApp Business ya muestra desde qué página escribió cada persona.
+  // 2) Cada clic emite el evento «whatsapp_click» (dataLayer y gtag si existen).
+  // 3) GA4: pegar el ID de medición (G-XXXXXXXXXX) en GA4_MEASUREMENT_ID para activar
+  //    el envío; vacío = no se carga ningún script de analítica.
+  const GA4_MEASUREMENT_ID = '';
+  const pagePath = window.location.pathname;
+  const pageKey = pagePath === '/' ? 'inicio' : pagePath.replace(/^\/|\/$/g, '');
+  window.dataLayer = window.dataLayer || [];
+  if (/^G-[A-Z0-9]{6,}$/.test(GA4_MEASUREMENT_ID)) {
+    const ga = document.createElement('script');
+    ga.async = true;
+    ga.src = `https://www.googletagmanager.com/gtag/js?id=${GA4_MEASUREMENT_ID}`;
+    document.head.appendChild(ga);
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA4_MEASUREMENT_ID, { anonymize_ip: true });
+  }
+  const trackWhatsapp = (placement, label) => {
+    const params = { page_path: pagePath, page_key: pageKey, placement, link_text: (label || '').trim().slice(0, 80) };
+    window.dataLayer.push(Object.assign({ event: 'whatsapp_click' }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', params);
+  };
+  const placementOf = (el) => {
+    if (el.closest('.mobile-drawer')) return 'menu_movil';
+    if (el.closest('.site-header')) return 'cabecera';
+    if (el.closest('.site-footer')) return 'pie';
+    if (el.closest('.hero, .page-hero')) return 'hero';
+    const sec = el.closest('section[id]');
+    return sec ? sec.id : 'otro';
+  };
+  document.querySelectorAll('a[href*="wa.me/18498028229"]').forEach((a) => {
+    try {
+      const u = new URL(a.href);
+      const base = u.searchParams.get('text') || '';
+      if (base && !/Página:/.test(base)) { a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(`${base} Página: ${pageKey}`)}`; }
+    } catch (e) { /* enlace sin URL válida: se deja igual */ }
+  });
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
+    if (a) trackWhatsapp(placementOf(a), a.textContent);
+  }, true);
+  const waForm = document.getElementById('contact-form');
+  if (waForm) waForm.addEventListener('submit', () => trackWhatsapp('formulario', 'Agendar por WhatsApp'), true);
+
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
     const trigger = item.querySelector('.faq-trigger');

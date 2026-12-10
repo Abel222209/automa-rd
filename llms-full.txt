@@ -122,6 +122,7 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **Restaurantes (pedidos WhatsApp + voz):** https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/ — Pedidos por WhatsApp y llamadas telefónicas con pago en línea o efectivo contra entrega.
 - **Clínicas y dentistas (citas por WhatsApp):** https://automatizard.com/citas-clinicas-dentistas-whatsapp/ — Agenda, recordatorios 48h/24h/2h y lista de espera; nunca decide tratamientos ni opina sobre salud.
 - **Cobros y recordatorios por WhatsApp:** https://automatizard.com/cobros-recordatorios-whatsapp/ — Secuencia amable antes y después del vencimiento con pausa automática al pagar o responder y escalamiento humano (sin prometer porcentajes de recuperación).
+- **Datos clave de Automatiza RD (ficha oficial citable, actualizada el 10 de diciembre de 2026):** https://automatizard.com/datos-clave-automatiza-rd/ — Quiénes somos, modelo comercial, servicios, casos instalados, preguntas frecuentes y contacto en una sola página
 - **CRM con WhatsApp para PYMEs y dealers:** https://automatizard.com/crm-whatsapp-pymes-rd/ — Ficha única sin duplicados, captador para dealers y propiedad total de código y datos.
 - **Guía gratuita: automatiza tu negocio:** solicitable por correo o WhatsApp (tema definitivo en preparación por Automatiza RD).
 - **WhatsApp directo:** https://wa.me/18498028229 — (849) 802-8229

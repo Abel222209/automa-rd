@@ -4,12 +4,13 @@ deployment:
     # Docroot de automatizard.com. Si el dominio no es el principal, cambiar la ruta.
     - export DEPLOYPATH=$HOME/public_html/
     - /bin/mkdir -p $DEPLOYPATH/assets
-    - /bin/cp -f index.html styles.css depth.css script.js depth.js sitemap.xml robots.txt llms.txt llms-full.txt favicon.ico $DEPLOYPATH
+    - /bin/cp -f index.html styles.css depth.css script.js depth.js sitemap.xml robots.txt llms.txt llms-full.txt favicon.ico f4dab128271751fdeff8b3f08134fc89.txt $DEPLOYPATH
     - /bin/cp -f assets/*.png $DEPLOYPATH/assets/
-    - /bin/mkdir -p $DEPLOYPATH/automatizacion-de-procesos-rd $DEPLOYPATH/chatbot-whatsapp-empresas-rd $DEPLOYPATH/automatizacion-restaurantes-pedidos-whatsapp $DEPLOYPATH/citas-clinicas-dentistas-whatsapp $DEPLOYPATH/cobros-recordatorios-whatsapp $DEPLOYPATH/crm-whatsapp-pymes-rd
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-de-procesos-rd $DEPLOYPATH/chatbot-whatsapp-empresas-rd $DEPLOYPATH/automatizacion-restaurantes-pedidos-whatsapp $DEPLOYPATH/citas-clinicas-dentistas-whatsapp $DEPLOYPATH/cobros-recordatorios-whatsapp $DEPLOYPATH/crm-whatsapp-pymes-rd $DEPLOYPATH/datos-clave-automatiza-rd
     - /bin/cp -f automatizacion-de-procesos-rd/index.html $DEPLOYPATH/automatizacion-de-procesos-rd/
     - /bin/cp -f chatbot-whatsapp-empresas-rd/index.html $DEPLOYPATH/chatbot-whatsapp-empresas-rd/
     - /bin/cp -f automatizacion-restaurantes-pedidos-whatsapp/index.html $DEPLOYPATH/automatizacion-restaurantes-pedidos-whatsapp/
     - /bin/cp -f citas-clinicas-dentistas-whatsapp/index.html $DEPLOYPATH/citas-clinicas-dentistas-whatsapp/
     - /bin/cp -f cobros-recordatorios-whatsapp/index.html $DEPLOYPATH/cobros-recordatorios-whatsapp/
     - /bin/cp -f crm-whatsapp-pymes-rd/index.html $DEPLOYPATH/crm-whatsapp-pymes-rd/
+    - /bin/cp -f datos-clave-automatiza-rd/index.html $DEPLOYPATH/datos-clave-automatiza-rd/
