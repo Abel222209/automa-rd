@@ -17,7 +17,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const sections = document.querySelectorAll('.hero, .section, .counter-strip');
   sections.forEach((sec, si) => {
-    const isDark = sec.classList.contains('hero') || sec.classList.contains('section-dark') || sec.classList.contains('section-contact');
+    const isDark = sec.classList.contains('hero') || sec.classList.contains('section-dark') || sec.classList.contains('section-contact') || sec.classList.contains('ops-section');
     const cols = isDark ? palette.dark : palette.light;
     sec.classList.add('depth-host');
     const defs = [
@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hero) {
     const wm = document.createElement('img');
     wm.className = 'depth-logo';
-    wm.src = '/assets/logo-automatiza-rd-verde-transparente.png?v=20261207-m14';
+    wm.src = '/assets/logo-automatiza-rd-verde-transparente.png?v=20261212-m14';
     wm.alt = '';
     wm.setAttribute('aria-hidden', 'true');
     hero.insertBefore(wm, hero.firstChild);
@@ -58,7 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hc) gsap.to(hc, { y: -70, opacity: 0.25, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 30%', scrub: true } });
     if (hs) gsap.to(hs, { y: -36, scale: 0.97, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 30%', scrub: true } });
     const heroH1 = hero.querySelector('h1');
-    if (heroH1) gsap.fromTo(heroH1, { y: 34, opacity: 0, filter: 'blur(8px)' }, { y: 0, opacity: 1, filter: 'blur(0px)', duration: 1.1, ease: 'power3.out', delay: 0.15, clearProps: 'filter' });
+    if (heroH1) gsap.fromTo(heroH1, { y: 20 }, { y: 0, duration: 0.85, ease: 'power3.out', delay: 0.1, clearProps: 'transform' });
   }
 
   /* 3. Mouse parallax for hero orbs */
@@ -72,26 +72,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }, { passive: true });
   }
 
-  /* 4. Section titles: word-by-word masked reveal */
+  /* 4. Section titles: non-destructive gentle rise (always opacity: 1, never splits or hides H2) */
   document.querySelectorAll('.section-header h2, .section h2.reveal-title').forEach((h) => {
-    if (h.children.length || h.dataset.split) return;
-    h.dataset.split = '1';
-    const words = h.textContent.trim().split(/\s+/);
-    h.textContent = '';
-    const inners = words.map((w, i) => {
-      const outer = document.createElement('span');
-      outer.className = 'split-word';
-      const inner = document.createElement('span');
-      inner.className = 'split-inner';
-      inner.textContent = w;
-      outer.appendChild(inner);
-      h.appendChild(outer);
-      if (i < words.length - 1) h.appendChild(document.createTextNode(' '));
-      return inner;
-    });
-    gsap.from(inners, {
-      yPercent: 115, rotation: 3, duration: 0.85, ease: 'power4.out', stagger: 0.045,
-      scrollTrigger: { trigger: h, start: 'top 88%', once: true }
+    ST.create({
+      trigger: h,
+      start: 'top 95%',
+      once: true,
+      onEnter: () => gsap.fromTo(h, { y: 12 }, { y: 0, duration: 0.55, ease: 'power2.out', clearProps: 'transform' })
     });
   });
 
@@ -133,12 +120,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 7. Headline sweeps: counters and kickers slide in with a light sweep */
+  /* 7. Headline sweeps: kickers and counters stay visible (never opacity: 0) */
   gsap.utils.toArray('.section-kicker').forEach((k) => {
-    gsap.fromTo(k, { x: -26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.7, ease: 'power3.out', scrollTrigger: { trigger: k, start: 'top 92%', once: true } });
+    ST.create({
+      trigger: k,
+      start: 'top 95%',
+      once: true,
+      onEnter: () => gsap.fromTo(k, { x: -16 }, { x: 0, duration: 0.5, ease: 'power2.out', clearProps: 'transform' })
+    });
   });
   gsap.utils.toArray('.counter-item').forEach((c, i) => {
-    gsap.fromTo(c, { y: 40, scale: 0.9, opacity: 0 }, { y: 0, scale: 1, opacity: 1, duration: 0.8, delay: i * 0.08, ease: 'back.out(1.5)', scrollTrigger: { trigger: c, start: 'top 94%', once: true } });
+    ST.create({
+      trigger: c,
+      start: 'top 95%',
+      once: true,
+      onEnter: () => gsap.fromTo(c, { y: 18 }, { y: 0, duration: 0.55, delay: i * 0.05, ease: 'power2.out', clearProps: 'transform' })
+    });
   });
 
   /* 8. Timeline steps: sequential rise with perspective */

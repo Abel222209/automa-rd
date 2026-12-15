@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hasGsap && !reducedMotion && typeof window.ScrollTrigger !== 'undefined') {
     window.gsap.registerPlugin(window.ScrollTrigger);
     revealEls.forEach((el) => {
-      window.gsap.fromTo(el, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.62, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true, onEnter: () => el.classList.add('is-visible') } });
+      window.ScrollTrigger.create({ trigger: el, start: 'top 95%', once: true, onEnter: () => { el.classList.add('is-visible'); window.gsap.fromTo(el, { y: 14 }, { y: 0, duration: 0.45, ease: 'power2.out', clearProps: 'transform' }); } });
     });
     document.querySelectorAll('[data-count]').forEach((el) => window.ScrollTrigger.create({ trigger: el, start: 'top 92%', once: true, onEnter: () => animateCounter(el) }));
   } else if ('IntersectionObserver' in window) {
