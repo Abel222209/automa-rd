@@ -1,9 +1,8 @@
 ---
 deployment:
   tasks:
-    # PENDIENTE (Abel): confirmar la ruta real del docroot de automatizard.com en el hosting.
-    # Abel indicó la carpeta "automatizard.com" (NO public_html). Ajustar DEPLOYPATH si difiere.
-    - export DEPLOYPATH=$HOME/automatizard.com/
+    # Docroot confirmado por Abel: /home/znsmexueor/automatizard.com (NO public_html).
+    - export DEPLOYPATH=/home/znsmexueor/automatizard.com/
     - /bin/mkdir -p $DEPLOYPATH/assets
     - /bin/cp -f index.html styles.css depth.css script.js depth.js sitemap.xml robots.txt llms.txt llms-full.txt favicon.ico f4dab128271751fdeff8b3f08134fc89.txt $DEPLOYPATH
     - /bin/cp -f assets/*.png $DEPLOYPATH/assets/
