@@ -95,6 +95,12 @@ El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para dem
 - **Agente de voz para un restaurante:** agente que contesta todas las llamadas que recibe el restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
 - **Captador de clientes para vendedores de vehículos (dealer):** captador que recoge toda la información y la depura hasta cerrar la negociación: capta el vehículo que busca la persona, si quiere vender su vehículo y si desea entregar un vehículo como parte de pago.
 
+## 4.6 Guías de costos y facturación electrónica
+
+- **Cuánto cuesta un chatbot de WhatsApp en RD:** https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/ . Automatiza RD no publica tarifa fija: instalación gratis y membresía mensual por proyecto cotizada tras un diagnóstico gratis de 15 minutos. La página cita, con fuente y fecha de consulta (15 dic 2026), rangos publicados por otras empresas (Botmaker, SendPulse, un reporte de Revista Mercado sobre Avify y la página oficial de Meta); no son precios de Automatiza RD.
+- **Conectar e-CF con un proveedor autorizado:** https://automatizard.com/conectar-facturacion-electronica-e-cf-rd/ . Automatiza RD conecta los sistemas del negocio con la herramienta de un proveedor autorizado por la DGII; la autorización y la certificación corresponden al proveedor y al contribuyente según aplique. Automatiza RD no es proveedor de e-CF. Datos de requisitos y plazos tomados de páginas oficiales de la DGII (consulta 15 dic 2026).
+- **Santiago y el Cibao:** https://automatizard.com/agencia-automatizacion-santiago/ cubre la sede en Santiago de los Caballeros y la atención a empresas del Cibao por llamada, WhatsApp y trabajo remoto estructurado, con sesiones presenciales cuando el levantamiento lo requiere.
+
 ## 5. Sectores que atendemos (destacados + 16 industrias)
 
 ### 5.1 Sector destacado: Dealers y venta de vehículos (República Dominicana)

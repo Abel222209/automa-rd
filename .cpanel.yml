@@ -34,3 +34,7 @@ deployment:
     - /bin/cp -f captador-clientes-dealers-vehiculos-rd/index.html $DEPLOYPATH/captador-clientes-dealers-vehiculos-rd/
     - /bin/mkdir -p $DEPLOYPATH/control-inventario-ia-rd
     - /bin/cp -f control-inventario-ia-rd/index.html $DEPLOYPATH/control-inventario-ia-rd/
+    - /bin/mkdir -p $DEPLOYPATH/cuanto-cuesta-chatbot-whatsapp-rd
+    - /bin/cp -f cuanto-cuesta-chatbot-whatsapp-rd/index.html $DEPLOYPATH/cuanto-cuesta-chatbot-whatsapp-rd/
+    - /bin/mkdir -p $DEPLOYPATH/conectar-facturacion-electronica-e-cf-rd
+    - /bin/cp -f conectar-facturacion-electronica-e-cf-rd/index.html $DEPLOYPATH/conectar-facturacion-electronica-e-cf-rd/
