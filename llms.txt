@@ -66,6 +66,8 @@
 - [IA para negocios locales en República Dominicana](https://automatizard.com/ia-para-negocios-locales/)
 - [Automatización con n8n, integración con ERP y OCR](https://automatizard.com/automatizacion-n8n-erp-ocr/)
 - [Casos reales de automatización en República Dominicana](https://automatizard.com/casos-automatizacion-rd/)
+- [Captador de clientes para dealers de vehículos en RD](https://automatizard.com/captador-clientes-dealers-vehiculos-rd/): caso real instalado; registra el vehículo que busca la persona, si vende el suyo y si lo entrega como parte de pago.
+- [Control de inventario con IA en RD](https://automatizard.com/control-inventario-ia-rd/): caso real instalado; entradas y salidas, alertas de stock bajo e indicación de cuándo comprar.
 - [Cómo elegir una agencia o solución de automatización e IA](https://automatizard.com/como-elegir-agencia-automatizacion-ia/)
 
 ### Soluciones por necesidad e industria

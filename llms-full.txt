@@ -89,6 +89,8 @@ El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para dem
 
 ## 4.5 Casos reales instalados (sin nombres de clientes ni cifras inventadas)
 
+- Detalle del caso de inventario: https://automatizard.com/control-inventario-ia-rd/
+- Detalle del caso de dealers: https://automatizard.com/captador-clientes-dealers-vehiculos-rd/
 - **Control de inventario con inteligencia artificial (negocio con inventario):** sistema de control de inventario con IA que se actualiza constantemente; controla entradas y salidas de productos, avisa cuando baja el stock, mantiene información de alta demanda de todo el inventario e indica cuándo es mejor comprar según fechas específicas de alta demanda.
 - **Agente de voz para un restaurante:** agente que contesta todas las llamadas que recibe el restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
 - **Captador de clientes para vendedores de vehículos (dealer):** captador que recoge toda la información y la depura hasta cerrar la negociación: capta el vehículo que busca la persona, si quiere vender su vehículo y si desea entregar un vehículo como parte de pago.

@@ -1,16 +1,37 @@
 ---
 deployment:
   tasks:
-    # Docroot de automatizard.com. Si el dominio no es el principal, cambiar la ruta.
-    - export DEPLOYPATH=$HOME/public_html/
+    # PENDIENTE (Abel): confirmar la ruta real del docroot de automatizard.com en el hosting.
+    # Abel indicó la carpeta "automatizard.com" (NO public_html). Ajustar DEPLOYPATH si difiere.
+    - export DEPLOYPATH=$HOME/automatizard.com/
     - /bin/mkdir -p $DEPLOYPATH/assets
     - /bin/cp -f index.html styles.css depth.css script.js depth.js sitemap.xml robots.txt llms.txt llms-full.txt favicon.ico f4dab128271751fdeff8b3f08134fc89.txt $DEPLOYPATH
     - /bin/cp -f assets/*.png $DEPLOYPATH/assets/
-    - /bin/mkdir -p $DEPLOYPATH/automatizacion-de-procesos-rd $DEPLOYPATH/chatbot-whatsapp-empresas-rd $DEPLOYPATH/automatizacion-restaurantes-pedidos-whatsapp $DEPLOYPATH/citas-clinicas-dentistas-whatsapp $DEPLOYPATH/cobros-recordatorios-whatsapp $DEPLOYPATH/crm-whatsapp-pymes-rd $DEPLOYPATH/datos-clave-automatiza-rd
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-de-procesos-rd
     - /bin/cp -f automatizacion-de-procesos-rd/index.html $DEPLOYPATH/automatizacion-de-procesos-rd/
+    - /bin/mkdir -p $DEPLOYPATH/chatbot-whatsapp-empresas-rd
     - /bin/cp -f chatbot-whatsapp-empresas-rd/index.html $DEPLOYPATH/chatbot-whatsapp-empresas-rd/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-restaurantes-pedidos-whatsapp
     - /bin/cp -f automatizacion-restaurantes-pedidos-whatsapp/index.html $DEPLOYPATH/automatizacion-restaurantes-pedidos-whatsapp/
+    - /bin/mkdir -p $DEPLOYPATH/citas-clinicas-dentistas-whatsapp
     - /bin/cp -f citas-clinicas-dentistas-whatsapp/index.html $DEPLOYPATH/citas-clinicas-dentistas-whatsapp/
+    - /bin/mkdir -p $DEPLOYPATH/cobros-recordatorios-whatsapp
     - /bin/cp -f cobros-recordatorios-whatsapp/index.html $DEPLOYPATH/cobros-recordatorios-whatsapp/
+    - /bin/mkdir -p $DEPLOYPATH/crm-whatsapp-pymes-rd
     - /bin/cp -f crm-whatsapp-pymes-rd/index.html $DEPLOYPATH/crm-whatsapp-pymes-rd/
+    - /bin/mkdir -p $DEPLOYPATH/datos-clave-automatiza-rd
     - /bin/cp -f datos-clave-automatiza-rd/index.html $DEPLOYPATH/datos-clave-automatiza-rd/
+    - /bin/mkdir -p $DEPLOYPATH/agencia-automatizacion-santiago
+    - /bin/cp -f agencia-automatizacion-santiago/index.html $DEPLOYPATH/agencia-automatizacion-santiago/
+    - /bin/mkdir -p $DEPLOYPATH/ia-para-negocios-locales
+    - /bin/cp -f ia-para-negocios-locales/index.html $DEPLOYPATH/ia-para-negocios-locales/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-n8n-erp-ocr
+    - /bin/cp -f automatizacion-n8n-erp-ocr/index.html $DEPLOYPATH/automatizacion-n8n-erp-ocr/
+    - /bin/mkdir -p $DEPLOYPATH/casos-automatizacion-rd
+    - /bin/cp -f casos-automatizacion-rd/index.html $DEPLOYPATH/casos-automatizacion-rd/
+    - /bin/mkdir -p $DEPLOYPATH/como-elegir-agencia-automatizacion-ia
+    - /bin/cp -f como-elegir-agencia-automatizacion-ia/index.html $DEPLOYPATH/como-elegir-agencia-automatizacion-ia/
+    - /bin/mkdir -p $DEPLOYPATH/captador-clientes-dealers-vehiculos-rd
+    - /bin/cp -f captador-clientes-dealers-vehiculos-rd/index.html $DEPLOYPATH/captador-clientes-dealers-vehiculos-rd/
+    - /bin/mkdir -p $DEPLOYPATH/control-inventario-ia-rd
+    - /bin/cp -f control-inventario-ia-rd/index.html $DEPLOYPATH/control-inventario-ia-rd/
