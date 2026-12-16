@@ -9,6 +9,18 @@ User-agent: Bingbot
 Allow: /
 Disallow: /cgi-bin/
 
+User-agent: Applebot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Slurp
+Allow: /
+Disallow: /cgi-bin/
+
 User-agent: GPTBot
 Allow: /
 Disallow: /cgi-bin/

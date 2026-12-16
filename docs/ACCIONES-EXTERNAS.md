@@ -9,7 +9,7 @@ Estado al 10-dic-2026 (despliegue cPanel y páginas del 16-dic: ver `INFORME-SEO
 | Bing Places | Abel | Importar desde Google Business Profile | Ficha visible en Bing Maps |
 | Apple Business Connect | Abel | Apple ID, verificación por teléfono | Ficha en Apple Maps |
 | Google Search Console (propiedad de dominio; en uso el 16-dic-2026) | Abel | Registro TXT de verificación en el DNS (Spaceship) | Enviar sitemap.xml y revisar «Cobertura» |
-| Bing Webmaster Tools | Abel | Importar desde Search Console | Sitemap procesado sin errores |
+| Bing Webmaster Tools (hecho el 16-dic-2026, ver sección 5) | Abel | Importar desde Search Console | Sitemap procesado sin errores |
 | IndexNow | Quien despliegue | Tras cada despliegue, desde la Terminal de cPanel: `cd $HOME/repositories/automa-rd && bash scripts/indexnow.sh` (Claude no puede: su proxy bloquea api.indexnow.org). Hecho el 16-dic-2026 (ver sección 4) | Respuesta HTTP 200 o 202 |
 
 Datos NAP idénticos en todas las fichas: Automatiza RD · Santiago de los Caballeros, República Dominicana · (849) 802-8229 · automatizardrd@gmail.com · https://automatizard.com/
@@ -31,3 +31,10 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
   `R=$HOME/repositories/automa-rd; { [ -d "$R/.git" ] && git -C "$R" fetch -q origin main && git -C "$R" reset -q --hard origin/main || git clone -q -b main https://github.com/Abel222209/automa-rd.git "$R"; } && cd "$R" && git log --oneline -1 && grep -E '^[[:space:]]+- ' .cpanel.yml | sed -E 's/^[[:space:]]+- //' | bash -e -c "$(cat)" && echo DEPLOY_OK`
 - **Search Console (hecho por Abel):** sitemap.xml reenviado («Correcto», 21 páginas) e indexación solicitada para `/agentes-de-voz-call-center-ia-rd/` y `/auditoria-proyectos-hechos-con-ia-rd/`. Claude no tiene acceso y no lo verificó. Siguiente: revisar en 1–2 semanas Páginas → «Indexada».
 - **IndexNow (hecho por Abel):** enviadas la portada y las 2 páginas nuevas; la API respondió sin error (cuerpo vacío). El `curl` se quedó colgado sin código, así que el HTTP 200/202 no está confirmado. Si se repite, usar `curl --max-time 30 -w '%{http_code}'` para obtener el código.
+
+## 5. Bing, otros buscadores y Sol Caribe — 16-dic-2026
+- **HECHO por Abel (reportado; Claude no tiene acceso):** Automatiza y Sol Caribe registrados en Bing Webmaster Tools (importados desde Search Console), sitemaps enviados, URL enviadas (21 de Automatiza, 26 principales de Sol Caribe) e indexación solicitada para la portada y las 2 páginas nuevas de Automatiza («URL submitted successfully»). Sol Caribe: sitemap reenviado en Google Search Console (Correcto, 52 páginas).
+- **EN PROCESO, no confirmado:** que Bing (y por extensión DuckDuckGo, Yahoo, Brave; Apple depende de Applebot) indexe los sitios. No afirmar que ya aparecen.
+- **Pendiente de despliegue:** `robots.txt` con `Applebot`, `DuckDuckBot` y `Slurp` explícitos. Tras fusionar a `main`, ejecutar en la Terminal de cPanel el comando de despliegue de la sección 4 (copia `robots.txt` al docroot) y comprobar `https://automatizard.com/robots.txt`.
+- **Pendiente (Sol Caribe):** revisar `noindex`, canonical y cabeceras en el código de solcariberd.com; no está en este repo y Claude no puede acceder al dominio desde su sesión.
+- **Seguimiento 1–2 semanas (~30-dic-2026 a 6-ene-2027):** Bing Webmaster Tools → URL Inspection (portada y 2 páginas nuevas), Sitemaps, errores de rastreo/DNS; repetir `site:automatizard.com` y `site:solcariberd.com` en Bing. Apple/Safari: sin portal de envío; no hay acción directa.
