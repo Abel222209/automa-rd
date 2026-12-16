@@ -20,5 +20,5 @@ Producción (`automatizard.com`, tras Cloudflare; hosting cPanel con docroot `/h
 
 ## Pendiente
 - IndexNow (tras desplegar también el cambio de H1): `bash scripts/indexnow.sh` desde la Terminal de cPanel (desde la sesión de Claude el proxy bloquea `api.indexnow.org`). Esperado: HTTP 200/202. No verificado como hecho.
-- Search Console: Claude no tiene acceso y NO solicitó la indexación. Abel dijo que la pide por su cuenta para `/agentes-de-voz-call-center-ia-rd/` y `/auditoria-proyectos-hechos-con-ia-rd/` (Inspección de URL → Solicitar indexación); confirmar aquí cuando esté hecha. Conviene reenviar también `sitemap.xml`.
+- Search Console (hecho hoy por Abel, no por Claude): sitemap.xml reenviado, estado «Correcto», 21 páginas descubiertas; indexación solicitada para `/agentes-de-voz-call-center-ia-rd/` y `/auditoria-proyectos-hechos-con-ia-rd/` (ambas mostraron «Se ha solicitado la indexación»). Dato reportado por Abel; Claude no tiene acceso a Search Console para comprobarlo. Solicitar indexación no garantiza que ni cuándo se indexen.
 - Medir 28 días antes/después: consultas «agente de voz con IA república dominicana», «call center con IA», «auditoría proyecto hecho con ChatGPT / Lovable»; GA4 `whatsapp_click` por `page_key`.
