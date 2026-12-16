@@ -36,7 +36,7 @@ Síntoma (comprobado por Abel): `site:automatizard.com` y `site:solcariberd.com`
 - Pedidas con los user-agent de Bingbot, Applebot y DuckDuckBot: `/`, `/robots.txt` y `/sitemap.xml` responden 200 (sin bloqueos, sin redirecciones extrañas). `www` redirige 301 al dominio sin `www`. DNS resuelve (Cloudflare).
 - No hay `.htaccess` ni `_headers` en el repo; el servidor (cPanel) podría tener uno propio que el repo no refleja y que Claude no puede ver.
 - Causa más probable (no confirmada): Bing registró un fallo de DNS en el último rastreo (23-mar-2026) y la portada quedó «Discovered but not crawled»; el dominio es poco conocido y Bing rastrea despacio los sitios nuevos. No hay evidencia de bloqueo técnico actual.
-- Mejora segura: `robots.txt` ahora nombra explícitamente `Applebot`, `DuckDuckBot` y `Slurp` (Allow: / como ya tenían Googlebot y Bingbot). Antes los cubría la regla `*`, así que el efecto práctico es mínimo; sirve de claridad. **Requiere despliegue** (cPanel; `robots.txt` ya está en `.cpanel.yml`).
+- Mejora segura: `robots.txt` ahora nombra explícitamente `Applebot`, `DuckDuckBot` y `Slurp` (Allow: / como ya tenían Googlebot y Bingbot). Antes los cubría la regla `*`, así que el efecto práctico es mínimo; sirve de claridad. **Desplegado el 16-dic-2026** por Abel en cPanel (servidor en `7072bb2`, EXIT:0); Abel verificó en vivo y Claude lo comprobó también: `https://automatizard.com/robots.txt` incluye los tres grupos.
 
 **Acciones hechas por Abel hoy (reportadas; Claude no tiene acceso a Bing Webmaster Tools):**
 - Automatiza y Sol Caribe registrados en Bing Webmaster Tools (importados desde Google Search Console); sitemaps enviados («Your sitemap was successfully submitted»); URL enviadas: las 21 del sitemap de Automatiza y 26 principales de Sol Caribe.
@@ -49,3 +49,7 @@ Síntoma (comprobado por Abel): `site:automatizard.com` y `site:solcariberd.com`
 **Sol Caribe (solcariberd.com):** no está en este repo y el proxy de esta sesión bloquea el dominio, así que Claude no pudo revisar sus páginas, robots.txt ni cabeceras. Solo consta lo que Abel verificó (robots.txt permite los rastreadores, sitemaps responden). Revisión de noindex/canonical/cabeceras pendiente de quien tenga acceso a ese código.
 
 **Seguimiento (1–2 semanas, ~30-dic-2026 a 6-ene-2027):** en Bing Webmaster Tools revisar URL Inspection de la portada y de las 2 páginas nuevas, informe de rastreo y «Sitemaps»; repetir `site:` en Bing. Si sigue «Discovered but not crawled», revisar errores de rastreo/DNS en Bing y reenviar URL.
+
+**Otros buscadores (comprobado por Abel el 16-dic-2026):** Ecosia sí muestra ambos sitios (Automatiza con URL antiguas en su índice; Sol Caribe con portada y páginas). Yandex no muestra ninguno. Mojeek devolvió 403 a la red de Abel, no verificable. Claude no pudo comprobar ninguno.
+
+**IndexNow de Sol Caribe (hecho por Abel):** el sitio no tenía clave; Abel creó `138dc65f8147a3287ac6ad503214a6cb.txt` en la raíz de solcariberd.com (verificado en vivo) y envió a IndexNow la portada, `energia-solar.html` y `cotizacion.html`, sin error. **Riesgo:** el archivo existe solo en el servidor; si Sol Caribe se despliega desde un repositorio, hay que añadirlo a ese repo o se perderá en el próximo despliegue. Claude no tiene acceso a solcariberd.com y no lo verificó.
