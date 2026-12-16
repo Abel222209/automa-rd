@@ -1,6 +1,6 @@
 # Acciones externas de visibilidad (no se pueden hacer desde el repo)
 
-Estado al 10-dic-2026. Nada de esto está verificado como hecho: se marca solo lo que se pueda comprobar.
+Estado al 10-dic-2026 (despliegue cPanel y páginas del 16-dic: ver `INFORME-SEO-2026-12-16.md`). Nada de esto está verificado como hecho: se marca solo lo que se pueda comprobar.
 
 ## 1. Fichas y indexación
 | Acción | Quién | Qué hace falta | Cómo verificarlo |
@@ -10,7 +10,7 @@ Estado al 10-dic-2026. Nada de esto está verificado como hecho: se marca solo l
 | Apple Business Connect | Abel | Apple ID, verificación por teléfono | Ficha en Apple Maps |
 | Google Search Console (propiedad de dominio) | Abel | Registro TXT de verificación en el DNS (Spaceship) | Enviar sitemap.xml y revisar «Cobertura» |
 | Bing Webmaster Tools | Abel | Importar desde Search Console | Sitemap procesado sin errores |
-| IndexNow | Quien despliegue | Tras desplegar: `bash scripts/indexnow.sh` (necesita salida a api.indexnow.org) | Respuesta HTTP 200 o 202 |
+| IndexNow | Quien despliegue | Tras cada despliegue, desde la Terminal de cPanel: `cd $HOME/repositories/automa-rd && bash scripts/indexnow.sh` (Claude no puede: su proxy bloquea api.indexnow.org). Pendiente tras el despliegue del 16-dic-2026 | Respuesta HTTP 200 o 202 |
 
 Datos NAP idénticos en todas las fichas: Automatiza RD · Santiago de los Caballeros, República Dominicana · (849) 802-8229 · automatizardrd@gmail.com · https://automatizard.com/
 No inventar horario ni dirección de calle: usar solo los que Abel confirme.
