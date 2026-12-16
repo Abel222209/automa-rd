@@ -50,6 +50,7 @@ Automatiza RD cuenta con un laboratorio / data center propio donde se almacenan 
 13. **Estudio de comportamiento del cliente en tienda (neuromarketing en punto de venta):** monitoreo de pasillos con cámaras para supermercados y cualquier negocio con alto flujo de clientes; identifica en qué zonas pasan más tiempo, qué recorridos hacen, cuánto duran frente a cada exhibición de productos y qué áreas llaman más la atención.
 14. **Posicionamiento en Google y para las inteligencias artificiales (SEO + IA):** visibilidad orgánica en Google y posicionamiento de la página web para que sea encontrada por las inteligencias artificiales cuando un usuario consulta por ese servicio.
 15. **Inteligencia artificial local (Nuestro laboratorio):** agentes y flujos corriendo localmente en infraestructura propia.
+16. **Servicios de sistema comercial (dentro de CRM, leads e integración):** actualización automática del CRM sin carga manual; integración CRM–ERP–inventario; captación por palabra clave en comentarios de Facebook e Instagram (servicio opcional, sujeto a las reglas y permisos de Meta). Detalle en https://automatizard.com/sistema-comercial-automatizado-agentes-ia-rd/
 
 ## 4.2 Buscador interactivo de soluciones, 12 simuladores y palabras clave
 
@@ -134,6 +135,9 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **CRM con WhatsApp para PYMEs y dealers:** https://automatizard.com/crm-whatsapp-pymes-rd/ — Ficha única sin duplicados, captador para dealers y propiedad total de código y datos.
 - **Agentes de voz y call center con IA:** https://automatizard.com/agentes-de-voz-call-center-ia-rd/ — Agente de voz que contesta llamadas, resuelve consultas frecuentes, toma pedidos o confirma citas y transfiere al equipo solo lo complejo; membresía cotizada a medida, sin tarifa fija publicada.
 - **Auditoría de proyectos hechos con IA:** https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/ — Revisión de seguridad, manejo de errores, propiedad de cuentas y estabilidad de proyectos armados con ChatGPT, Claude, Lovable u otra herramienta, y puesta en producción sin empezar de cero si no hace falta.
+- **Sistema comercial automatizado con agentes de IA:** https://automatizard.com/sistema-comercial-automatizado-agentes-ia-rd/ — Flujo Atención → Calificación → Seguimiento → Actualización del CRM → Reportes; actualización automática del CRM sin carga manual e integración CRM–ERP–inventario. Instalación gratis y membresía mensual a medida; IA local propia.
+- **Agentes de IA para ventas:** https://automatizard.com/agentes-ia-ventas-calificacion-seguimiento-leads-rd/ — Calificación automática de leads, seguimiento automático de prospectos, asignación a vendedores y actualización del CRM.
+- **CRM vs ERP:** https://automatizard.com/crm-vs-erp-diferencia-automatizacion-rd/ — Diferencia entre CRM y ERP, problema de la carga manual y cómo los agentes de IA conectan ambos.
 - **Guía gratuita: automatiza tu negocio:** solicitable por correo o WhatsApp (tema definitivo en preparación por Automatiza RD).
 - **WhatsApp directo:** https://wa.me/18498028229 — (849) 802-8229
 - **Correo electrónico:** automatizardrd@gmail.com
