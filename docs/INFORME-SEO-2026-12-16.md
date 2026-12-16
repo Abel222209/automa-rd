@@ -27,3 +27,25 @@ Producción (`automatizard.com`, tras Cloudflare; hosting cPanel con docroot `/h
 ## Seguimiento (no es pendiente de despliegue)
 - En 1–2 semanas, Search Console → Páginas: comprobar «Indexada» para las 2 URL nuevas.
 - Medir 28 días antes/después: consultas «agente de voz con IA república dominicana», «call center con IA», «auditoría proyecto hecho con ChatGPT / Lovable», y la portada con el H1 nuevo; GA4 `whatsapp_click` por `page_key`.
+
+## Bing y otros buscadores (16-dic-2026)
+Síntoma (comprobado por Abel): `site:automatizard.com` y `site:solcariberd.com` sin resultados en Bing, DuckDuckGo, Brave y Yahoo (todos dependen en gran parte del índice de Bing; Safari/Siri usan Applebot, que tampoco tiene portal de envío).
+
+**Revisión técnica de Automatiza (Claude, desde el repo y en vivo):**
+- Ningún `noindex` en el repo; cada página tiene `<meta name="robots" content="index, follow, max-image-preview:large">`, canonical propio correcto y sin cabecera `X-Robots-Tag`.
+- Pedidas con los user-agent de Bingbot, Applebot y DuckDuckBot: `/`, `/robots.txt` y `/sitemap.xml` responden 200 (sin bloqueos, sin redirecciones extrañas). `www` redirige 301 al dominio sin `www`. DNS resuelve (Cloudflare).
+- No hay `.htaccess` ni `_headers` en el repo; el servidor (cPanel) podría tener uno propio que el repo no refleja y que Claude no puede ver.
+- Causa más probable (no confirmada): Bing registró un fallo de DNS en el último rastreo (23-mar-2026) y la portada quedó «Discovered but not crawled»; el dominio es poco conocido y Bing rastrea despacio los sitios nuevos. No hay evidencia de bloqueo técnico actual.
+- Mejora segura: `robots.txt` ahora nombra explícitamente `Applebot`, `DuckDuckBot` y `Slurp` (Allow: / como ya tenían Googlebot y Bingbot). Antes los cubría la regla `*`, así que el efecto práctico es mínimo; sirve de claridad. **Requiere despliegue** (cPanel; `robots.txt` ya está en `.cpanel.yml`).
+
+**Acciones hechas por Abel hoy (reportadas; Claude no tiene acceso a Bing Webmaster Tools):**
+- Automatiza y Sol Caribe registrados en Bing Webmaster Tools (importados desde Google Search Console); sitemaps enviados («Your sitemap was successfully submitted»); URL enviadas: las 21 del sitemap de Automatiza y 26 principales de Sol Caribe.
+- URL Inspection de Bing: portada de Automatiza «Discovered but not crawled»; solicitada indexación de la portada y de las 2 páginas nuevas («URL submitted successfully»). Las 2 nuevas ya figuran como descubiertas el 16-dic-2026.
+- Sol Caribe: sitemap reenviado en Google Search Console (Correcto, 52 páginas).
+- Apple/Safari: sin portal de envío; depende de Applebot y de Bing.
+
+**Estado:** enviado y en proceso. **No consta que ya aparezcan en Bing ni en otros buscadores.**
+
+**Sol Caribe (solcariberd.com):** no está en este repo y el proxy de esta sesión bloquea el dominio, así que Claude no pudo revisar sus páginas, robots.txt ni cabeceras. Solo consta lo que Abel verificó (robots.txt permite los rastreadores, sitemaps responden). Revisión de noindex/canonical/cabeceras pendiente de quien tenga acceso a ese código.
+
+**Seguimiento (1–2 semanas, ~30-dic-2026 a 6-ene-2027):** en Bing Webmaster Tools revisar URL Inspection de la portada y de las 2 páginas nuevas, informe de rastreo y «Sitemaps»; repetir `site:` en Bing. Si sigue «Discovered but not crawled», revisar errores de rastreo/DNS en Bing y reenviar URL.
