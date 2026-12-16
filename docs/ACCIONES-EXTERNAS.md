@@ -10,7 +10,7 @@ Estado al 10-dic-2026 (despliegue cPanel y páginas del 16-dic: ver `INFORME-SEO
 | Apple Business Connect | Abel | Apple ID, verificación por teléfono | Ficha en Apple Maps |
 | Google Search Console (propiedad de dominio) | Abel | Registro TXT de verificación en el DNS (Spaceship) | Enviar sitemap.xml y revisar «Cobertura» |
 | Bing Webmaster Tools | Abel | Importar desde Search Console | Sitemap procesado sin errores |
-| IndexNow | Quien despliegue | Tras cada despliegue, desde la Terminal de cPanel: `cd $HOME/repositories/automa-rd && bash scripts/indexnow.sh` (Claude no puede: su proxy bloquea api.indexnow.org). Pendiente tras el despliegue del 16-dic-2026 | Respuesta HTTP 200 o 202 |
+| IndexNow | Quien despliegue | Tras cada despliegue, desde la Terminal de cPanel: `cd $HOME/repositories/automa-rd && bash scripts/indexnow.sh` (Claude no puede: su proxy bloquea api.indexnow.org). Pendiente tras el despliegue del 16-dic-2026 (y del cambio de H1 de la portada) | Respuesta HTTP 200 o 202 |
 
 Datos NAP idénticos en todas las fichas: Automatiza RD · Santiago de los Caballeros, República Dominicana · (849) 802-8229 · automatizardrd@gmail.com · https://automatizard.com/
 No inventar horario ni dirección de calle: usar solo los que Abel confirme.
@@ -24,3 +24,7 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
 - Cada enlace a WhatsApp ya lleva «Página: <página>» en el mensaje: la bandeja de WhatsApp Business muestra desde qué página escribió cada persona.
 - Para medir en analítica: crear una propiedad GA4 y pegar su ID (G-XXXXXXXXXX) en `GA4_MEASUREMENT_ID` al inicio del bloque de medición de `script.js`. Sin ID no se carga ningún script externo.
 - Evento: `whatsapp_click` con `page_path`, `page_key`, `placement` y `link_text`. Marcarlo como conversión en GA4.
+
+## 4. Registro 16-dic-2026
+- Solicitud de indexación en Search Console de `/agentes-de-voz-call-center-ia-rd/` y `/auditoria-proyectos-hechos-con-ia-rd/`: la hace Abel (Claude no tiene acceso y no la pidió). Marcar como hecha solo cuando Abel lo confirme.
+- Despliegue a producción: lo ejecuta quien tenga la Terminal de cPanel (`cd $HOME/repositories/automa-rd && git fetch origin main && git reset --hard origin/main` y luego las tareas de `.cpanel.yml`); Claude no puede acceder a cPanel.
