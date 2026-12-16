@@ -10,7 +10,7 @@ Estado al 10-dic-2026 (despliegue cPanel y páginas del 16-dic: ver `INFORME-SEO
 | Apple Business Connect | Abel | Apple ID, verificación por teléfono | Ficha en Apple Maps |
 | Google Search Console (propiedad de dominio; en uso el 16-dic-2026) | Abel | Registro TXT de verificación en el DNS (Spaceship) | Enviar sitemap.xml y revisar «Cobertura» |
 | Bing Webmaster Tools | Abel | Importar desde Search Console | Sitemap procesado sin errores |
-| IndexNow | Quien despliegue | Tras cada despliegue, desde la Terminal de cPanel: `cd $HOME/repositories/automa-rd && bash scripts/indexnow.sh` (Claude no puede: su proxy bloquea api.indexnow.org). Pendiente tras el despliegue del 16-dic-2026 (y del cambio de H1 de la portada) | Respuesta HTTP 200 o 202 |
+| IndexNow | Quien despliegue | Tras cada despliegue, desde la Terminal de cPanel: `cd $HOME/repositories/automa-rd && bash scripts/indexnow.sh` (Claude no puede: su proxy bloquea api.indexnow.org). Hecho el 16-dic-2026 (ver sección 4) | Respuesta HTTP 200 o 202 |
 
 Datos NAP idénticos en todas las fichas: Automatiza RD · Santiago de los Caballeros, República Dominicana · (849) 802-8229 · automatizardrd@gmail.com · https://automatizard.com/
 No inventar horario ni dirección de calle: usar solo los que Abel confirme.
@@ -25,6 +25,9 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
 - Para medir en analítica: crear una propiedad GA4 y pegar su ID (G-XXXXXXXXXX) en `GA4_MEASUREMENT_ID` al inicio del bloque de medición de `script.js`. Sin ID no se carga ningún script externo.
 - Evento: `whatsapp_click` con `page_path`, `page_key`, `placement` y `link_text`. Marcarlo como conversión en GA4.
 
-## 4. Registro 16-dic-2026
-- HECHO 16-dic-2026 (por Abel, reportado a Claude): Search Console con sitemap.xml reenviado (procesado, «Correcto», 21 páginas) e indexación solicitada para `/agentes-de-voz-call-center-ia-rd/` y `/auditoria-proyectos-hechos-con-ia-rd/` («Se ha solicitado la indexación»). Claude no tiene acceso a Search Console y no lo verificó. Siguiente: revisar en 1–2 semanas Páginas → «Indexada» para ambas URL.
-- Despliegue a producción: lo ejecuta quien tenga la Terminal de cPanel (`cd $HOME/repositories/automa-rd && git fetch origin main && git reset --hard origin/main` y luego las tareas de `.cpanel.yml`); Claude no puede acceder a cPanel.
+## 4. Registro 16-dic-2026 (todo hecho)
+- **Despliegue (hecho):** Abel, en la Terminal de cPanel (Spaceship, server4), actualizó el repo del servidor a `main` (HEAD `f49d63c`) y ejecutó las tareas de `.cpanel.yml` (EXIT:0). Producción verificada: portada con el H1 nuevo, 2 páginas nuevas y sitemap en 200.
+- **Comando de despliegue vigente** (ignora la sangría del YAML; con `'^  - '` o un número de espacios que no coincida no copia nada y no avisa):
+  `R=$HOME/repositories/automa-rd; { [ -d "$R/.git" ] && git -C "$R" fetch -q origin main && git -C "$R" reset -q --hard origin/main || git clone -q -b main https://github.com/Abel222209/automa-rd.git "$R"; } && cd "$R" && git log --oneline -1 && grep -E '^[[:space:]]+- ' .cpanel.yml | sed -E 's/^[[:space:]]+- //' | bash -e -c "$(cat)" && echo DEPLOY_OK`
+- **Search Console (hecho por Abel):** sitemap.xml reenviado («Correcto», 21 páginas) e indexación solicitada para `/agentes-de-voz-call-center-ia-rd/` y `/auditoria-proyectos-hechos-con-ia-rd/`. Claude no tiene acceso y no lo verificó. Siguiente: revisar en 1–2 semanas Páginas → «Indexada».
+- **IndexNow (hecho por Abel):** enviadas la portada y las 2 páginas nuevas; la API respondió sin error (cuerpo vacío). El `curl` se quedó colgado sin código, así que el HTTP 200/202 no está confirmado. Si se repite, usar `curl --max-time 30 -w '%{http_code}'` para obtener el código.
