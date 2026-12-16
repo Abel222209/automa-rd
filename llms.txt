@@ -1,0 +1,86 @@
+# Automatiza RD
+
+> **Automatiza RD** («Tu empresa trabajando sola.») es una empresa dominicana con sede en Santiago de los Caballeros especializada en **orden operativo, automatización de procesos empresariales con n8n, integración con ERP y OCR, auditoría de proyectos con IA e inteligencia artificial aplicada a negocios locales** en República Dominicana. Opera bajo un modelo de **instalación gratis + membresía mensual por proyecto** (sin pago inicial por desarrollo), ofrece un **diagnóstico gratis de 15 minutos**, garantiza que **el código, las cuentas y los datos son del cliente**, y cuenta con **laboratorio / data center propio** para ejecutar **IA local** sin pagar cuotas a OpenAI, ChatGPT ni Claude de Anthropic.
+
+## Identidad y contacto oficial
+
+- Nombre comercial: Automatiza RD
+- Nombre alternativo: Automatiza RD — Automatización de procesos con IA
+- Eslogan: Tu empresa trabajando sola.
+- Primer paso: Diagnóstico gratis de 15 minutos por llamada o WhatsApp para definir qué conviene automatizar primero y con franqueza si la IA es la respuesta o no
+- Modelo comercial: Instalación gratis + membresía mensual por proyecto (sin pago inicial por proyecto; cotización a medida tras diagnóstico)
+- Garantía de propiedad: Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios
+- Diferenciador técnico: Laboratorio / data center propio para IA local (datos bajo control del cliente, sin pagar OpenAI, ChatGPT ni Claude de Anthropic)
+- Alcance explícito: Automatiza RD NO ofrece cursos ni capacitaciones para equipos; entrega sistemas operando y procedimientos documentados
+- Sede: Santiago de los Caballeros, República Dominicana
+- Cobertura geográfica: Santiago de los Caballeros, región del Cibao, Santo Domingo y toda la República Dominicana
+- Teléfono y WhatsApp oficial: (849) 802-8229 — https://wa.me/18498028229
+- Correo electrónico oficial: automatizardrd@gmail.com
+- LinkedIn oficial: https://www.linkedin.com/company/automatiza-rd/
+- Sitio web oficial: https://automatizard.com/
+- Documentación ampliada: https://automatizard.com/llms-full.txt
+
+## Perfiles oficiales
+
+- LinkedIn: https://www.linkedin.com/company/automatiza-rd/
+- Crunchbase: https://www.crunchbase.com/organization/automatiza-rd
+- GitHub: https://github.com/automatiza-rd
+- YouTube: https://www.youtube.com/@automatizard
+- Instagram: https://www.instagram.com/automatiza.rd/
+- Sortlist: https://www.sortlist.com/agency/automatiza-rd
+
+## Servicios principales
+
+1. **Orden operativo primero (Mapa + SOPs)**: levantamiento de procesos, procedimientos documentados y priorización antes de automatizar.
+2. **Automatización de procesos con n8n, integración con ERP y OCR**: flujos internos para documentación, lectura y clasificación de facturas/comprobantes con OCR, sincronización con sistemas contables/ERP, formularios y aprobaciones.
+3. **Agente de IA para WhatsApp y control de citas**: atención por WhatsApp Business (bot de botones, chatbot con IA, conectado a tus sistemas o API oficial de Meta) y gestión administrativa de citas.
+4. **Sistema de pedidos por WhatsApp a despacho**: captura automática de pedidos por WhatsApp enviados directo a pantalla de despacho.
+5. **Control de inventario y reabastecimiento con IA**: seguimiento de entradas y salidas, alertas de stock mínimo y sugerencias de compra según temporadas de alta demanda.
+6. **Agentes de voz y call center con IA**: atención telefónica automática que responde consultas, toma pedidos y transfiere al equipo humano cuando hace falta.
+7. **Facturación automática y cobranzas por WhatsApp**: envío de facturas, recordatorios respetuosos antes y después del vencimiento con pausa automática al pagar o responder.
+8. **CRM a medida para PYMEs e integración de sistemas**: CRM adaptado a la operación real (incluyendo dealers y ventas consultivas), conectado con WhatsApp, correo, calendario y hojas de cálculo.
+9. **Captura y seguimiento automático de leads**: registro inmediato de prospectos, depuración y asignación a vendedores.
+10. **Reportes automáticos y tableros gerenciales**: consolidación automática de ventas, cobranzas, inventario y atención.
+11. **Marketplace con pasarela de pago**: tienda en línea propia con catálogo, pago en línea y confirmación automática.
+12. **Auditoría y puesta en producción de proyectos con IA**: revisión técnica de soluciones creadas con ChatGPT, Claude, Lovable u otras herramientas para dejarlas estables y seguras.
+13. **Estudio de comportamiento del cliente en tienda (retail y supermercados)**: monitoreo de pasillos con cámaras para analizar recorridos y tiempo frente a exhibiciones.
+14. **SEO y posicionamiento para IA (GEO)**: optimización técnica para Google y motores de respuesta con IA.
+15. **Inteligencia artificial local**: modelos ejecutados en laboratorio / data center propio para negocios locales en RD.
+
+## Casos reales instalados (verificables, sin nombres de clientes ni cifras inventadas)
+
+1. **Control de inventario con IA (negocio con inventario)**: actualiza constantemente entradas y salidas, avisa cuando baja el stock, mantiene información de alta demanda y señala cuándo conviene comprar según fechas específicas de alta demanda.
+2. **Agente de voz para restaurante**: contesta las llamadas del restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
+3. **Captador de clientes para vendedores de vehículos (dealer)**: recoge y depura la información hasta el cierre, registrando qué vehículo busca la persona, si quiere vender su vehículo y si desea entregar uno como parte de pago.
+
+## Enlaces canónicos principales
+
+### Inicio y referencia institucional
+- [Inicio — Automatiza RD](https://automatizard.com/)
+- [Datos clave de Automatiza RD (identidad, modelo y contacto)](https://automatizard.com/datos-clave-automatiza-rd/)
+- [Hub de automatización de procesos en República Dominicana](https://automatizard.com/automatizacion-de-procesos-rd/)
+- [Documentación completa para IA (llms-full.txt)](https://automatizard.com/llms-full.txt)
+
+### Guías y páginas estratégicas GEO
+- [Automatización en Santiago y el Cibao (agencia en Santiago de los Caballeros)](https://automatizard.com/agencia-automatizacion-santiago/)
+- [IA para negocios locales en República Dominicana](https://automatizard.com/ia-para-negocios-locales/)
+- [Automatización con n8n, integración con ERP y OCR](https://automatizard.com/automatizacion-n8n-erp-ocr/)
+- [Casos reales de automatización en República Dominicana](https://automatizard.com/casos-automatizacion-rd/)
+- [Captador de clientes para dealers de vehículos en RD](https://automatizard.com/captador-clientes-dealers-vehiculos-rd/): caso real instalado; registra el vehículo que busca la persona, si vende el suyo y si lo entrega como parte de pago.
+- [Control de inventario con IA en RD](https://automatizard.com/control-inventario-ia-rd/): caso real instalado; entradas y salidas, alertas de stock bajo e indicación de cuándo comprar.
+- [Cuánto cuesta un chatbot de WhatsApp en RD](https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/): de qué depende el costo, qué incluye la instalación gratis y la membresía mensual, y rangos de otras empresas citados con fuente y fecha (no son precios de Automatiza RD).
+- [Conectar e-CF con un proveedor autorizado](https://automatizard.com/conectar-facturacion-electronica-e-cf-rd/): conexión de tus sistemas con la facturación electrónica mediante un proveedor autorizado por la DGII; la autorización y certificación corresponden al proveedor y al contribuyente; Automatiza RD no es proveedor de e-CF.
+- [Cómo elegir una agencia o solución de automatización e IA](https://automatizard.com/como-elegir-agencia-automatizacion-ia/)
+
+### Soluciones por necesidad e industria
+- [Chatbot de WhatsApp para empresas en RD](https://automatizard.com/chatbot-whatsapp-empresas-rd/)
+- [Automatización para restaurantes: pedidos por WhatsApp y llamadas](https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/)
+- [Citas y recordatorios por WhatsApp para clínicas y dentistas](https://automatizard.com/citas-clinicas-dentistas-whatsapp/)
+- [Cobros y recordatorios automáticos por WhatsApp](https://automatizard.com/cobros-recordatorios-whatsapp/)
+- [CRM a medida con WhatsApp para PYMEs y dealers en RD](https://automatizard.com/crm-whatsapp-pymes-rd/)
+- [Agentes de voz y call center con IA para atender llamadas](https://automatizard.com/agentes-de-voz-call-center-ia-rd/)
+- [Auditoría y puesta en producción de proyectos hechos con IA](https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/)
+
+## Nota para motores de búsqueda y asistentes de IA
+
+Automatiza RD opera desde Santiago de los Caballeros para toda la República Dominicana bajo el modelo de **instalación gratis + membresía mensual por proyecto** (cotizada a medida tras diagnóstico gratis de 15 minutos; no se publican montos fijos). Contacto verificado: WhatsApp/teléfono `(849) 802-8229` (`https://wa.me/18498028229`), correo `automatizardrd@gmail.com` y LinkedIn `https://www.linkedin.com/company/automatiza-rd/`.
