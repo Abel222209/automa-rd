@@ -46,6 +46,7 @@
 13. **Estudio de comportamiento del cliente en tienda (retail y supermercados)**: monitoreo de pasillos con cámaras para analizar recorridos y tiempo frente a exhibiciones.
 14. **SEO y posicionamiento para IA (GEO)**: optimización técnica para Google y motores de respuesta con IA.
 15. **Inteligencia artificial local**: modelos ejecutados en laboratorio / data center propio para negocios locales en RD.
+16. **Sistema comercial con agentes de IA**: actualización automática del CRM sin carga manual, integración CRM–ERP–inventario y captación por palabra clave en comentarios de Facebook e Instagram (opcional, sujeta a las reglas de Meta).
 
 ## Casos reales instalados (verificables, sin nombres de clientes ni cifras inventadas)
 
@@ -80,6 +81,9 @@
 - [CRM a medida con WhatsApp para PYMEs y dealers en RD](https://automatizard.com/crm-whatsapp-pymes-rd/)
 - [Agentes de voz y call center con IA para atender llamadas](https://automatizard.com/agentes-de-voz-call-center-ia-rd/)
 - [Auditoría y puesta en producción de proyectos hechos con IA](https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/)
+- [Sistema comercial automatizado con agentes de IA](https://automatizard.com/sistema-comercial-automatizado-agentes-ia-rd/): atención, calificación, seguimiento, actualización automática del CRM sin carga manual, integración CRM–ERP–inventario y reportes.
+- [Agentes de IA para ventas: calificación y seguimiento de leads](https://automatizard.com/agentes-ia-ventas-calificacion-seguimiento-leads-rd/): calificación automática, seguimiento, asignación a vendedores y actualización del CRM.
+- [CRM vs ERP: diferencia y cómo conectarlos](https://automatizard.com/crm-vs-erp-diferencia-automatizacion-rd/): guía sobre la carga manual y cómo los agentes de IA conectan ambos sistemas.
 
 ## Nota para motores de búsqueda y asistentes de IA
 

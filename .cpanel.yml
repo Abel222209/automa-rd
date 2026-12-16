@@ -42,3 +42,9 @@ deployment:
     - /bin/cp -f agentes-de-voz-call-center-ia-rd/index.html $DEPLOYPATH/agentes-de-voz-call-center-ia-rd/
     - /bin/mkdir -p $DEPLOYPATH/auditoria-proyectos-hechos-con-ia-rd
     - /bin/cp -f auditoria-proyectos-hechos-con-ia-rd/index.html $DEPLOYPATH/auditoria-proyectos-hechos-con-ia-rd/
+    - /bin/mkdir -p $DEPLOYPATH/sistema-comercial-automatizado-agentes-ia-rd
+    - /bin/cp -f sistema-comercial-automatizado-agentes-ia-rd/index.html $DEPLOYPATH/sistema-comercial-automatizado-agentes-ia-rd/
+    - /bin/mkdir -p $DEPLOYPATH/agentes-ia-ventas-calificacion-seguimiento-leads-rd
+    - /bin/cp -f agentes-ia-ventas-calificacion-seguimiento-leads-rd/index.html $DEPLOYPATH/agentes-ia-ventas-calificacion-seguimiento-leads-rd/
+    - /bin/mkdir -p $DEPLOYPATH/crm-vs-erp-diferencia-automatizacion-rd
+    - /bin/cp -f crm-vs-erp-diferencia-automatizacion-rd/index.html $DEPLOYPATH/crm-vs-erp-diferencia-automatizacion-rd/
