@@ -45,7 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hero) {
     const wm = document.createElement('img');
     wm.className = 'depth-logo';
-    wm.src = '/assets/logo-automatiza-rd-verde-transparente.png?v=20261212-m14';
+    wm.src = '/assets/logo-automatiza-rd-verde-transparente.png?v=20261217-m15';
     wm.alt = '';
     wm.setAttribute('aria-hidden', 'true');
     hero.insertBefore(wm, hero.firstChild);

@@ -51,6 +51,14 @@ document.addEventListener('DOMContentLoaded', () => {
     window.dataLayer.push(Object.assign({ event: 'whatsapp_click' }, params));
     if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', params);
   };
+  // Eventos clave de GA4 (GTM-MQDN7PNG / G-ZKNRVEYC3S): quote_form_submit y phone_click.
+  // Cada acción emite UN solo evento: los formularios emiten quote_form_submit (no whatsapp_click)
+  // y whatsapp_click queda solo para los enlaces wa.me.
+  const trackEvent = (name, extra) => {
+    const params = Object.assign({ page_path: pagePath }, extra || {});
+    window.dataLayer.push(Object.assign({ event: name }, params));
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  };
   const placementOf = (el) => {
     if (el.closest('.mobile-drawer')) return 'menu_movil';
     if (el.closest('.site-header')) return 'cabecera';
@@ -69,9 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
     if (a) trackWhatsapp(placementOf(a), a.textContent);
+    const tel = e.target.closest && e.target.closest('a[href^="tel:" i]');
+    if (tel) trackEvent('phone_click');
   }, true);
-  const waForm = document.getElementById('contact-form');
-  if (waForm) waForm.addEventListener('submit', () => trackWhatsapp('formulario', 'Agendar por WhatsApp'), true);
 
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
@@ -88,6 +96,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      trackEvent('quote_form_submit', { form_type: 'diagnostico' });
       const g = (id) => (document.getElementById(id)?.value || '').trim();
       const pageTitle = (document.body.dataset.pageTitle || '').trim();
       const lines = ['Hola Automatiza RD, quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.', pageTitle ? `Página consultada: ${pageTitle}` : '', `Nombre: ${g('f-nombre')}`, `Empresa: ${g('f-empresa')}`, `WhatsApp: ${g('f-whatsapp')}`, `Proceso a automatizar: ${g('f-proceso')}`].filter(Boolean);
@@ -432,6 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (guideForm) {
     guideForm.addEventListener('submit', (e) => {
       e.preventDefault();
+      trackEvent('quote_form_submit', { form_type: 'guia' });
       const contacto = (document.getElementById('g-contacto')?.value || '').trim();
       const empresa = (document.getElementById('g-empresa')?.value || '').trim();
       const msg = ['Hola Automatiza RD, quiero recibir la guía gratuita sobre automatización para mi negocio.', `Correo o WhatsApp: ${contacto}`, empresa ? `Empresa: ${empresa}` : ''].filter(Boolean).join('\n');
