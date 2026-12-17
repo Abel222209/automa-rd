@@ -45,4 +45,5 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
 - Cambio en `script.js` (commit de merge `5e0b308`, PR 9): `#contact-form` emite `quote_form_submit` (`form_type: diagnostico`, `page_path`) y ya no `whatsapp_click`; `#guide-form` emite `quote_form_submit` con `form_type: guia`; enlaces `tel:` emiten `phone_click` (`page_path`); `whatsapp_click` queda solo para enlaces wa.me. Assets con `?v=20261217-m15`.
 - Verificado en local (Playwright, un solo evento por acción). **Despliegue a producción pendiente** de ejecutar el comando de la sección 4 en cPanel; luego comprobar que `https://automatizard.com/script.js` contiene `quote_form_submit` y `phone_click`.
 - Ojo: `guia` cuenta como `quote_form_submit`; si no se quiere que infle el evento clave, excluir `form_type = guia` en GA4 o decidir un evento aparte.
-- Hoy no hay enlaces `tel:` en el sitio (el teléfono se muestra como texto): `phone_click` solo disparará si se añaden.
+- Enlaces `tel:+18498028229` añadidos (17-dic-2026) en las 22 páginas: en el bloque de contacto y en el pie, con el texto visible idéntico (el enlace hereda color, peso y sin subrayado por la regla global `a`). Assets ahora `?v=20261217-m16`.
+- `form_type = guia` queda como valor distinguible dentro de `quote_form_submit` (sin evento aparte).
