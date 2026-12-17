@@ -40,3 +40,9 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
 - **Seguimiento 1–2 semanas (~30-dic-2026 a 6-ene-2027):** Bing Webmaster Tools → URL Inspection (portada y 2 páginas nuevas), Sitemaps, errores de rastreo/DNS; repetir `site:automatizard.com` y `site:solcariberd.com` en Bing. Apple/Safari: sin portal de envío; no hay acción directa.
 - **Otros buscadores (Abel, 16-dic-2026):** Ecosia sí muestra ambos sitios (Automatiza con URL antiguas); Yandex no muestra ninguno; Mojeek dio 403 a la red de Abel (sin verificar). Claude no lo comprobó. Revisar Yandex en el seguimiento de 1–2 semanas (Yandex Webmaster si se quiere forzar el envío).
 - **IndexNow Sol Caribe (hecho por Abel):** clave `138dc65f8147a3287ac6ad503214a6cb.txt` creada en la raíz de solcariberd.com (verificada en vivo); enviadas portada, `energia-solar.html` y `cotizacion.html` sin error. **Pendiente:** guardar ese archivo en el repo de Sol Caribe si existe uno, o se perderá al desplegar; no es verificable desde esta sesión.
+
+## 6. Medición GA4 — 17-dic-2026
+- Cambio en `script.js` (commit de merge `5e0b308`, PR 9): `#contact-form` emite `quote_form_submit` (`form_type: diagnostico`, `page_path`) y ya no `whatsapp_click`; `#guide-form` emite `quote_form_submit` con `form_type: guia`; enlaces `tel:` emiten `phone_click` (`page_path`); `whatsapp_click` queda solo para enlaces wa.me. Assets con `?v=20261217-m15`.
+- Verificado en local (Playwright, un solo evento por acción). **Despliegue a producción pendiente** de ejecutar el comando de la sección 4 en cPanel; luego comprobar que `https://automatizard.com/script.js` contiene `quote_form_submit` y `phone_click`.
+- Ojo: `guia` cuenta como `quote_form_submit`; si no se quiere que infle el evento clave, excluir `form_type = guia` en GA4 o decidir un evento aparte.
+- Hoy no hay enlaces `tel:` en el sitio (el teléfono se muestra como texto): `phone_click` solo disparará si se añaden.
