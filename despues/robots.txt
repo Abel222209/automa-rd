@@ -1,0 +1,58 @@
+# Automatiza RD — robots.txt (SEO y GEO para buscadores y agentes de IA)
+# Sitio oficial: https://automatizard.com/
+
+User-agent: Googlebot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Applebot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: DuckDuckBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Slurp
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /cgi-bin/
+
+User-agent: *
+Allow: /
+Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
+
+Sitemap: https://automatizard.com/sitemap.xml
