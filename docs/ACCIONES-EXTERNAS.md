@@ -47,3 +47,9 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
 - Ojo: `guia` cuenta como `quote_form_submit`; si no se quiere que infle el evento clave, excluir `form_type = guia` en GA4 o decidir un evento aparte.
 - Enlaces `tel:+18498028229` añadidos (17-dic-2026) en las 22 páginas: en el bloque de contacto y en el pie, con el texto visible idéntico (el enlace hereda color, peso y sin subrayado por la regla global `a`). Assets ahora `?v=20261217-m16`.
 - `form_type = guia` queda como valor distinguible dentro de `quote_form_submit` (sin evento aparte).
+
+## 7. Ahrefs: «Page has links to broken page» (22 URL) — 18-dic-2026
+- **Causa probable:** la ofuscación de correos de Cloudflare (Scrape Shield, activa por defecto) convierte cada `mailto:` y cada correo visible en un enlace a `/cdn-cgi/l/email-protection`, que los rastreadores ven como 404. Las 22 páginas tienen el correo en el bloque de contacto, lo que encaja con 22 páginas afectadas y 1 sola URL 404. No se pudo ver el HTML crudo de producción desde la sesión de Claude: confirmar en Ahrefs que la URL rota es `/cdn-cgi/l/email-protection`.
+- **Cambio en el repo:** los enlaces `mailto:` de las 22 páginas van envueltos en `<!--email_off-->…<!--/email_off-->`, que Cloudflare respeta. Visualmente no cambia nada. Requiere desplegar con el comando de la sección 4.
+- **Alternativa (Abel, en Cloudflare):** Security → Settings → Email Address Obfuscation → Off. Con el cambio del repo no hace falta.
+- **Después de desplegar:** relanzar el rastreo en Ahrefs Site Audit y comprobar que el error baja a 0.
