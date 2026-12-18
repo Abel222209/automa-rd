@@ -61,6 +61,7 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   const placementOf = (el) => {
     if (el.closest('.mobile-drawer')) return 'menu_movil';
+    if (el.closest('.mobile-cta-bar')) return 'barra_movil';
     if (el.closest('.site-header')) return 'cabecera';
     if (el.closest('.site-footer')) return 'pie';
     if (el.closest('.hero, .page-hero')) return 'hero';
@@ -80,6 +81,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const tel = e.target.closest && e.target.closest('a[href^="tel:" i]');
     if (tel) trackEvent('phone_click');
   }, true);
+
+  // --- Barra fija de contacto en móvil -------------------------------------
+  // WhatsApp + Llamar siempre a un toque en pantallas pequeñas. Los clics usan la
+  // medición de arriba: whatsapp_click (placement «barra_movil») y phone_click.
+  if (!document.querySelector('.mobile-cta-bar')) {
+    const waText = encodeURIComponent(`Hola Automatiza RD, quiero agendar mi diagnóstico gratis de 15 minutos. Página: ${pageKey}`);
+    const bar = document.createElement('div');
+    bar.className = 'mobile-cta-bar';
+    bar.setAttribute('role', 'region');
+    bar.setAttribute('aria-label', 'Contacto rápido');
+    bar.innerHTML = `<a class="mcb-wa" href="https://wa.me/18498028229?text=${waText}" target="_blank" rel="noopener">`
+      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c0-.1-.3-.2-.5-.3Z"/></svg>'
+      + 'Escríbenos por WhatsApp</a>'
+      + '<a class="mcb-tel" href="tel:+18498028229" aria-label="Llamar al (849) 802-8229">'
+      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.3 1Z"/></svg>'
+      + 'Llamar</a>';
+    document.body.appendChild(bar);
+    document.body.classList.add('has-mobile-cta');
+    const footer = document.querySelector('.site-footer');
+    let footerVisible = false;
+    const syncBar = () => bar.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6 && !footerVisible);
+    if (footer && 'IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { footerVisible = entries[0].isIntersecting; syncBar(); }).observe(footer);
+    }
+    window.addEventListener('scroll', syncBar, { passive: true });
+    syncBar();
+  }
+
+  // Tablas comparativas: en móvil cada fila se muestra como tarjeta con su etiqueta.
+  document.querySelectorAll('.comparison-table').forEach((table) => {
+    const heads = Array.from(table.querySelectorAll('thead th')).map((th) => th.textContent.trim());
+    table.querySelectorAll('tbody tr').forEach((tr) => {
+      Array.from(tr.children).forEach((td, i) => { if (heads[i] && !td.hasAttribute('data-label')) td.setAttribute('data-label', heads[i]); });
+    });
+  });
 
   const faqItems = document.querySelectorAll('.faq-item');
   faqItems.forEach((item) => {
@@ -110,7 +146,8 @@ document.addEventListener('DOMContentLoaded', () => {
     el.dataset.counted = 'true';
     const target = parseInt(el.dataset.count || '0', 10), prefix = el.dataset.prefix || '', suffix = el.dataset.suffix || '', start = performance.now();
     const step = (now) => {
-      const t = Math.min(1, (now - start) / 850);
+      // rAF puede entregar un «now» anterior a «start»: sin el Math.max el contador mostraba números negativos.
+      const t = Math.min(1, Math.max(0, (now - start) / 850));
       el.textContent = `${prefix}${Math.round(target * (1 - Math.pow(1 - t, 3)))}${suffix}`;
       if (t < 1) requestAnimationFrame(step);
     };
