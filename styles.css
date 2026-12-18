@@ -694,3 +694,62 @@ p { margin: 0; }
 @media (max-width: 1023px) { .facts-services { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 680px) { .facts-row { grid-template-columns: minmax(0, 1fr); padding: 14px 16px; } .facts-services { grid-template-columns: minmax(0, 1fr); } }
 .subpage-card p a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   MEJORAS DE DISEÑO (dic. 2026): jerarquía, CTAs y móvil
+   ========================================================================== */
+
+/* IA local: el título no tenía tamaño propio y quedaba pegado al párrafo */
+.local-ai-grid h2 { font-size: clamp(1.85rem, 3.2vw, 2.65rem); color: #FAF7F2; margin-bottom: 16px; text-wrap: balance; }
+
+/* Tarjetas de servicio: «Quiero este» es la acción principal, debe verse como tal */
+.btn-service { color: #FAF7F2; background-color: var(--accent-terracotta); border-color: var(--accent-terracotta); box-shadow: 0 6px 16px -10px rgba(182, 73, 38, 0.7); }
+.btn-service:hover { background-color: var(--accent-terracotta-hover); border-color: var(--accent-terracotta-hover); color: #FAF7F2; }
+
+/* Guías: «Qué hace» con ✓ y «Qué NO hace» con ✕ para distinguirlas de un vistazo */
+.subpage-card.is-does, .subpage-card.is-limits { border-top: 3px solid var(--accent-sage); }
+.subpage-card.is-limits { border-top-color: var(--accent-terracotta); }
+.subpage-card.is-does .subpage-list, .subpage-card.is-limits .subpage-list { list-style: none; padding-left: 0; }
+.subpage-card.is-does .subpage-list li, .subpage-card.is-limits .subpage-list li { position: relative; padding-left: 28px; }
+.subpage-card.is-does .subpage-list li::before, .subpage-card.is-limits .subpage-list li::before {
+  position: absolute; left: 0; top: 0.12em; width: 19px; height: 19px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.72rem; font-weight: 700; line-height: 1;
+}
+.subpage-card.is-does .subpage-list li::before { content: "✓"; color: #FAF7F2; background: var(--accent-sage); }
+.subpage-card.is-limits .subpage-list li::before { content: "✕"; color: var(--accent-terracotta); background: rgba(182, 73, 38, 0.12); }
+
+/* Tablas comparativas: en móvil cada fila pasa a ser una tarjeta legible */
+@media (max-width: 680px) {
+  .comparison-table-wrap { overflow: visible; background: transparent; border: 0; box-shadow: none; }
+  .comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .comparison-table, .comparison-table tbody, .comparison-table tr, .comparison-table td { display: block; width: 100%; }
+  .comparison-table tr { background: #FAF7F2; border: 1px solid var(--border-light); border-radius: var(--radius-md); box-shadow: var(--shadow-card-light); margin-bottom: 12px; overflow: hidden; }
+  .comparison-table td { border-bottom: 1px solid var(--border-light); padding: 10px 16px; }
+  .comparison-table td:first-child { background: var(--bg-obsidian); color: #FAF7F2; font-family: var(--font-display); font-size: 1.02rem; }
+  .comparison-table td:first-child strong { color: #FAF7F2; }
+  .comparison-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.06em; color: var(--accent-terracotta); margin-bottom: 3px; }
+  .comparison-table tr td:last-child { border-bottom: 0; }
+}
+
+/* Barra fija de contacto en móvil (la crea script.js) */
+.mobile-cta-bar { display: none; }
+@media (max-width: 759px) {
+  .mobile-cta-bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; display: flex; gap: 8px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(16, 21, 20, 0.94); border-top: 1px solid rgba(245, 242, 235, 0.12);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+    transform: translateY(110%); transition: transform 0.3s ease;
+  }
+  .mobile-cta-bar.is-visible { transform: translateY(0); }
+  .mobile-cta-bar a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
+    border-radius: var(--radius-sm); font-weight: 600; font-size: 0.95rem; text-decoration: none;
+  }
+  .mobile-cta-bar svg { width: 19px; height: 19px; flex: none; }
+  .mobile-cta-bar .mcb-wa { flex: 1; background: var(--accent-terracotta); color: #FAF7F2; }
+  .mobile-cta-bar .mcb-tel { flex: 0 0 auto; padding-inline: 18px; color: #FAF7F2; border: 1px solid rgba(245, 242, 235, 0.35); }
+  .mobile-cta-bar a:focus-visible { outline: 2px solid #FAF7F2; outline-offset: 2px; }
+  body.has-mobile-cta { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: reduce) { .mobile-cta-bar { transition: none; } }

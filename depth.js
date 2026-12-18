@@ -84,6 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* 5. Pointer-driven 3D tilt + light that follows the cursor on cards and simulators */
   if (finePointer) {
+    // Solo los simuladores giran en 3D; en tarjetas con texto largo el giro dificultaba la lectura.
     const hosts = document.querySelectorAll('.sim-stage, .service-card, .sector-card, .membership-pillar, .diff-card, .guarantee-point, .case-card');
     hosts.forEach((el) => {
       el.classList.add('tilt-host');
@@ -91,7 +92,7 @@ document.addEventListener('DOMContentLoaded', () => {
       glow.className = 'glow-follow';
       glow.setAttribute('aria-hidden', 'true');
       el.insertBefore(glow, el.firstChild);
-      const max = el.classList.contains('sim-stage') ? 3.2 : 6;
+      const max = el.classList.contains('sim-stage') ? 3.2 : 0;
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         const px = (e.clientX - r.left) / r.width;
@@ -106,19 +107,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  /* 6. Scroll-velocity skew on the big grids (fluid, scroll-reactive feel) */
-  const grids = gsap.utils.toArray('.services-grid, .sim-grid, .sectors-grid');
-  if (grids.length) {
-    const skewTo = gsap.quickTo(grids, 'skewY', { duration: 0.6, ease: 'power3.out' });
-    let idle;
-    ST.create({
-      onUpdate: (self) => {
-        skewTo(gsap.utils.clamp(-1.6, 1.6, self.getVelocity() / -520));
-        clearTimeout(idle);
-        idle = setTimeout(() => skewTo(0), 90);
-      }
-    });
-  }
+  /* 6. (Retirado) La inclinación de las rejillas al hacer scroll torcía el texto de las tarjetas mientras se leía. */
 
   /* 7. Headline sweeps: kickers and counters stay visible (never opacity: 0) */
   gsap.utils.toArray('.section-kicker').forEach((k) => {
@@ -141,8 +130,8 @@ document.addEventListener('DOMContentLoaded', () => {
   /* 8. Timeline steps: sequential rise with perspective */
   const steps = gsap.utils.toArray('.timeline-step');
   if (steps.length) {
-    steps.forEach((s, i) => gsap.fromTo(s, { y: 60, rotationX: -12, transformPerspective: 900 }, {
-      y: 0, rotationX: 0, duration: 0.9, ease: 'power3.out', delay: i * 0.05,
+    steps.forEach((s, i) => gsap.fromTo(s, { y: 40 }, {
+      y: 0, clearProps: 'transform', duration: 0.9, ease: 'power3.out', delay: i * 0.05,
       scrollTrigger: { trigger: s, start: 'top 90%', once: true }
     }));
   }
