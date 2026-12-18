@@ -48,3 +48,5 @@ deployment:
     - /bin/cp -f agentes-ia-ventas-calificacion-seguimiento-leads-rd/index.html $DEPLOYPATH/agentes-ia-ventas-calificacion-seguimiento-leads-rd/
     - /bin/mkdir -p $DEPLOYPATH/crm-vs-erp-diferencia-automatizacion-rd
     - /bin/cp -f crm-vs-erp-diferencia-automatizacion-rd/index.html $DEPLOYPATH/crm-vs-erp-diferencia-automatizacion-rd/
+    - /bin/mkdir -p $DEPLOYPATH/agencia-automatizacion-ia-rd
+    - /bin/cp -f agencia-automatizacion-ia-rd/index.html $DEPLOYPATH/agencia-automatizacion-ia-rd/

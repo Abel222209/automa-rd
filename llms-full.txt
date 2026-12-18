@@ -22,7 +22,7 @@
 ## 2. Modelo comercial y garantía de propiedad
 
 - **Diagnóstico gratis de 15 minutos:** llamada directa para revisar la operación, identificar qué conviene automatizar primero y decir con franqueza si la IA es la respuesta o no.
-- **Membresía mensual, instalación gratis:** sin cobro por desarrollo inicial ni pago por proyecto; el cliente prueba en su operación real y continúa solo si le funciona.
+- **Membresía mensual, instalación gratis:** sin cobro por desarrollo inicial ni pago por proyecto.
 - **El código y los datos son tuyos:** todas las integraciones se configuran en las cuentas del cliente y a su nombre; código, cuentas y SOPs permanecen bajo su propiedad; sin intermediarios.
 
 ## 3. Nuestro laboratorio: IA local en data center propio
@@ -98,14 +98,14 @@ El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para dem
 
 ## 4.6 Guías de costos y facturación electrónica
 
-- **Cuánto cuesta un chatbot de WhatsApp en RD:** https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/ . Automatiza RD no publica tarifa fija: instalación gratis y membresía mensual por proyecto cotizada tras un diagnóstico gratis de 15 minutos. La página cita, con fuente y fecha de consulta (15 dic 2026), rangos publicados por otras empresas (Botmaker, SendPulse, un reporte de Revista Mercado sobre Avify y la página oficial de Meta); no son precios de Automatiza RD.
+- **Cuánto cuesta un chatbot de WhatsApp en RD:** https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/ . Automatiza RD no publica tarifa fija: instalación gratis y membresía mensual por proyecto cotizada tras un diagnóstico gratis de 15 minutos. La página explica los factores que cambian la cotización y aclara que los costos de terceros (por ejemplo, la API oficial de Meta) se confirman en el diagnóstico; no publica cifras de otras empresas.
 - **Conectar e-CF con un proveedor autorizado:** https://automatizard.com/conectar-facturacion-electronica-e-cf-rd/ . Automatiza RD conecta los sistemas del negocio con la herramienta de un proveedor autorizado por la DGII; la autorización y la certificación corresponden al proveedor y al contribuyente según aplique. Automatiza RD no es proveedor de e-CF. Datos de requisitos y plazos tomados de páginas oficiales de la DGII (consulta 15 dic 2026).
 - **Santiago y el Cibao:** https://automatizard.com/agencia-automatizacion-santiago/ cubre la sede en Santiago de los Caballeros y la atención a empresas del Cibao por llamada, WhatsApp y trabajo remoto estructurado, con sesiones presenciales cuando el levantamiento lo requiere.
 
 ## 5. Sectores que atendemos (destacados + 16 industrias)
 
 ### 5.1 Sector destacado: Dealers y venta de vehículos (República Dominicana)
-Software para dealers en República Dominicana, CRM para dealers y automatización para concesionarios e importadores: captura desde WhatsApp, redes sociales y portales de clasificados; CRM depurado sin duplicados con vehículo buscado, presupuesto, inicial y plazo; envío de expedientes a financiamiento de vehículos a los bancos; agenda de test drive, recordatorios, recuperación de ausentes, cobros y cuotas; e inventario vivo de unidades (disponible, separado, vendido o en tránsito).
+Software para dealers en República Dominicana, CRM para dealers y automatización para concesionarios e importadores: captura desde WhatsApp, redes sociales y portales de clasificados; CRM depurado sin duplicados con vehículo buscado, presupuesto, inicial y plazo; preparación del expediente para la entidad de financiamiento que elija el dealer; agenda de test drive, recordatorios, recuperación de ausentes, cobros y cuotas; e inventario vivo de unidades (disponible, separado, vendido o en tránsito).
 
 ### 5.2 Sector destacado: Dentistas, médicos y clínicas
 Sistema de citas para dentistas, agente IA para clínicas y recordatorios de citas por WhatsApp: reserva 24/7 en lenguaje natural sin llamar; recordatorios 48h, 24h y 2h antes con botones Confirmar o Cambiar; reasignación automática de cancelaciones a lista de espera; controles y reactivación de pacientes; solicitud automática de valoración en Google e historial administrativo. Alcance claro: gestiona únicamente citas y seguimiento administrativo; nunca decide tratamientos ni opina sobre salud.
@@ -126,7 +126,8 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 
 ## 6. Páginas dedicadas por servicio, recurso gratuito y contacto
 
-- **Hub de servicios:** https://automatizard.com/automatizacion-de-procesos-rd/ — Automatización de procesos para empresas en República Dominicana.
+- **Hub de servicios por situación:** https://automatizard.com/automatizacion-de-procesos-rd/ — Qué automatizar según la situación de la empresa (mensajes sin atender, llamadas, citas, cobros, leads, inventario, sistemas desconectados) con enlace a cada servicio.
+- **Agencia de automatización con IA en RD:** https://automatizard.com/agencia-automatizacion-ia-rd/ — Quiénes somos, cómo trabajamos, qué puedes verificar y qué no hacemos ni prometemos (sin cursos, sin precios publicados).
 - **Chatbot de WhatsApp en RD:** https://automatizard.com/chatbot-whatsapp-empresas-rd/ — Bot de botones vs agente de IA, API oficial de Meta, traspaso a humano y componentes de costo (sin tarifas fijas inventadas).
 - **Restaurantes (pedidos WhatsApp + voz):** https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/ — Pedidos por WhatsApp y llamadas telefónicas con pago en línea o efectivo contra entrega.
 - **Clínicas y dentistas (citas por WhatsApp):** https://automatizard.com/citas-clinicas-dentistas-whatsapp/ — Agenda, recordatorios 48h/24h/2h y lista de espera; nunca decide tratamientos ni opina sobre salud.

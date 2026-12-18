@@ -69,8 +69,9 @@
 - [Casos reales de automatización en República Dominicana](https://automatizard.com/casos-automatizacion-rd/)
 - [Captador de clientes para dealers de vehículos en RD](https://automatizard.com/captador-clientes-dealers-vehiculos-rd/): caso real instalado; registra el vehículo que busca la persona, si vende el suyo y si lo entrega como parte de pago.
 - [Control de inventario con IA en RD](https://automatizard.com/control-inventario-ia-rd/): caso real instalado; entradas y salidas, alertas de stock bajo e indicación de cuándo comprar.
-- [Cuánto cuesta un chatbot de WhatsApp en RD](https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/): de qué depende el costo, qué incluye la instalación gratis y la membresía mensual, y rangos de otras empresas citados con fuente y fecha (no son precios de Automatiza RD).
+- [Cuánto cuesta un chatbot de WhatsApp en RD](https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/): cómo se cotiza con Automatiza RD (instalación gratis y membresía mensual por proyecto, sin tarifa publicada), qué factores cambian la cotización y qué costos de terceros se confirman en el diagnóstico.
 - [Conectar e-CF con un proveedor autorizado](https://automatizard.com/conectar-facturacion-electronica-e-cf-rd/): conexión de tus sistemas con la facturación electrónica mediante un proveedor autorizado por la DGII; la autorización y certificación corresponden al proveedor y al contribuyente; Automatiza RD no es proveedor de e-CF.
+- [Agencia de automatización con IA en RD: quiénes somos y cómo trabajamos](https://automatizard.com/agencia-automatizacion-ia-rd/): qué hacemos, qué no hacemos, qué puedes verificar y cómo es el modelo de instalación gratis y membresía mensual.
 - [Cómo elegir una agencia o solución de automatización e IA](https://automatizard.com/como-elegir-agencia-automatizacion-ia/)
 
 ### Soluciones por necesidad e industria

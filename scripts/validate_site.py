@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+"""Validador estático del sitio (sin dependencias). Uso: python3 scripts/validate_site.py
+Falla (exit 1) si hay: títulos/descripciones/H1 duplicados o H1 != 1, canonical incorrecto, noindex,
+JSON-LD inválido, enlaces internos rotos, páginas huérfanas, sitemap desincronizado (o con llms*.txt),
+pie de enlaces distinto entre páginas, términos prohibidos de competencia, o promesas de salida no aprobadas."""
+import re, glob, json, os, sys, hashlib
+root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
+pages = sorted(glob.glob('*/index.html')) + ['index.html']
+U = lambda f: '/' if f == 'index.html' else '/' + f[:-10]
+urls = {U(f): f for f in pages}
+errs = []
+titles, descs, h1s, footers = {}, {}, {}, {}
+inbound = {u: 0 for u in urls}
+BAN = ['Botmaker', 'SendPulse', 'Avify', 'Revista Mercado', 'cancela cuando quieras', 'sin permanencia', 'sin contrato', 'GoodFirms', 'Clutch.co']
+for f in pages:
+    s = open(f).read(); u = U(f)
+    t = re.search(r'<title>(.*?)</title>', s); d = re.search(r'name="description" content="(.*?)"', s)
+    if not t or not d: errs.append(f'{f}: falta title/description'); continue
+    titles.setdefault(t[1], []).append(f); descs.setdefault(d[1], []).append(f)
+    if len(t[1]) > 62: errs.append(f'{f}: title >62 ({len(t[1])})')
+    if len(d[1]) > 165: errs.append(f'{f}: description >165 ({len(d[1])})')
+    h = re.findall(r'<h1[^>]*>(.*?)</h1>', s, re.S)
+    if len(h) != 1: errs.append(f'{f}: {len(h)} H1')
+    else: h1s.setdefault(re.sub('<[^>]+>', '', h[0]).strip(), []).append(f)
+    c = re.search(r'rel="canonical" href="(.*?)"', s)
+    if not c or c[1] != 'https://automatizard.com' + u + ('' if u == '/' else '/')[0:0] : errs.append(f'{f}: canonical {c and c[1]}')
+    if 'noindex' in s.lower(): errs.append(f'{f}: noindex')
+    for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
+        try: json.loads(m[1])
+        except Exception as e: errs.append(f'{f}: JSON-LD inválido {e}')
+    for w in BAN:
+        if w.lower() in s.lower(): errs.append(f'{f}: término prohibido «{w}»')
+    for m in re.finditer(r'href="(/[^"]*)"', s):
+        p = m[1].split('#')[0].split('?')[0]
+        if not p: continue
+        if p in urls:
+            if p != u: inbound[p] += 1
+        elif not os.path.exists(p.lstrip('/')): errs.append(f'{f}: enlace roto {m[1]}')
+    fm = re.search(r'<div class="footer-seo-links".*?</div>\s*<div class="footer-seo-links footer-profiles".*?</div>', s, re.S)
+    if not fm: errs.append(f'{f}: pie unificado ausente')
+    else: footers.setdefault(hashlib.md5(fm[0].encode()).hexdigest(), []).append(f)
+for name, dct in (('title', titles), ('description', descs), ('H1', h1s)):
+    for k, v in dct.items():
+        if len(v) > 1: errs.append(f'{name} duplicado en {v}')
+if len(footers) > 1: errs.append(f'pie distinto entre páginas: {[v for v in footers.values()]}')
+errs += [f'página huérfana {u}' for u, n in inbound.items() if n == 0]
+sm = re.findall(r'<loc>https://automatizard.com([^<]*)', open('sitemap.xml').read())
+errs += [f'sitemap sin {u}' for u in urls if u not in sm]
+errs += [f'sitemap con URL no-página {u}' for u in sm if u not in urls]
+for f in ['llms.txt', 'llms-full.txt', 'robots.txt']:
+    if not os.path.exists(f): errs.append(f'falta {f}')
+for f in ['llms.txt', 'llms-full.txt']:
+    for w in BAN:
+        if w.lower() in open(f).read().lower(): errs.append(f'{f}: término prohibido «{w}»')
+cp = open('.cpanel.yml').read()
+errs += [f'.cpanel.yml no copia {u.strip("/")}' for u in urls if u != '/' and u.strip('/') + '/index.html' not in cp]
+print(f'{len(pages)} páginas revisadas; {len(errs)} problemas')
+for e in errs: print(' -', e)
+sys.exit(1 if errs else 0)
