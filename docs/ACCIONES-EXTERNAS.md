@@ -53,3 +53,9 @@ No inventar horario ni dirección de calle: usar solo los que Abel confirme.
 - **Cambio en el repo:** los enlaces `mailto:` de las 22 páginas van envueltos en `<!--email_off-->…<!--/email_off-->`, que Cloudflare respeta. Visualmente no cambia nada. Requiere desplegar con el comando de la sección 4.
 - **Alternativa (Abel, en Cloudflare):** Security → Settings → Email Address Obfuscation → Off. Con el cambio del repo no hace falta.
 - **Después de desplegar:** relanzar el rastreo en Ahrefs Site Audit y comprobar que el error baja a 0.
+
+## 7. Misión por intenciones + 5 capas — 18-dic-2026
+- En `main` tras el PR de esta misión (detalle en `INFORME-SEO-2026-12-18.md`, plan en `PLAN-SEO-5-CAPAS-2027.md`). **Pendiente de desplegar** con el comando de la sección 4 (copia ahora también `agencia-automatizacion-ia-rd`). El script de despliegue no cambia.
+- Después de desplegar, verificar en producción: `/agencia-automatizacion-ia-rd/` 200, `sitemap.xml` sin `llms` y con 23 URL, `cuanto-cuesta-chatbot-whatsapp-rd` sin «Botmaker», y `script.js` con `quote_form_submit` y `phone_click`; luego reenviar sitemap en Search Console y Bing, y solicitar indexación de `/agencia-automatizacion-ia-rd/` (Abel).
+- Preguntas abiertas para Abel: ver «Preguntas para Abel» en `INFORME-SEO-2026-12-18.md`.
+
