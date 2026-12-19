@@ -8,6 +8,7 @@
   --ops-panel-2: #11221A;
   --ops-line: rgba(182, 242, 74, 0.16);
   --ops-line-strong: rgba(182, 242, 74, 0.38);
+  --ops-border-mobile: rgba(182, 242, 74, 0.45);
   --ops-lime: #B6F24A;
   --ops-green: #46B982;
   --ops-text: #E8F3EA;
@@ -289,7 +290,7 @@
   .ops-catalog { border-right: 0; border-bottom: 1px solid var(--ops-line); flex-direction: row; flex-wrap: wrap; gap: 10px 16px; padding: 14px 12px; }
   .ops-group { flex: 1 1 100%; }
   .ops-group-title { margin-left: 2px; }
-  .ops-item { display: inline-flex; width: auto; max-width: 100%; margin: 0 4px 6px 0; border-color: var(--ops-line); }
+  .ops-item { display: inline-flex; width: auto; max-width: 100%; margin: 0 4px 6px 0; border-color: var(--ops-border-mobile); }
   .ops-panel { padding: 18px 14px 0; }
   .ops-stage-bar { padding: 10px 14px; }
   .ops-flow { grid-template-columns: minmax(0, 1fr); gap: 22px; }
