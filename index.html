@@ -339,7 +339,7 @@
       </nav>
 
       <button id="menu-toggle" class="menu-toggle" type="button" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-drawer">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false">
           <line x1="4" y1="7" x2="20" y2="7"></line>
           <line x1="4" y1="12" x2="20" y2="12"></line>
           <line x1="4" y1="17" x2="20" y2="17"></line>
@@ -348,7 +348,7 @@
     </div>
   </header>
 
-  <div id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil">
+  <nav id="mobile-drawer" class="mobile-drawer" aria-label="Menú móvil">
     <ul>
       <li><a href="#simuladores">Simuladores en vivo</a></li>
       <li><a href="#membresia">Membresía mensual</a></li>
@@ -359,7 +359,7 @@
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a class="btn btn-primary btn-block" href="#contacto">Cotizar membresía</a>
-  </div>
+  </nav>
 
   <main id="contenido">
     <section id="inicio" class="hero">
@@ -401,7 +401,7 @@
           </div>
         </div>
 
-        <div class="sim-stage" aria-label="Simulador interactivo de pedidos por WhatsApp a despacho">
+        <div class="sim-stage" role="region" aria-label="Simulador interactivo de pedidos por WhatsApp a despacho">
           <div class="sim-stage-head">
             <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR DESTACADO &middot; WHATSAPP &rarr; DESPACHO</span>
             <span id="sim-dispatch-badge" class="sim-badge">Capturando...</span>
@@ -433,13 +433,13 @@
 
           <div class="sim-stage-foot">
             <button id="btn-sim-wa" type="button" class="btn-sim-action">Simular otro pedido</button>
-            <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20el%20sistema%20de%20pedidos%20por%20WhatsApp%20a%20despacho." target="_blank" rel="noopener noreferrer">Quiero este &rarr;</a>
+            <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20el%20sistema%20de%20pedidos%20por%20WhatsApp%20a%20despacho." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: sistema de pedidos por WhatsApp a despacho">Quiero este &rarr;</a>
           </div>
         </div>
       </div>
 
       <div class="container">
-        <div id="buscador" class="hero-finder" aria-label="Buscador interactivo de soluciones de automatización">
+        <div id="buscador" class="hero-finder" role="region" aria-label="Buscador interactivo de soluciones de automatización">
           <div class="finder-top">
             <h2 class="finder-title">¿Qué quieres automatizar en tu empresa?</h2>
             <div class="finder-prompt-rotator" aria-live="polite"><span class="live-dot" aria-hidden="true"></span><span id="finder-prompt-text">¿Quieres automatizar tus cobranzas por WhatsApp?</span></div>
@@ -480,7 +480,7 @@
             </div>
             <div class="finder-res-actions">
               <div class="finder-res-row">
-                <a id="finder-res-wa" class="btn-sim-cta" href="https://wa.me/18498028229" target="_blank" rel="noopener noreferrer">Quiero este por WhatsApp &rarr;</a>
+                <a id="finder-res-wa" class="btn-sim-cta" href="https://wa.me/18498028229" target="_blank" rel="noopener noreferrer" aria-label="Quiero este por WhatsApp: Agente de IA para WhatsApp y pedidos a despacho">Quiero este por WhatsApp &rarr;</a>
                 <!--email_off--><a id="finder-res-mail" class="btn-sim-action" href="mailto:automatizardrd@gmail.com">Enviar por correo</a><!--/email_off-->
               </div>
               <div class="finder-res-links">
@@ -498,7 +498,7 @@
       </div>
     </section>
 
-    <div class="counter-strip" aria-label="Resumen de la oferta">
+    <section class="counter-strip" aria-label="Resumen de la oferta">
       <div class="container counter-grid">
         <div class="counter-item">
           <span class="counter-val" data-count="0" data-prefix="$">$0</span>
@@ -517,7 +517,7 @@
           <span class="counter-label">IA local disponible en laboratorio propio</span>
         </div>
       </div>
-    </div>
+    </section>
 
     <section id="membresia" class="section section-stone">
       <div class="container">
@@ -565,7 +565,7 @@
           </div>
         </div>
 
-        <div class="guarantee-strip reveal" aria-label="Garantía de propiedad">
+        <div class="guarantee-strip reveal" role="region" aria-label="Garantía de propiedad">
           <div>
             <div class="section-kicker">Garantía de propiedad</div>
             <h3>El código y los datos son tuyos.</h3>
@@ -1116,7 +1116,7 @@
               <li>Instalación sin costo</li>
               <li>Membresía mensual por proyecto</li>
             </ul>
-            <a id="ops-cta" class="ops-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20este%20simulador%3A%20WhatsApp%20%E2%86%92%20Despacho.%20Quiero%20agendar%20mi%20diagn%C3%B3stico%20gratis%20de%2015%20minutos.%20P%C3%A1gina%3A%20inicio" target="_blank" rel="noopener noreferrer">Quiero este</a>
+            <a id="ops-cta" class="ops-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20este%20simulador%3A%20WhatsApp%20%E2%86%92%20Despacho.%20Quiero%20agendar%20mi%20diagn%C3%B3stico%20gratis%20de%2015%20minutos.%20P%C3%A1gina%3A%20inicio" target="_blank" rel="noopener noreferrer" aria-label="Quiero este: WhatsApp → Despacho">Quiero este</a>
             <p class="ops-cta-note">Simulador elegido: <strong id="ops-cta-sim">WhatsApp → Despacho</strong>. Se abre WhatsApp con tu elección ya seleccionada. La membresía se cotiza a medida.</p>
           </aside>
         </div>
@@ -1229,7 +1229,7 @@
               <h3>Agente de IA para WhatsApp y control de citas</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Chatbot WhatsApp con IA conectado a tu información oficial y control de citas diseñado para que a las personas no se les pierdan sus citas, aplicable a cualquier sector económico.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Automatizar WhatsApp con atención inmediata todo el día mientras tu equipo cierra ventas.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20la%20membres%C3%ADa%20para%20Agente%20de%20IA%20para%20WhatsApp." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/chatbot-whatsapp-empresas-rd/">Ver guía Chatbot &rarr;</a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20la%20membres%C3%ADa%20para%20Agente%20de%20IA%20para%20WhatsApp." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Agente de IA para WhatsApp y control de citas"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/chatbot-whatsapp-empresas-rd/">Ver guía Chatbot &rarr;</a></div>
             </div>
           </article>
           <article class="service-card reveal">
@@ -1249,7 +1249,7 @@
               <h3>Sistema de pedidos por WhatsApp a despacho</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Captura pedidos por WhatsApp con productos, cantidades y precios, y los muestra al instante en tu pantalla de despacho listos para preparar.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Cero pedidos perdidos en chats y entregas ordenadas desde el primer mensaje del cliente.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20el%20Sistema%20de%20pedidos%20por%20WhatsApp%20a%20despacho." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/automatizacion-restaurantes-pedidos-whatsapp/">Ver Restaurantes &rarr;</a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20el%20Sistema%20de%20pedidos%20por%20WhatsApp%20a%20despacho." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Sistema de pedidos por WhatsApp a despacho"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/automatizacion-restaurantes-pedidos-whatsapp/">Ver Restaurantes &rarr;</a></div>
             </div>
           </article>
           <article class="service-card reveal" data-delay="1">
@@ -1271,7 +1271,7 @@
               <h3>Automatizar inventario y reabastecimiento</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Monitorea existencias en tiempo real, detecta quiebres antes de que ocurran y genera alertas y órdenes de compra sugeridas.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Planeación de inventario ordenada, menos faltantes en productos clave y reposición a tiempo.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20la%20membres%C3%ADa%20para%20Automatizaci%C3%B3n%20de%20inventario." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20la%20membres%C3%ADa%20para%20Automatizaci%C3%B3n%20de%20inventario." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Automatizar inventario y reabastecimiento"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
             </div>
           </article>
           <article class="service-card reveal" data-delay="1">
@@ -1292,7 +1292,7 @@
               <h3>Facturación automática y automatizar cobranzas</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Emite y envía facturas o estados de cuenta, dispara recordatorios automáticos por WhatsApp antes y después del vencimiento y registra pagos.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Cobranza puntual, menos atrasos y menos desgaste administrativo persiguiendo transferencias.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Facturaci%C3%B3n%20autom%C3%A1tica%20y%20cobranzas." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/cobros-recordatorios-whatsapp/">Ver Cobros WhatsApp &rarr;</a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Facturaci%C3%B3n%20autom%C3%A1tica%20y%20cobranzas." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Facturación automática y automatizar cobranzas"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/cobros-recordatorios-whatsapp/">Ver Cobros WhatsApp &rarr;</a></div>
             </div>
           </article>
           <article class="service-card service-extra reveal">
@@ -1314,7 +1314,7 @@
               <h3>Automatización interna de empresas con n8n</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Automatizamos procesos internos de empresas con n8n, incluyendo documentación, control de facturas, contabilidad, validación de formularios y aprobaciones.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Operaciones constantes bajo reglas claras, sin pagar licencias costosas por usuario.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20la%20membres%C3%ADa%20para%20Automatizaci%C3%B3n%20con%20n8n." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20la%20membres%C3%ADa%20para%20Automatizaci%C3%B3n%20con%20n8n." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Automatización interna de empresas con n8n"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
             </div>
           </article>
           <article class="service-card service-extra reveal">
@@ -1336,7 +1336,7 @@
               <h3>Agentes de voz y call center con IA</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Agentes de voz que responden llamadas entrantes, resuelven consultas frecuentes, confirman citas y transfieren al equipo humano solo lo complejo.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Atención telefónica constante sin saturar a tu recepción ni perder llamadas de clientes nuevos.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Agentes%20de%20voz%20y%20call%20center%20con%20IA." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/agentes-de-voz-call-center-ia-rd/">Ver agentes de voz &rarr;</a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Agentes%20de%20voz%20y%20call%20center%20con%20IA." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Agentes de voz y call center con IA"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/agentes-de-voz-call-center-ia-rd/">Ver agentes de voz &rarr;</a></div>
             </div>
           </article>
           <article class="service-card service-extra reveal">
@@ -1363,7 +1363,7 @@
               <h3>CRM a medida para pymes e integración de sistemas</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Desarrollamos CRM adaptados a cada persona y negocio, integrados con correo, calendario, formularios y software administrativo para mantener toda la empresa conectada. Incluye la <strong>integración CRM–ERP–inventario</strong> y la <strong>actualización automática del CRM sin carga manual</strong>: <a href="/sistema-comercial-automatizado-agentes-ia-rd/">ver el sistema comercial con agentes de IA</a> y <a href="/crm-vs-erp-diferencia-automatizacion-rd/">la diferencia entre CRM y ERP</a>.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Una sola fuente de verdad para todo el equipo, sin contactos extraviados ni doble digitación.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20CRM%20para%20pymes%20e%20integraci%C3%B3n%20de%20sistemas." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/crm-whatsapp-pymes-rd/">Ver CRM WhatsApp &rarr;</a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20CRM%20para%20pymes%20e%20integraci%C3%B3n%20de%20sistemas." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: CRM a medida para pymes e integración de sistemas"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a><a class="btn-service-link" href="/crm-whatsapp-pymes-rd/">Ver CRM WhatsApp &rarr;</a></div>
             </div>
           </article>
           <article class="service-card service-extra reveal" data-delay="1">
@@ -1382,7 +1382,7 @@
               <h3>Captura y seguimiento de leads</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Registra cada prospecto de campañas, web o WhatsApp, lo asigna al vendedor y dispara alertas si no se atiende a tiempo. Agentes de IA califican y dan seguimiento a cada lead (<a href="/agentes-ia-ventas-calificacion-seguimiento-leads-rd/">ver cómo</a>), y como servicio opcional hacemos <strong>captación por palabra clave en comentarios de Facebook e Instagram</strong>, sujeta a las reglas de Meta.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Ninguna cotización se enfría por olvido y sabes en qué etapa está cada oportunidad comercial.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Captura%20y%20seguimiento%20de%20leads." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Captura%20y%20seguimiento%20de%20leads." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Captura y seguimiento de leads"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
             </div>
           </article>
           <article class="service-card service-extra reveal">
@@ -1402,7 +1402,7 @@
               <h3>Reportes automáticos y tableros</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Consolida ventas, cobranzas, inventario y atención al cliente en tableros actualizados y envíos programados para gerencia.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Visibilidad diaria del negocio sin perder horas de oficina armando tablas a mano.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Reportes%20autom%C3%A1ticos%20y%20tableros." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Reportes%20autom%C3%A1ticos%20y%20tableros." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Reportes automáticos y tableros"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
             </div>
           </article>
           <article class="service-card service-extra reveal" data-delay="1">
@@ -1424,7 +1424,7 @@
               <h3>Marketplace con pasarela de pago</h3>
               <div class="service-block"><span class="service-label">Qué hace</span><p>Desarrollo de tienda en línea o marketplace propio con catálogo, carrito, pasarela de pago integrada y confirmación automática de pedidos.</p></div>
               <div class="service-block gain"><span class="service-label">Qué ganas</span><p>Ventas en línea cobradas automáticamente y conectadas directo a tu inventario y despacho.</p></div>
-              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20un%20Marketplace%20con%20pasarela%20de%20pago." target="_blank" rel="noopener noreferrer"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
+              <div class="service-footer"><a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20un%20Marketplace%20con%20pasarela%20de%20pago." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Marketplace con pasarela de pago"><span>Quiero este</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></a></div>
             </div>
           </article>
           <article class="service-card featured-service service-extra reveal">
@@ -1477,7 +1477,7 @@
                 <p>Estudio de mercado y neuromarketing en punto de venta para supermercados y cualquier negocio con alto tráfico que quiera entender el comportamiento en su área de exhibición.</p>
               </div>
               <div class="service-footer">
-                <a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20el%20Estudio%20de%20comportamiento%20del%20cliente%20en%20tienda%20(neuromarketing%20con%20c%C3%A1maras%20en%20pasillos)." target="_blank" rel="noopener noreferrer">
+                <a class="btn-service" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20el%20Estudio%20de%20comportamiento%20del%20cliente%20en%20tienda%20(neuromarketing%20con%20c%C3%A1maras%20en%20pasillos)." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Estudio de comportamiento del cliente en tienda">
                   <span>Quiero este</span>
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
                 </a>
@@ -1500,7 +1500,7 @@
             <span class="diff-tag">Diferenciador &middot; Google + IA</span>
             <h3>Posicionamiento en Google y para las inteligencias artificiales</h3>
             <p>Estructuramos tu página web para posicionarla en Google y para que sea encontrada por las inteligencias artificiales: cuando alguien le pregunta a una IA por tu servicio, que encuentre tu negocio.</p>
-            <a class="btn-sim-cta btn-sim-cta-start" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Posicionamiento%20en%20Google%20y%20SEO." target="_blank" rel="noopener noreferrer">Quiero este &rarr;</a>
+            <a class="btn-sim-cta btn-sim-cta-start" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20cotizar%20Posicionamiento%20en%20Google%20y%20SEO." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Posicionamiento en Google y para las inteligencias artificiales">Quiero este &rarr;</a>
           </article>
 
           <article class="diff-card reveal" data-delay="1">
@@ -1566,7 +1566,7 @@
           </ul>
         </div>
 
-        <div class="sim-stage reveal" data-delay="1" aria-label="Simulador de procesamiento en IA local">
+        <div class="sim-stage reveal" data-delay="1" role="region" aria-label="Simulador de procesamiento en IA local">
           <div class="sim-stage-head">
             <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR &middot; IA LOCAL (DATA CENTER PROPIO)</span>
             <span id="sim-loc-badge" class="sim-badge">En espera de consulta</span>
@@ -1585,7 +1585,7 @@
           </div>
           <div class="sim-stage-foot">
             <div class="sim-foot-controls"><button id="btn-sim-local" type="button" class="btn-sim-action">Probar consulta local</button><button id="btn-reset-local" type="button" class="btn-sim-reset">Restablecer</button></div>
-            <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20me%20interesa%20la%20IA%20local%20en%20su%20laboratorio%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer">Quiero este &rarr;</a>
+            <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20me%20interesa%20la%20IA%20local%20en%20su%20laboratorio%20para%20mi%20empresa." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Inteligencia artificial local en laboratorio propio">Quiero este &rarr;</a>
           </div>
         </div>
       </div>
@@ -1660,7 +1660,7 @@
               </ul>
             </div>
 
-            <div id="sim-dealer" class="sim-stage" aria-label="Simulador interactivo para dealers de vehículos">
+            <div id="sim-dealer" class="sim-stage" role="region" aria-label="Simulador interactivo para dealers de vehículos">
               <div class="sim-stage-head">
                 <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR &middot; DEALER DE VEHÍCULOS</span>
                 <span id="sim-dlr-badge" class="sim-badge">Consulta por WhatsApp</span>
@@ -1677,7 +1677,7 @@
               </div>
               <div class="sim-stage-foot">
                 <div class="sim-foot-controls"><button id="btn-sim-dealer" type="button" class="btn-sim-action">Avanzar flujo dealer</button><button id="btn-reset-dealer" type="button" class="btn-sim-reset">Restablecer</button></div>
-                <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20el%20CRM%20y%20automatizaci%C3%B3n%20para%20mi%20dealer%20de%20veh%C3%ADculos." target="_blank" rel="noopener noreferrer">Quiero este &rarr;</a>
+                <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20el%20CRM%20y%20automatizaci%C3%B3n%20para%20mi%20dealer%20de%20veh%C3%ADculos." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: CRM y automatización para dealers de vehículos">Quiero este &rarr;</a>
               </div>
             </div>
 
@@ -1709,7 +1709,7 @@
               <div class="spotlight-disclaimer"><strong>Alcance claro:</strong> el sistema gestiona únicamente citas, agenda y seguimiento administrativo; nunca decide tratamientos ni opina sobre salud. <a href="/citas-clinicas-dentistas-whatsapp/" style="color: var(--accent-terracotta); font-weight: 600;">Ver página de citas para clínicas &rarr;</a></div>
             </div>
 
-            <div id="sim-clinica" class="sim-stage" aria-label="Simulador interactivo para clínicas y dentistas">
+            <div id="sim-clinica" class="sim-stage" role="region" aria-label="Simulador interactivo para clínicas y dentistas">
               <div class="sim-stage-head">
                 <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR &middot; CLÍNICA / DENTISTA</span>
                 <span id="sim-cln-badge" class="sim-badge">Cita reservada 24/7</span>
@@ -1725,7 +1725,7 @@
               </div>
               <div class="sim-stage-foot">
                 <div class="sim-foot-controls"><button id="btn-sim-clinic" type="button" class="btn-sim-action">Avanzar ciclo de cita</button><button id="btn-reset-clinic" type="button" class="btn-sim-reset">Restablecer</button></div>
-                <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20el%20sistema%20de%20citas%20y%20recordatorios%20por%20WhatsApp%20para%20mi%20cl%C3%ADnica." target="_blank" rel="noopener noreferrer">Quiero este &rarr;</a>
+                <a class="btn-sim-cta" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20quiero%20el%20sistema%20de%20citas%20y%20recordatorios%20por%20WhatsApp%20para%20mi%20cl%C3%ADnica." target="_blank" rel="noopener noreferrer" aria-label="Quiero este: Sistema de citas y recordatorios por WhatsApp para clínicas y dentistas">Quiero este &rarr;</a>
               </div>
             </div>
           </div>
@@ -1886,8 +1886,9 @@
             <span class="guide-draft-note">Tema definitivo en preparación por Automatiza RD</span>
           </div>
           <form id="guide-form" class="guide-form">
-            <div><label for="g-contacto">Tu correo electrónico o WhatsApp</label><input id="g-contacto" name="contacto" type="text" required placeholder="tu@empresa.com o (809) 000-0000"></div>
-            <div><label for="g-empresa">Empresa (opcional)</label><input id="g-empresa" name="empresa" type="text" placeholder="Nombre de tu negocio"></div>
+            <p class="form-required-note">Los campos marcados con <span class="req-mark" aria-hidden="true">*</span> son obligatorios.</p>
+            <div><label for="g-contacto">Tu correo electrónico o WhatsApp <span class="req-mark" aria-hidden="true">*</span></label><input id="g-contacto" name="contacto" type="text" required placeholder="tu@empresa.com o (809) 000-0000"></div>
+            <div><label for="g-empresa">Empresa (opcional)</label><input id="g-empresa" name="empresa" type="text" placeholder="Nombre de tu negocio" autocomplete="organization"></div>
             <button class="btn btn-primary" type="submit">Solicitar guía gratis por WhatsApp <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg></button>
             <p class="guide-form-note">Al enviar se abrirá WhatsApp al (849) 802-8229 con tu solicitud lista para recibir la guía.</p>
           </form>
@@ -1920,12 +1921,13 @@
           </div>
 
           <form id="contact-form" class="contact-form">
+            <p class="form-required-note">Los campos marcados con <span class="req-mark" aria-hidden="true">*</span> son obligatorios.</p>
             <div class="form-grid-2">
-              <div class="form-field"><label for="f-nombre">Nombre</label><input id="f-nombre" name="nombre" type="text" required placeholder="Tu nombre completo" autocomplete="name"></div>
-              <div class="form-field"><label for="f-empresa">Empresa</label><input id="f-empresa" name="empresa" type="text" required placeholder="Nombre de tu empresa" autocomplete="organization"></div>
+              <div class="form-field"><label for="f-nombre">Nombre <span class="req-mark" aria-hidden="true">*</span></label><input id="f-nombre" name="nombre" type="text" required placeholder="Tu nombre completo" autocomplete="name"></div>
+              <div class="form-field"><label for="f-empresa">Empresa <span class="req-mark" aria-hidden="true">*</span></label><input id="f-empresa" name="empresa" type="text" required placeholder="Nombre de tu empresa" autocomplete="organization"></div>
             </div>
-            <div class="form-field"><label for="f-whatsapp">WhatsApp</label><input id="f-whatsapp" name="whatsapp" type="tel" required placeholder="(809) 000-0000" autocomplete="tel"></div>
-            <div class="form-field"><label for="f-proceso">¿Qué proceso quieres automatizar?</label><textarea id="f-proceso" name="proceso" required placeholder="Ej.: pedidos por WhatsApp a despacho, automatizar cobranzas, inventario o agente de voz."></textarea></div>
+            <div class="form-field"><label for="f-whatsapp">WhatsApp <span class="req-mark" aria-hidden="true">*</span></label><input id="f-whatsapp" name="whatsapp" type="tel" required placeholder="(809) 000-0000" autocomplete="tel"></div>
+            <div class="form-field"><label for="f-proceso">¿Qué proceso quieres automatizar? <span class="req-mark" aria-hidden="true">*</span></label><textarea id="f-proceso" name="proceso" required placeholder="Ej.: pedidos por WhatsApp a despacho, automatizar cobranzas, inventario o agente de voz."></textarea></div>
             <button class="btn btn-primary" type="submit">
               Pedir cotización por WhatsApp
               <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
@@ -1954,40 +1956,44 @@
           <li><a href="#contacto">Contacto</a></li>
         </ul>
       </div>
-      <div class="footer-seo-links" aria-label="Páginas de servicios en República Dominicana">
+      <nav class="footer-seo-links" aria-label="Páginas de servicios en República Dominicana">
         <span class="footer-seo-label">Soluciones:</span>
-        <a href="/automatizacion-de-procesos-rd/">Qué automatizar por situación</a>
-        <a href="/agencia-automatizacion-ia-rd/">Agencia de automatización con IA</a>
-        <a href="/sistema-comercial-automatizado-agentes-ia-rd/">Sistema comercial con agentes de IA</a>
-        <a href="/agentes-ia-ventas-calificacion-seguimiento-leads-rd/">Agentes de IA de ventas</a>
-        <a href="/crm-vs-erp-diferencia-automatizacion-rd/">CRM vs ERP</a>
-        <a href="/chatbot-whatsapp-empresas-rd/">Chatbot WhatsApp RD</a>
-        <a href="/cuanto-cuesta-chatbot-whatsapp-rd/">Cuánto cuesta un chatbot</a>
-        <a href="/agentes-de-voz-call-center-ia-rd/">Agentes de voz con IA</a>
-        <a href="/automatizacion-restaurantes-pedidos-whatsapp/">Restaurantes</a>
-        <a href="/citas-clinicas-dentistas-whatsapp/">Citas clínicas y dentistas</a>
-        <a href="/cobros-recordatorios-whatsapp/">Cobros por WhatsApp</a>
-        <a href="/crm-whatsapp-pymes-rd/">CRM con WhatsApp</a>
-        <a href="/captador-clientes-dealers-vehiculos-rd/">Captador para dealers</a>
-        <a href="/control-inventario-ia-rd/">Control de inventario con IA</a>
-        <a href="/automatizacion-n8n-erp-ocr/">n8n, ERP y OCR</a>
-        <a href="/conectar-facturacion-electronica-e-cf-rd/">e-CF con proveedor autorizado</a>
-        <a href="/auditoria-proyectos-hechos-con-ia-rd/">Auditoría de proyectos con IA</a>
-        <a href="/ia-para-negocios-locales/">IA para negocios locales</a>
-        <a href="/agencia-automatizacion-santiago/">Agencia en Santiago y el Cibao</a>
-        <a href="/como-elegir-agencia-automatizacion-ia/">Cómo elegir agencia</a>
-        <a href="/casos-automatizacion-rd/">Casos reales</a>
-        <a href="/datos-clave-automatiza-rd/">Datos clave</a>
-      </div>
-      <div class="footer-seo-links footer-profiles" aria-label="Perfiles oficiales de Automatiza RD">
+        <ul>
+          <li><a href="/automatizacion-de-procesos-rd/">Qué automatizar por situación</a></li>
+          <li><a href="/agencia-automatizacion-ia-rd/">Agencia de automatización con IA</a></li>
+          <li><a href="/sistema-comercial-automatizado-agentes-ia-rd/">Sistema comercial con agentes de IA</a></li>
+          <li><a href="/agentes-ia-ventas-calificacion-seguimiento-leads-rd/">Agentes de IA de ventas</a></li>
+          <li><a href="/crm-vs-erp-diferencia-automatizacion-rd/">CRM vs ERP</a></li>
+          <li><a href="/chatbot-whatsapp-empresas-rd/">Chatbot WhatsApp RD</a></li>
+          <li><a href="/cuanto-cuesta-chatbot-whatsapp-rd/">Cuánto cuesta un chatbot</a></li>
+          <li><a href="/agentes-de-voz-call-center-ia-rd/">Agentes de voz con IA</a></li>
+          <li><a href="/automatizacion-restaurantes-pedidos-whatsapp/">Restaurantes</a></li>
+          <li><a href="/citas-clinicas-dentistas-whatsapp/">Citas clínicas y dentistas</a></li>
+          <li><a href="/cobros-recordatorios-whatsapp/">Cobros por WhatsApp</a></li>
+          <li><a href="/crm-whatsapp-pymes-rd/">CRM con WhatsApp</a></li>
+          <li><a href="/captador-clientes-dealers-vehiculos-rd/">Captador para dealers</a></li>
+          <li><a href="/control-inventario-ia-rd/">Control de inventario con IA</a></li>
+          <li><a href="/automatizacion-n8n-erp-ocr/">n8n, ERP y OCR</a></li>
+          <li><a href="/conectar-facturacion-electronica-e-cf-rd/">e-CF con proveedor autorizado</a></li>
+          <li><a href="/auditoria-proyectos-hechos-con-ia-rd/">Auditoría de proyectos con IA</a></li>
+          <li><a href="/ia-para-negocios-locales/">IA para negocios locales</a></li>
+          <li><a href="/agencia-automatizacion-santiago/">Agencia en Santiago y el Cibao</a></li>
+          <li><a href="/como-elegir-agencia-automatizacion-ia/">Cómo elegir agencia</a></li>
+          <li><a href="/casos-automatizacion-rd/">Casos reales</a></li>
+          <li><a href="/datos-clave-automatiza-rd/">Datos clave</a></li>
+        </ul>
+      </nav>
+      <nav class="footer-seo-links footer-profiles" aria-label="Perfiles oficiales de Automatiza RD">
         <span class="footer-seo-label">Perfiles oficiales:</span>
-        <a href="https://www.linkedin.com/company/automatiza-rd/" target="_blank" rel="noopener noreferrer me">LinkedIn</a>
-        <a href="https://www.instagram.com/automatiza.rd/" target="_blank" rel="noopener noreferrer me">Instagram</a>
-        <a href="https://www.youtube.com/@automatizard" target="_blank" rel="noopener noreferrer me">YouTube</a>
-        <a href="https://github.com/automatiza-rd" target="_blank" rel="noopener noreferrer me">GitHub</a>
-        <a href="https://www.crunchbase.com/organization/automatiza-rd" target="_blank" rel="noopener noreferrer me">Crunchbase</a>
-        <a href="https://www.sortlist.com/agency/automatiza-rd" target="_blank" rel="noopener noreferrer me">Sortlist</a>
-      </div>
+        <ul>
+          <li><a href="https://www.linkedin.com/company/automatiza-rd/" target="_blank" rel="noopener noreferrer me">LinkedIn</a></li>
+          <li><a href="https://www.instagram.com/automatiza.rd/" target="_blank" rel="noopener noreferrer me">Instagram</a></li>
+          <li><a href="https://www.youtube.com/@automatizard" target="_blank" rel="noopener noreferrer me">YouTube</a></li>
+          <li><a href="https://github.com/automatiza-rd" target="_blank" rel="noopener noreferrer me">GitHub</a></li>
+          <li><a href="https://www.crunchbase.com/organization/automatiza-rd" target="_blank" rel="noopener noreferrer me">Crunchbase</a></li>
+          <li><a href="https://www.sortlist.com/agency/automatiza-rd" target="_blank" rel="noopener noreferrer me">Sortlist</a></li>
+        </ul>
+      </nav>
 
       <div class="footer-bottom">
         <span>&copy; 2026 Automatiza RD. Todos los derechos reservados.</span>

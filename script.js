@@ -227,7 +227,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pageLink) { pageLink.href = sol.pageHref || '/automatizacion-de-procesos-rd/'; pageLink.textContent = sol.pageLabel || 'Ver guía de servicios'; }
     const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.`;
     const waBtn = document.getElementById('finder-res-wa');
-    if (waBtn) waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(waMsg)}`;
+    if (waBtn) {
+      waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(waMsg)}`;
+      waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: ${sol.title}`);
+    }
     const mailSub = `Solicitud de visita y levantamiento — ${sol.label} (Automatiza RD)`;
     const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero agendar una visita para hacer el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
     const mailBtn = document.getElementById('finder-res-mail');
@@ -251,7 +254,11 @@ document.addEventListener('DOMContentLoaded', () => {
     set('finder-res-desc', `No encontramos ese servicio exacto para «${rawQuery}», escríbenos por WhatsApp o correo y lo evaluamos para ti.`);
     const simLink = document.getElementById('finder-res-sim'); if (simLink) { simLink.href = '#contacto'; simLink.textContent = 'Ir al formulario de contacto'; }
     const pageLink = document.getElementById('finder-res-page'); if (pageLink) { pageLink.href = '/automatizacion-de-procesos-rd/'; pageLink.textContent = 'Explorar guía completa'; }
-    const waBtn = document.getElementById('finder-res-wa'); if (waBtn) waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`)}`;
+    const waBtn = document.getElementById('finder-res-wa');
+    if (waBtn) {
+      waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`)}`;
+      waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: evaluación personalizada para ${rawQuery}`);
+    }
     const mailBtn = document.getElementById('finder-res-mail'); if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(`Consulta personalizada: ${rawQuery} — Automatiza RD`)}&body=${encodeURIComponent(`Hola Automatiza RD,\n\nBusqué «${rawQuery}» en su sitio web y me gustaría que evaluemos cómo pueden ayudarnos.\n\nNombre:\nEmpresa:\nWhatsApp:`)}`;
   }
   function filterFinderByText(raw) {
