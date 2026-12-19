@@ -105,7 +105,7 @@
   color: var(--ops-muted);
 }
 .ops-live { display: inline-flex; align-items: center; gap: 8px; color: var(--ops-lime); letter-spacing: 0.08em; text-transform: uppercase; }
-.ops-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ops-lime); box-shadow: 0 0 10px var(--ops-lime); animation: ops-pulse 1.8s ease-in-out infinite; }
+.ops-live i { width: 8px; height: 8px; border-radius: 50%; background: var(--ops-lime); box-shadow: 0 0 10px var(--ops-lime); animation: ops-pulse 1.8s ease-in-out 2; }
 @keyframes ops-pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.45; transform: scale(0.8); } }
 
 .ops-panel { padding: 22px 22px 0; }

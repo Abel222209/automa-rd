@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let reducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
   const hasGsap = typeof window.gsap !== 'undefined';
   const header = document.querySelector('.site-header');
   const progress = document.getElementById('scroll-progress');
@@ -239,17 +240,73 @@ document.addEventListener('DOMContentLoaded', () => {
   Object.keys(solutionKeywords).forEach((k) => { if (finderSolutions[k]) finderSolutions[k].keywords = solutionKeywords[k]; });
   const finderPrompts = ['¿Quieres automatizar tus cobranzas por WhatsApp?', '¿Perdiste una llamada de un cliente en hora pico?', '¿Necesitas pasar pedidos de WhatsApp directo a despacho?', '¿Quieres alertas de inventario antes de quedarte sin stock?', '¿Buscas un CRM a medida para tus vendedores?'];
   const promptTextEl = document.getElementById('finder-prompt-text');
+  const marqueeTrack = document.getElementById('finder-marquee-track');
+  const motionToggle = document.getElementById('finder-motion-toggle');
   let promptIdx = 0;
-  if (promptTextEl) {
-    setInterval(() => {
+  let promptTimer = null;
+  let marqueeTween = null;
+  let finderMotionPaused = reducedMotion;
+
+  const startPromptRotation = () => {
+    if (!promptTextEl || promptTimer) return;
+    promptTimer = setInterval(() => {
       promptIdx = (promptIdx + 1) % finderPrompts.length;
       if (hasGsap && !reducedMotion) {
         window.gsap.to(promptTextEl, { opacity: 0, y: -6, duration: 0.24, onComplete: () => { promptTextEl.textContent = finderPrompts[promptIdx]; window.gsap.fromTo(promptTextEl, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }); } });
       } else { promptTextEl.textContent = finderPrompts[promptIdx]; }
     }, 3400);
+  };
+  const stopPromptRotation = () => {
+    if (promptTimer) {
+      clearInterval(promptTimer);
+      promptTimer = null;
+    }
+    if (hasGsap && promptTextEl) {
+      window.gsap.killTweensOf(promptTextEl);
+      window.gsap.set(promptTextEl, { opacity: 1, y: 0 });
+    }
+  };
+  const startMarquee = () => {
+    if (!marqueeTrack || !hasGsap) return;
+    if (!marqueeTween) {
+      marqueeTween = window.gsap.to(marqueeTrack, { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
+    } else {
+      marqueeTween.resume();
+    }
+  };
+  const stopMarquee = () => {
+    if (marqueeTween) marqueeTween.pause();
+  };
+  const setFinderMotionPaused = (paused) => {
+    finderMotionPaused = Boolean(paused);
+    if (finderMotionPaused) {
+      stopPromptRotation();
+      stopMarquee();
+    } else {
+      startPromptRotation();
+      startMarquee();
+    }
+    if (motionToggle) {
+      motionToggle.setAttribute('aria-pressed', String(finderMotionPaused));
+      motionToggle.textContent = finderMotionPaused ? 'Reanudar animaciones' : 'Pausar animaciones';
+    }
+  };
+
+  setFinderMotionPaused(reducedMotion);
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => setFinderMotionPaused(!finderMotionPaused));
   }
-  const marqueeTrack = document.getElementById('finder-marquee-track');
-  if (marqueeTrack && hasGsap && !reducedMotion) window.gsap.to(marqueeTrack, { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
+  const onReducedMotionChange = (e) => {
+    reducedMotion = e.matches;
+    if (reducedMotion) setFinderMotionPaused(true);
+  };
+  if (reducedMotionQuery) {
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === 'function') {
+      reducedMotionQuery.addListener(onReducedMotionChange);
+    }
+  }
 
   const finderChips = document.querySelectorAll('.finder-chip');
   function selectFinderSolution(key) {
