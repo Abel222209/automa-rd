@@ -12,6 +12,8 @@
   --ops-green: #46B982;
   --ops-text: #E8F3EA;
   --ops-muted: #93AA9C;
+  --ops-log-who: #708C7D;
+  --ops-log-line: #829E8F;
   background:
     radial-gradient(ellipse 60% 50% at 85% 0%, rgba(70, 185, 130, 0.16), transparent 65%),
     radial-gradient(ellipse 50% 40% at 0% 100%, rgba(182, 242, 74, 0.07), transparent 60%),
@@ -188,11 +190,11 @@
   padding: 8px 14px;
   font-size: 0.86rem;
   line-height: 1.5;
-  color: #587064;
+  color: var(--ops-log-line);
   border-left: 2px solid transparent;
   transition: color 0.4s ease, background-color 0.4s ease, border-color 0.4s ease, transform 0.4s ease;
 }
-.ops-log-who { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: #4C6558; padding-top: 2px; overflow-wrap: anywhere; transition: color 0.4s ease; }
+.ops-log-who { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.04em; color: var(--ops-log-who); padding-top: 2px; overflow-wrap: anywhere; transition: color 0.4s ease; }
 .ops-log-text { overflow-wrap: anywhere; }
 .ops-log-line.is-done { color: var(--ops-text); border-left-color: var(--ops-green); }
 .ops-log-line.is-done .ops-log-who { color: var(--ops-green); }
@@ -266,13 +268,13 @@
   font-weight: 700;
   text-align: center;
   color: #fff;
-  background: linear-gradient(180deg, #DE6F49, #B64926);
+  background: linear-gradient(180deg, var(--cta-bg-top) 0%, var(--cta-bg-bottom) 100%);
   border-radius: 9px;
   box-shadow: 0 10px 26px -10px rgba(222, 111, 73, 0.75);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 .ops-cta::after { content: "→"; transition: transform 0.2s ease; }
-.ops-cta:hover { transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(222, 111, 73, 0.9); }
+.ops-cta:hover { background: linear-gradient(180deg, var(--cta-bg-hover-top) 0%, var(--cta-bg-hover-bottom) 100%); transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(222, 111, 73, 0.9); }
 .ops-cta:hover::after { transform: translateX(4px); }
 .ops-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ops-cta-note { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--ops-muted); }
