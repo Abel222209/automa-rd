@@ -404,7 +404,7 @@
         <div class="sim-stage" aria-label="Simulador interactivo de pedidos por WhatsApp a despacho">
           <div class="sim-stage-head">
             <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR DESTACADO &middot; WHATSAPP &rarr; DESPACHO</span>
-            <span id="sim-dispatch-badge" class="sim-badge">Capturando...</span>
+            <span id="sim-dispatch-badge" class="sim-badge" role="status" aria-live="polite" aria-atomic="true">Capturando...</span>
           </div>
 
           <div class="sim-stage-body">
@@ -423,9 +423,9 @@
                   <div class="dispatch-total"><span>Estado:&nbsp;</span><span id="sim-dispatch-total">Total calculado</span></div>
                 </div>
                 <div id="sim-dispatch-steps" class="dispatch-steps">
-                  <span class="d-step">Capturado</span>
-                  <span class="d-step">Preparando</span>
-                  <span class="d-step">Listo</span>
+                  <span class="d-step"><span class="step-marker" aria-hidden="true">&#9675;</span> Capturado<span class="sr-only step-state-sr"> (pendiente)</span></span>
+                  <span class="d-step"><span class="step-marker" aria-hidden="true">&#9675;</span> Preparando<span class="sr-only step-state-sr"> (pendiente)</span></span>
+                  <span class="d-step"><span class="step-marker" aria-hidden="true">&#9675;</span> Listo<span class="sr-only step-state-sr"> (pendiente)</span></span>
                 </div>
               </div>
             </div>
@@ -454,24 +454,25 @@
             >
             <button id="finder-search-clear" class="finder-search-clear" type="button" aria-label="Limpiar búsqueda">&times;</button>
           </div>
-          <div id="finder-match-count" class="finder-match-count" aria-live="polite"></div>
+          <div id="finder-match-count" class="finder-match-count" role="status" aria-live="polite" aria-atomic="true"></div>
 
           <div class="finder-chips-wrap">
             <div class="finder-chips" role="group" aria-label="Selecciona qué deseas automatizar">
-              <button type="button" class="finder-chip active" data-solution="whatsapp" aria-pressed="true">WhatsApp</button>
-              <button type="button" class="finder-chip" data-solution="inventario" aria-pressed="false">Inventario</button>
-              <button type="button" class="finder-chip" data-solution="cobranzas" aria-pressed="false">Cobranzas</button>
-              <button type="button" class="finder-chip" data-solution="citas" aria-pressed="false">Citas</button>
-              <button type="button" class="finder-chip" data-solution="crm" aria-pressed="false">CRM</button>
-              <button type="button" class="finder-chip" data-solution="llamadas" aria-pressed="false">Llamadas</button>
-              <button type="button" class="finder-chip" data-solution="marketplace" aria-pressed="false">Marketplace</button>
-              <button type="button" class="finder-chip" data-solution="dealer" aria-pressed="false">Dealer / Vehículos</button>
-              <button type="button" class="finder-chip" data-solution="restaurante" aria-pressed="false">Restaurante</button>
-              <button type="button" class="finder-chip" data-solution="neuromarketing" aria-pressed="false">Supermercado / Cliente en tienda</button>
-              <button type="button" class="finder-chip" data-solution="seo" aria-pressed="false">SEO</button>
-              <button type="button" class="finder-chip" data-solution="ialocal" aria-pressed="false">IA Local</button>
+              <button type="button" class="finder-chip active" data-solution="whatsapp" aria-pressed="true" aria-controls="finder-result">WhatsApp</button>
+              <button type="button" class="finder-chip" data-solution="inventario" aria-pressed="false" aria-controls="finder-result">Inventario</button>
+              <button type="button" class="finder-chip" data-solution="cobranzas" aria-pressed="false" aria-controls="finder-result">Cobranzas</button>
+              <button type="button" class="finder-chip" data-solution="citas" aria-pressed="false" aria-controls="finder-result">Citas</button>
+              <button type="button" class="finder-chip" data-solution="crm" aria-pressed="false" aria-controls="finder-result">CRM</button>
+              <button type="button" class="finder-chip" data-solution="llamadas" aria-pressed="false" aria-controls="finder-result">Llamadas</button>
+              <button type="button" class="finder-chip" data-solution="marketplace" aria-pressed="false" aria-controls="finder-result">Marketplace</button>
+              <button type="button" class="finder-chip" data-solution="dealer" aria-pressed="false" aria-controls="finder-result">Dealer / Vehículos</button>
+              <button type="button" class="finder-chip" data-solution="restaurante" aria-pressed="false" aria-controls="finder-result">Restaurante</button>
+              <button type="button" class="finder-chip" data-solution="neuromarketing" aria-pressed="false" aria-controls="finder-result">Supermercado / Cliente en tienda</button>
+              <button type="button" class="finder-chip" data-solution="seo" aria-pressed="false" aria-controls="finder-result">SEO</button>
+              <button type="button" class="finder-chip" data-solution="ialocal" aria-pressed="false" aria-controls="finder-result">IA Local</button>
             </div>
           </div>
+          <div id="finder-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
           <div id="finder-result" class="finder-result">
             <div>
               <div id="finder-res-kicker" class="finder-res-kicker">SOLUCIÓN RECOMENDADA &middot; WHATSAPP BUSINESS + IA</div>
@@ -1490,6 +1491,7 @@
           <button id="btn-toggle-services" type="button" class="btn-toggle-services" aria-expanded="false" aria-controls="services-grid">
             Ver todos los servicios (13)
           </button>
+          <div id="services-status" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
           <a class="btn-hub-link" href="/automatizacion-de-procesos-rd/">
             Explorar guía por servicio (Hub) &rarr;
           </a>
@@ -1663,16 +1665,16 @@
             <div id="sim-dealer" class="sim-stage" aria-label="Simulador interactivo para dealers de vehículos">
               <div class="sim-stage-head">
                 <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR &middot; DEALER DE VEHÍCULOS</span>
-                <span id="sim-dlr-badge" class="sim-badge">Consulta por WhatsApp</span>
+                <span id="sim-dlr-badge" class="sim-badge" role="status" aria-live="polite" aria-atomic="true">Consulta por WhatsApp</span>
               </div>
               <div class="sim-stage-body">
                 <p class="sim-card-copy">Flujo completo de un interesado desde WhatsApp hasta financiamiento de vehículos y test drive.</p>
                 <div class="sim-list">
-                  <div id="sim-dlr-1" class="sim-row highlight"><span>1. Interesado pregunta por SUV en WhatsApp</span><span class="sim-pill warn">Entrante</span></div>
-                  <div id="sim-dlr-2" class="sim-row"><span>2. Agente califica presupuesto, inicial y plazo</span><span class="sim-pill ok">Calificado</span></div>
-                  <div id="sim-dlr-3" class="sim-row"><span>3. Lead depurado cae en CRM para dealers</span><span class="sim-pill ok">Sin duplicados</span></div>
-                  <div id="sim-dlr-4" class="sim-row"><span>4. Expediente preparado para financiamiento</span><span class="sim-pill warn">En evaluación</span></div>
-                  <div id="sim-dlr-5" class="sim-row"><span>5. Cita de test drive agendada y confirmada</span><span class="sim-pill ok">Agendada</span></div>
+                  <div id="sim-dlr-1" class="sim-row highlight" aria-current="step"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9654;</span> 1. Interesado pregunta por SUV en WhatsApp<span class="sr-only step-state-sr"> (paso actual)</span></span><span class="sim-pill warn">Entrante</span></div>
+                  <div id="sim-dlr-2" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 2. Agente califica presupuesto, inicial y plazo<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="sim-pill ok">Calificado</span></div>
+                  <div id="sim-dlr-3" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 3. Lead depurado cae en CRM para dealers<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="sim-pill ok">Sin duplicados</span></div>
+                  <div id="sim-dlr-4" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 4. Expediente preparado para financiamiento<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="sim-pill warn">En evaluación</span></div>
+                  <div id="sim-dlr-5" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 5. Cita de test drive agendada y confirmada<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="sim-pill ok">Agendada</span></div>
                 </div>
               </div>
               <div class="sim-stage-foot">
@@ -1712,15 +1714,15 @@
             <div id="sim-clinica" class="sim-stage" aria-label="Simulador interactivo para clínicas y dentistas">
               <div class="sim-stage-head">
                 <span class="sim-stage-title"><span class="live-dot green" aria-hidden="true"></span>SIMULADOR &middot; CLÍNICA / DENTISTA</span>
-                <span id="sim-cln-badge" class="sim-badge">Cita reservada 24/7</span>
+                <span id="sim-cln-badge" class="sim-badge" role="status" aria-live="polite" aria-atomic="true">Cita reservada 24/7</span>
               </div>
               <div class="sim-stage-body">
                 <p class="sim-card-copy">Reserva por WhatsApp, recordatorio con confirmación y solicitud automática de reseña en Google.</p>
                 <div class="sim-list">
-                  <div id="sim-cln-1" class="sim-row highlight"><span>1. Paciente pide cita de limpieza por WhatsApp</span><span class="sim-pill ok">Agendada</span></div>
-                  <div id="sim-cln-2" class="sim-row"><span>2. Recordatorio 24h antes por WhatsApp</span><span class="clinic-btns"><span class="clinic-btn-pill confirm">Confirmar</span><span class="clinic-btn-pill">Cambiar</span></span></div>
-                  <div id="sim-cln-3" class="sim-row"><span>3. Paciente pulsa Confirmar (agenda asegurada)</span><span class="sim-pill ok">Confirmada</span></div>
-                  <div id="sim-cln-4" class="sim-row"><span>4. Tras la visita: solicitud de reseña en Google</span><span class="sim-pill ok">Enviada</span></div>
+                  <div id="sim-cln-1" class="sim-row highlight" aria-current="step"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9654;</span> 1. Paciente pide cita de limpieza por WhatsApp<span class="sr-only step-state-sr"> (paso actual)</span></span><span class="sim-pill ok">Agendada</span></div>
+                  <div id="sim-cln-2" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 2. Recordatorio 24h antes por WhatsApp<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="clinic-btns"><span class="clinic-btn-pill confirm">Confirmar</span><span class="clinic-btn-pill">Cambiar</span></span></div>
+                  <div id="sim-cln-3" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 3. Paciente pulsa Confirmar (agenda asegurada)<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="sim-pill ok">Confirmada</span></div>
+                  <div id="sim-cln-4" class="sim-row"><span class="sim-row-label"><span class="step-marker" aria-hidden="true">&#9675;</span> 4. Tras la visita: solicitud de reseña en Google<span class="sr-only step-state-sr"> (pendiente)</span></span><span class="sim-pill ok">Enviada</span></div>
                 </div>
               </div>
               <div class="sim-stage-foot">

@@ -211,7 +211,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (marqueeTrack && hasGsap && !reducedMotion) window.gsap.to(marqueeTrack, { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
 
   const finderChips = document.querySelectorAll('.finder-chip');
-  function selectFinderSolution(key) {
+  const finderStatus = document.getElementById('finder-status');
+  function selectFinderSolution(key, { announce = false } = {}) {
     const sol = finderSolutions[key];
     if (!sol) return;
     finderChips.forEach((chip) => { const a = chip.dataset.solution === key; chip.classList.toggle('active', a); chip.setAttribute('aria-pressed', String(a)); });
@@ -232,10 +233,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero agendar una visita para hacer el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
     const mailBtn = document.getElementById('finder-res-mail');
     if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
+    if (announce && finderStatus) finderStatus.textContent = `Solución seleccionada: ${sol.title}.`;
   }
   finderChips.forEach((chip) => chip.addEventListener('click', () => {
-    if (finderSearch) { finderSearch.value = ''; finderClear?.classList.remove('show'); finderChips.forEach((c) => c.classList.remove('is-hidden')); finderMatchCount?.classList.remove('show'); }
-    selectFinderSolution(chip.dataset.solution);
+    if (finderSearch) { finderSearch.value = ''; finderClear?.classList.remove('show'); finderChips.forEach((c) => c.classList.remove('is-hidden')); if (finderMatchCount) { finderMatchCount.classList.remove('show'); finderMatchCount.textContent = ''; } }
+    selectFinderSolution(chip.dataset.solution, { announce: true });
   }));
   if (finderChips.length) selectFinderSolution('whatsapp');
 
@@ -257,7 +259,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function filterFinderByText(raw) {
     const q = norm(raw).trim();
     finderClear?.classList.toggle('show', q.length > 0);
-    if (!q) { finderChips.forEach((c) => c.classList.remove('is-hidden')); finderMatchCount?.classList.remove('show'); selectFinderSolution('whatsapp'); return; }
+    if (!q) { finderChips.forEach((c) => c.classList.remove('is-hidden')); if (finderMatchCount) { finderMatchCount.classList.remove('show'); finderMatchCount.textContent = ''; } selectFinderSolution('whatsapp'); return; }
     const tokens = q.split(/\s+/).filter(Boolean), matchedKeys = [];
     finderChips.forEach((chip) => {
       const key = chip.dataset.solution, sol = finderSolutions[key];
@@ -268,18 +270,27 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     if (finderMatchCount) { finderMatchCount.classList.add('show'); finderMatchCount.textContent = matchedKeys.length ? `${matchedKeys.length} ${matchedKeys.length === 1 ? 'solución encontrada' : 'soluciones encontradas'} para «${raw.trim()}»` : `0 coincidencias exactas para «${raw.trim()}»`; }
     if (matchedKeys.length > 0) selectFinderSolution(matchedKeys[0]);
-    else { finderChips.forEach((c) => c.classList.remove('active')); showNoMatchState(raw.trim()); }
+    else { finderChips.forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); }); showNoMatchState(raw.trim()); }
   }
   finderSearch?.addEventListener('input', (e) => filterFinderByText(e.target.value));
   finderClear?.addEventListener('click', () => { if (finderSearch) { finderSearch.value = ''; finderSearch.focus(); } filterFinderByText(''); });
 
   const servicesGrid = document.getElementById('services-grid');
   const toggleServicesBtn = document.getElementById('btn-toggle-services');
+  const servicesStatus = document.getElementById('services-status');
   if (servicesGrid && toggleServicesBtn) {
+    const totalServices = servicesGrid.querySelectorAll('.service-card').length;
+    const extraServices = servicesGrid.querySelectorAll('.service-extra').length;
+    const featuredServices = totalServices - extraServices;
     toggleServicesBtn.addEventListener('click', () => {
       const expanded = servicesGrid.classList.toggle('show-all');
       toggleServicesBtn.setAttribute('aria-expanded', String(expanded));
-      toggleServicesBtn.textContent = expanded ? 'Mostrar solo los servicios destacados' : 'Ver todos los servicios (13)';
+      toggleServicesBtn.textContent = expanded ? 'Mostrar solo los servicios destacados' : `Ver todos los servicios (${totalServices})`;
+      if (servicesStatus) {
+        servicesStatus.textContent = expanded
+          ? `Mostrando todos los servicios (${totalServices} en total, ${extraServices} adicionales visibles arriba).`
+          : `Mostrando solo los ${featuredServices} servicios destacados.`;
+      }
     });
   }
 
@@ -303,6 +314,22 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('btn-reset-heat')?.addEventListener('click', () => selectHeatZone('exhibicion'));
   if (heatButtons.length) selectHeatZone('exhibicion');
 
+  function setStepState(el, state, activeClass, doneClass) {
+    if (!el) return;
+    el.classList.remove(activeClass, doneClass);
+    if (state === 'active') {
+      el.classList.add(activeClass);
+      el.setAttribute('aria-current', 'step');
+    } else {
+      el.removeAttribute('aria-current');
+      if (state === 'done') el.classList.add(doneClass);
+    }
+    const marker = el.querySelector('.step-marker');
+    if (marker) marker.textContent = state === 'done' ? '✓' : state === 'active' ? '▶' : '○';
+    const sr = el.querySelector('.step-state-sr');
+    if (sr) sr.textContent = state === 'done' ? ' (completado)' : state === 'active' ? ' (paso actual)' : ' (pendiente)';
+  }
+
   const waScenarios = [
     { clientMsg: 'Buenas, envíenme 4 cajas de agua y 2 sacos de arroz para el local de Los Jardines.', agentMsg: 'Pedido capturado: 4 cajas de agua + 2 sacos de arroz. Confirmado y enviado a despacho.', orderId: 'PED-408', items: ['4x Caja de agua (24u)', '2x Saco de arroz 50 lb'], zone: 'Los Jardines, Santiago', total: 'Total calculado automáticamente' },
     { clientMsg: 'Hola, necesito 6 galones de pintura blanca mate y 3 rodillos para entrega hoy.', agentMsg: 'Listo: 6 galones pintura mate + 3 rodillos. Ticket generado en despacho.', orderId: 'PED-409', items: ['6x Pintura blanca mate (gal)', '3x Rodillo profesional 9"'], zone: 'Villa Olga, Santiago', total: 'Total calculado automáticamente' }
@@ -315,11 +342,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const idEl = document.getElementById('sim-dispatch-id'), itEl = document.getElementById('sim-dispatch-items'), zEl = document.getElementById('sim-dispatch-zone'), tEl = document.getElementById('sim-dispatch-total'), sb = document.getElementById('sim-dispatch-badge');
     const steps = document.querySelectorAll('#sim-dispatch-steps .d-step');
     if (!bC || !bA || !tk) return;
-    bC.classList.remove('show'); bA.classList.remove('show'); tk.classList.remove('show', 'ready'); steps.forEach((s) => s.classList.remove('active', 'done'));
+    bC.classList.remove('show'); bA.classList.remove('show'); tk.classList.remove('show', 'ready'); steps.forEach((s) => setStepState(s, 'pending', 'active', 'done'));
     if (sb) { sb.textContent = 'Esperando mensaje'; sb.classList.remove('ok'); }
-    waTimers.push(setTimeout(() => { bC.textContent = sc.clientMsg; bC.classList.add('show'); if (sb) sb.textContent = 'Agente leyendo...'; }, 220));
-    waTimers.push(setTimeout(() => { bA.textContent = sc.agentMsg; bA.classList.add('show'); if (idEl) idEl.textContent = sc.orderId; if (itEl) itEl.innerHTML = sc.items.map((i) => `<div class="dispatch-row"><span>${i}</span><strong>OK</strong></div>`).join(''); if (zEl) zEl.textContent = sc.zone; if (tEl) tEl.textContent = sc.total; tk.classList.add('show'); if (steps[0]) steps[0].classList.add('done'); if (steps[1]) steps[1].classList.add('active'); if (sb) sb.textContent = 'En preparación'; }, 1050));
-    waTimers.push(setTimeout(() => { tk.classList.add('ready'); if (steps[1]) { steps[1].classList.remove('active'); steps[1].classList.add('done'); } if (steps[2]) steps[2].classList.add('done'); if (sb) { sb.textContent = 'Listo para entregar'; sb.classList.add('ok'); } }, 2150));
+    waTimers.push(setTimeout(() => { bC.textContent = sc.clientMsg; bC.classList.add('show'); setStepState(steps[0], 'active', 'active', 'done'); if (sb) sb.textContent = 'Agente leyendo...'; }, 220));
+    waTimers.push(setTimeout(() => { bA.textContent = sc.agentMsg; bA.classList.add('show'); if (idEl) idEl.textContent = sc.orderId; if (itEl) itEl.innerHTML = sc.items.map((i) => `<div class="dispatch-row"><span>${i}</span><strong>OK</strong></div>`).join(''); if (zEl) zEl.textContent = sc.zone; if (tEl) tEl.textContent = sc.total; tk.classList.add('show'); setStepState(steps[0], 'done', 'active', 'done'); setStepState(steps[1], 'active', 'active', 'done'); setStepState(steps[2], 'pending', 'active', 'done'); if (sb) sb.textContent = 'En preparación'; }, 1050));
+    waTimers.push(setTimeout(() => { tk.classList.add('ready'); setStepState(steps[0], 'done', 'active', 'done'); setStepState(steps[1], 'done', 'active', 'done'); setStepState(steps[2], 'done', 'active', 'done'); if (sb) { sb.textContent = 'Listo para entregar'; sb.classList.add('ok'); } }, 2150));
   }
   document.getElementById('btn-sim-wa')?.addEventListener('click', runWaDispatchSim);
   runWaDispatchSim();
@@ -457,7 +484,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let dealerStep = 0;
   function renderDealer() {
     const rows = [1, 2, 3, 4, 5].map((n) => document.getElementById(`sim-dlr-${n}`)), bdg = document.getElementById('sim-dlr-badge');
-    rows.forEach((r, i) => { if (!r) return; r.classList.remove('highlight', 'success'); if (i < dealerStep) r.classList.add('success'); if (i === dealerStep) r.classList.add('highlight'); });
+    rows.forEach((r, i) => { setStepState(r, i < dealerStep ? 'done' : i === dealerStep ? 'active' : 'pending', 'highlight', 'success'); });
     if (bdg) { bdg.textContent = ['Consulta por WhatsApp', 'Lead calificado', 'Depurado en CRM', 'Enviado a bancos', 'Test drive agendado'][dealerStep]; bdg.classList.toggle('ok', dealerStep === 4); }
   }
   document.getElementById('btn-sim-dealer')?.addEventListener('click', () => { dealerStep = (dealerStep + 1) % 5; renderDealer(); });
@@ -467,7 +494,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let clinicStep = 0;
   function renderClinic() {
     const rows = [1, 2, 3, 4].map((n) => document.getElementById(`sim-cln-${n}`)), bdg = document.getElementById('sim-cln-badge');
-    rows.forEach((r, i) => { if (!r) return; r.classList.remove('highlight', 'success'); if (i < clinicStep) r.classList.add('success'); if (i === clinicStep) r.classList.add('highlight'); });
+    rows.forEach((r, i) => { setStepState(r, i < clinicStep ? 'done' : i === clinicStep ? 'active' : 'pending', 'highlight', 'success'); });
     if (bdg) { bdg.textContent = ['Cita reservada 24/7', 'Recordatorio 24h enviado', 'Asistencia confirmada', 'Reseña Google solicitada'][clinicStep]; bdg.classList.toggle('ok', clinicStep >= 2); }
   }
   document.getElementById('btn-sim-clinic')?.addEventListener('click', () => { clinicStep = (clinicStep + 1) % 4; renderClinic(); });
