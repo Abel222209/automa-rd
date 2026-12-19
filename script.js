@@ -1,5 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotionQuery = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  let reducedMotion = Boolean(reducedMotionQuery && reducedMotionQuery.matches);
   const hasGsap = typeof window.gsap !== 'undefined';
   const header = document.querySelector('.site-header');
   const progress = document.getElementById('scroll-progress');
@@ -17,14 +18,51 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (menuToggle && mobileDrawer) {
-    const setMenu = (open) => {
+    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const getDrawerFocusables = () => Array.from(mobileDrawer.querySelectorAll(focusableSelector));
+    const setMenu = (open, restoreFocus = false) => {
       mobileDrawer.classList.toggle('open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+      const mainEl = document.querySelector('main');
+      const footerEl = document.querySelector('.site-footer');
+      const ctaBar = document.querySelector('.mobile-cta-bar');
+      if (mainEl) mainEl.inert = open;
+      if (footerEl) footerEl.inert = open;
+      if (ctaBar) ctaBar.inert = open || !ctaBar.classList.contains('is-visible');
+      if (open) {
+        const firstLink = getDrawerFocusables()[0];
+        if (firstLink) firstLink.focus();
+      } else if (restoreFocus) {
+        menuToggle.focus();
+      }
     };
-    menuToggle.addEventListener('click', () => setMenu(!mobileDrawer.classList.contains('open')));
+    menuToggle.addEventListener('click', () => {
+      const next = !mobileDrawer.classList.contains('open');
+      setMenu(next, !next);
+    });
     mobileDrawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
+    document.addEventListener('keydown', (e) => {
+      if (!mobileDrawer.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        setMenu(false, true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = [menuToggle, ...getDrawerFocusables()];
+        if (!focusables.length) return;
+        const idx = focusables.indexOf(document.activeElement);
+        e.preventDefault();
+        if (e.shiftKey) {
+          focusables[idx <= 0 ? focusables.length - 1 : idx - 1].focus();
+        } else {
+          focusables[idx === -1 || idx >= focusables.length - 1 ? 0 : idx + 1].focus();
+        }
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && mobileDrawer.classList.contains('open')) setMenu(false);
+    });
   }
 
   // --- Medición de clics a WhatsApp por página -------------------------------
@@ -101,7 +139,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('has-mobile-cta');
     const footer = document.querySelector('.site-footer');
     let footerVisible = false;
-    const syncBar = () => bar.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6 && !footerVisible);
+    const syncBar = () => {
+      const visible = window.scrollY > window.innerHeight * 0.6 && !footerVisible;
+      bar.classList.toggle('is-visible', visible);
+      bar.inert = !visible || Boolean(mobileDrawer && mobileDrawer.classList.contains('open'));
+    };
     if (footer && 'IntersectionObserver' in window) {
       new IntersectionObserver((entries) => { footerVisible = entries[0].isIntersecting; syncBar(); }).observe(footer);
     }
@@ -206,17 +248,73 @@ document.addEventListener('DOMContentLoaded', () => {
   Object.keys(solutionKeywords).forEach((k) => { if (finderSolutions[k]) finderSolutions[k].keywords = solutionKeywords[k]; });
   const finderPrompts = ['¿Quieres automatizar tus cobranzas por WhatsApp?', '¿Perdiste una llamada de un cliente en hora pico?', '¿Necesitas pasar pedidos de WhatsApp directo a despacho?', '¿Quieres alertas de inventario antes de quedarte sin stock?', '¿Buscas un CRM a medida para tus vendedores?'];
   const promptTextEl = document.getElementById('finder-prompt-text');
+  const marqueeTrack = document.getElementById('finder-marquee-track');
+  const motionToggle = document.getElementById('finder-motion-toggle');
   let promptIdx = 0;
-  if (promptTextEl) {
-    setInterval(() => {
+  let promptTimer = null;
+  let marqueeTween = null;
+  let finderMotionPaused = reducedMotion;
+
+  const startPromptRotation = () => {
+    if (!promptTextEl || promptTimer) return;
+    promptTimer = setInterval(() => {
       promptIdx = (promptIdx + 1) % finderPrompts.length;
       if (hasGsap && !reducedMotion) {
         window.gsap.to(promptTextEl, { opacity: 0, y: -6, duration: 0.24, onComplete: () => { promptTextEl.textContent = finderPrompts[promptIdx]; window.gsap.fromTo(promptTextEl, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.32, ease: 'power2.out' }); } });
       } else { promptTextEl.textContent = finderPrompts[promptIdx]; }
     }, 3400);
+  };
+  const stopPromptRotation = () => {
+    if (promptTimer) {
+      clearInterval(promptTimer);
+      promptTimer = null;
+    }
+    if (hasGsap && promptTextEl) {
+      window.gsap.killTweensOf(promptTextEl);
+      window.gsap.set(promptTextEl, { opacity: 1, y: 0 });
+    }
+  };
+  const startMarquee = () => {
+    if (!marqueeTrack || !hasGsap) return;
+    if (!marqueeTween) {
+      marqueeTween = window.gsap.to(marqueeTrack, { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
+    } else {
+      marqueeTween.resume();
+    }
+  };
+  const stopMarquee = () => {
+    if (marqueeTween) marqueeTween.pause();
+  };
+  const setFinderMotionPaused = (paused) => {
+    finderMotionPaused = Boolean(paused);
+    if (finderMotionPaused) {
+      stopPromptRotation();
+      stopMarquee();
+    } else {
+      startPromptRotation();
+      startMarquee();
+    }
+    if (motionToggle) {
+      motionToggle.setAttribute('aria-pressed', String(finderMotionPaused));
+      motionToggle.textContent = finderMotionPaused ? 'Reanudar animaciones' : 'Pausar animaciones';
+    }
+  };
+
+  setFinderMotionPaused(reducedMotion);
+  if (motionToggle) {
+    motionToggle.addEventListener('click', () => setFinderMotionPaused(!finderMotionPaused));
   }
-  const marqueeTrack = document.getElementById('finder-marquee-track');
-  if (marqueeTrack && hasGsap && !reducedMotion) window.gsap.to(marqueeTrack, { xPercent: -50, repeat: -1, duration: 28, ease: 'none' });
+  const onReducedMotionChange = (e) => {
+    reducedMotion = e.matches;
+    if (reducedMotion) setFinderMotionPaused(true);
+  };
+  if (reducedMotionQuery) {
+    if (typeof reducedMotionQuery.addEventListener === 'function') {
+      reducedMotionQuery.addEventListener('change', onReducedMotionChange);
+    } else if (typeof reducedMotionQuery.addListener === 'function') {
+      reducedMotionQuery.addListener(onReducedMotionChange);
+    }
+  }
 
   const finderChips = document.querySelectorAll('.finder-chip');
   function selectFinderSolution(key) {
@@ -235,7 +333,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (pageLink) { pageLink.href = sol.pageHref || '/automatizacion-de-procesos-rd/'; pageLink.textContent = sol.pageLabel || 'Ver guía de servicios'; }
     const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.`;
     const waBtn = document.getElementById('finder-res-wa');
-    if (waBtn) waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(waMsg)}`;
+    if (waBtn) {
+      waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(waMsg)}`;
+      waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: ${sol.title}`);
+    }
     const mailSub = `Solicitud de visita y levantamiento — ${sol.label} (Automatiza RD)`;
     const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero agendar una visita para hacer el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
     const mailBtn = document.getElementById('finder-res-mail');
@@ -259,7 +360,11 @@ document.addEventListener('DOMContentLoaded', () => {
     set('finder-res-desc', `No encontramos ese servicio exacto para «${rawQuery}», escríbenos por WhatsApp o correo y lo evaluamos para ti.`);
     const simLink = document.getElementById('finder-res-sim'); if (simLink) { simLink.href = '#contacto'; simLink.textContent = 'Ir al formulario de contacto'; }
     const pageLink = document.getElementById('finder-res-page'); if (pageLink) { pageLink.href = '/automatizacion-de-procesos-rd/'; pageLink.textContent = 'Explorar guía completa'; }
-    const waBtn = document.getElementById('finder-res-wa'); if (waBtn) waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`)}`;
+    const waBtn = document.getElementById('finder-res-wa');
+    if (waBtn) {
+      waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`)}`;
+      waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: evaluación personalizada para ${rawQuery}`);
+    }
     const mailBtn = document.getElementById('finder-res-mail'); if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(`Consulta personalizada: ${rawQuery} — Automatiza RD`)}&body=${encodeURIComponent(`Hola Automatiza RD,\n\nBusqué «${rawQuery}» en su sitio web y me gustaría que evaluemos cómo pueden ayudarnos.\n\nNombre:\nEmpresa:\nWhatsApp:`)}`;
   }
   function filterFinderByText(raw) {

@@ -36,9 +36,20 @@ for f in pages:
         if p in urls:
             if p != u: inbound[p] += 1
         elif not os.path.exists(p.lstrip('/')): errs.append(f'{f}: enlace roto {m[1]}')
-    fm = re.search(r'<div class="footer-seo-links".*?</div>\s*<div class="footer-seo-links footer-profiles".*?</div>', s, re.S)
+    fm = re.search(r'<nav class="footer-seo-links".*?</nav>\s*<nav class="footer-seo-links footer-profiles".*?</nav>', s, re.S)
     if not fm: errs.append(f'{f}: pie unificado ausente')
     else: footers.setdefault(hashlib.md5(fm[0].encode()).hexdigest(), []).append(f)
+    for m in re.finditer(r'<div\b[^>]*aria-label="[^"]*"[^>]*>', s):
+        if not re.search(r'\brole="[^"]+"', m[0]):
+            errs.append(f'{f}: aria-label en <div> genérico sin role: {m[0][:80]}')
+    if u != '/':
+        if not re.search(r'<nav\b[^>]*aria-label="Ruta de navegación"[^>]*>\s*<ol class="breadcrumbs">', s, re.S):
+            errs.append(f'{f}: breadcrumbs sin <nav aria-label="Ruta de navegación">')
+        if re.search(r'<ol class="breadcrumbs"[^>]*aria-label=', s):
+            errs.append(f'{f}: aria-label en <ol class="breadcrumbs"> en lugar de <nav>')
+    mt = re.search(r'<button id="menu-toggle"[^>]*>\s*<svg\b[^>]*>', s, re.S)
+    if not mt or 'aria-hidden="true"' not in mt[0]:
+        errs.append(f'{f}: #menu-toggle <svg> sin aria-hidden="true"')
 for name, dct in (('title', titles), ('description', descs), ('H1', h1s)):
     for k, v in dct.items():
         if len(v) > 1: errs.append(f'{name} duplicado en {v}')
