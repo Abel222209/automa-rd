@@ -40,7 +40,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; font-size: 16px; background-color: var(--bg-obsidian); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); font-size: 16px; background-color: var(--bg-obsidian); }
 body { margin: 0; font-family: var(--font-sans); color: var(--ink-primary); background-color: var(--bg-stone); line-height: 1.6; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; overflow-x: hidden; position: relative; }
 body::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 9999; opacity: 0.025; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 a { color: inherit; text-decoration: none; }
@@ -739,9 +739,13 @@ p { margin: 0; }
     padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
     background: rgba(16, 21, 20, 0.94); border-top: 1px solid rgba(245, 242, 235, 0.12);
     -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
-    transform: translateY(110%); transition: transform 0.3s ease;
+    transform: translateY(110%); visibility: hidden;
+    transition: transform 0.3s ease, visibility 0s linear 0.3s;
   }
-  .mobile-cta-bar.is-visible { transform: translateY(0); }
+  .mobile-cta-bar.is-visible {
+    transform: translateY(0); visibility: visible;
+    transition: transform 0.3s ease, visibility 0s linear 0s;
+  }
   .mobile-cta-bar a {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px;
     border-radius: var(--radius-sm); font-weight: 600; font-size: 0.95rem; text-decoration: none;
@@ -750,6 +754,7 @@ p { margin: 0; }
   .mobile-cta-bar .mcb-wa { flex: 1; background: var(--accent-terracotta); color: #FAF7F2; }
   .mobile-cta-bar .mcb-tel { flex: 0 0 auto; padding-inline: 18px; color: #FAF7F2; border: 1px solid rgba(245, 242, 235, 0.35); }
   .mobile-cta-bar a:focus-visible { outline: 2px solid #FAF7F2; outline-offset: 2px; }
+  html:has(body.has-mobile-cta) { scroll-padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
   body.has-mobile-cta { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
-@media (prefers-reduced-motion: reduce) { .mobile-cta-bar { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .mobile-cta-bar, .mobile-cta-bar.is-visible { transition: none; } }
