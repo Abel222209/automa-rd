@@ -17,14 +17,51 @@ document.addEventListener('DOMContentLoaded', () => {
   const menuToggle = document.getElementById('menu-toggle');
   const mobileDrawer = document.getElementById('mobile-drawer');
   if (menuToggle && mobileDrawer) {
-    const setMenu = (open) => {
+    const focusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const getDrawerFocusables = () => Array.from(mobileDrawer.querySelectorAll(focusableSelector));
+    const setMenu = (open, restoreFocus = false) => {
       mobileDrawer.classList.toggle('open', open);
       menuToggle.setAttribute('aria-expanded', String(open));
       menuToggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+      const mainEl = document.querySelector('main');
+      const footerEl = document.querySelector('.site-footer');
+      const ctaBar = document.querySelector('.mobile-cta-bar');
+      if (mainEl) mainEl.inert = open;
+      if (footerEl) footerEl.inert = open;
+      if (ctaBar) ctaBar.inert = open || !ctaBar.classList.contains('is-visible');
+      if (open) {
+        const firstLink = getDrawerFocusables()[0];
+        if (firstLink) firstLink.focus();
+      } else if (restoreFocus) {
+        menuToggle.focus();
+      }
     };
-    menuToggle.addEventListener('click', () => setMenu(!mobileDrawer.classList.contains('open')));
+    menuToggle.addEventListener('click', () => {
+      const next = !mobileDrawer.classList.contains('open');
+      setMenu(next, !next);
+    });
     mobileDrawer.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setMenu(false)));
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) { setMenu(false); menuToggle.focus(); } });
+    document.addEventListener('keydown', (e) => {
+      if (!mobileDrawer.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        setMenu(false, true);
+        return;
+      }
+      if (e.key === 'Tab') {
+        const focusables = [menuToggle, ...getDrawerFocusables()];
+        if (!focusables.length) return;
+        const idx = focusables.indexOf(document.activeElement);
+        e.preventDefault();
+        if (e.shiftKey) {
+          focusables[idx <= 0 ? focusables.length - 1 : idx - 1].focus();
+        } else {
+          focusables[idx === -1 || idx >= focusables.length - 1 ? 0 : idx + 1].focus();
+        }
+      }
+    });
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 960 && mobileDrawer.classList.contains('open')) setMenu(false);
+    });
   }
 
   // --- Medición de clics a WhatsApp por página -------------------------------
@@ -101,7 +138,11 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('has-mobile-cta');
     const footer = document.querySelector('.site-footer');
     let footerVisible = false;
-    const syncBar = () => bar.classList.toggle('is-visible', window.scrollY > window.innerHeight * 0.6 && !footerVisible);
+    const syncBar = () => {
+      const visible = window.scrollY > window.innerHeight * 0.6 && !footerVisible;
+      bar.classList.toggle('is-visible', visible);
+      bar.inert = !visible || Boolean(mobileDrawer && mobileDrawer.classList.contains('open'));
+    };
     if (footer && 'IntersectionObserver' in window) {
       new IntersectionObserver((entries) => { footerVisible = entries[0].isIntersecting; syncBar(); }).observe(footer);
     }
