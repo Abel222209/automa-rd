@@ -59,8 +59,8 @@
     items.forEach(function (b) {
       var on = b.getAttribute('data-sim') === key;
       b.classList.toggle('is-active', on);
-      b.setAttribute('aria-pressed', String(on));
-      if (on) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current');
+      b.setAttribute('aria-selected', String(on));
+      b.setAttribute('tabindex', on ? '0' : '-1');
     });
     panels.forEach(function (p) {
       var on = p.getAttribute('data-sim') === key;
@@ -141,15 +141,39 @@
     btn.addEventListener('click', function () { run(btn.closest('.ops-panel')); });
   });
 
-  // Catalogo accesible con flechas
+  // Catalogo accesible con teclado (WAI-ARIA Tabs Pattern)
   var catalog = root.querySelector('.ops-catalog');
   if (catalog) {
+    var mobileQuery = window.matchMedia && window.matchMedia('(max-width: 820px)');
+    function syncOrientation(mq) {
+      catalog.setAttribute('aria-orientation', mq && mq.matches ? 'horizontal' : 'vertical');
+    }
+    if (mobileQuery) {
+      syncOrientation(mobileQuery);
+      if (mobileQuery.addEventListener) {
+        mobileQuery.addEventListener('change', syncOrientation);
+      } else if (mobileQuery.addListener) {
+        mobileQuery.addListener(syncOrientation);
+      }
+    }
+
     catalog.addEventListener('keydown', function (e) {
-      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
       var ix = items.indexOf(document.activeElement);
       if (ix < 0) return;
+      var nextIx = -1;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+        nextIx = (ix + 1) % items.length;
+      } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+        nextIx = (ix - 1 + items.length) % items.length;
+      } else if (e.key === 'Home') {
+        nextIx = 0;
+      } else if (e.key === 'End') {
+        nextIx = items.length - 1;
+      } else {
+        return;
+      }
       e.preventDefault();
-      var next = items[(ix + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length];
+      var next = items[nextIx];
       next.focus();
       select(next.getAttribute('data-sim'));
     });
