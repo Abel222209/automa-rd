@@ -596,39 +596,39 @@
         </div>
 
         <div class="ops-console reveal" id="ops-console" data-default="whatsapp-despacho">
-          <nav class="ops-catalog" aria-label="Catálogo de los 12 simuladores">
-          <div class="ops-group">
-            <h3 class="ops-group-title">Atención</h3>
-            <button type="button" class="ops-item is-active" id="ops-tab-whatsapp-despacho" data-sim="whatsapp-despacho" aria-controls="ops-panel-whatsapp-despacho" aria-pressed="true"><span class="ops-item-ix">01</span><span class="ops-item-name">WhatsApp → Despacho</span></button>
-            <button type="button" class="ops-item" id="ops-tab-chatbot-whatsapp" data-sim="chatbot-whatsapp" aria-controls="ops-panel-chatbot-whatsapp" aria-pressed="false"><span class="ops-item-ix">02</span><span class="ops-item-name">¿Qué chatbot de WhatsApp te conviene?</span></button>
-            <button type="button" class="ops-item" id="ops-tab-call-center-voz" data-sim="call-center-voz" aria-controls="ops-panel-call-center-voz" aria-pressed="false"><span class="ops-item-ix">03</span><span class="ops-item-name">Call center con IA · Agentes de voz</span></button>
-            <button type="button" class="ops-item" id="ops-tab-clinica-dentista" data-sim="clinica-dentista" aria-controls="ops-panel-clinica-dentista" aria-pressed="false"><span class="ops-item-ix">04</span><span class="ops-item-name">Clínica / Dentista</span></button>
+          <div class="ops-catalog" role="tablist" aria-label="Catálogo de los 12 simuladores" aria-orientation="vertical">
+          <div class="ops-group" role="none">
+            <div class="ops-group-title" aria-hidden="true">Atención</div>
+            <button type="button" class="ops-item is-active" id="ops-tab-whatsapp-despacho" data-sim="whatsapp-despacho" role="tab" aria-controls="ops-panel-whatsapp-despacho" aria-selected="true" tabindex="0"><span class="ops-item-ix">01</span><span class="ops-item-name">WhatsApp → Despacho</span></button>
+            <button type="button" class="ops-item" id="ops-tab-chatbot-whatsapp" data-sim="chatbot-whatsapp" role="tab" aria-controls="ops-panel-chatbot-whatsapp" aria-selected="false" tabindex="-1"><span class="ops-item-ix">02</span><span class="ops-item-name">¿Qué chatbot de WhatsApp te conviene?</span></button>
+            <button type="button" class="ops-item" id="ops-tab-call-center-voz" data-sim="call-center-voz" role="tab" aria-controls="ops-panel-call-center-voz" aria-selected="false" tabindex="-1"><span class="ops-item-ix">03</span><span class="ops-item-name">Call center con IA · Agentes de voz</span></button>
+            <button type="button" class="ops-item" id="ops-tab-clinica-dentista" data-sim="clinica-dentista" role="tab" aria-controls="ops-panel-clinica-dentista" aria-selected="false" tabindex="-1"><span class="ops-item-ix">04</span><span class="ops-item-name">Clínica / Dentista</span></button>
           </div>
-          <div class="ops-group">
-            <h3 class="ops-group-title">Operación</h3>
-            <button type="button" class="ops-item" id="ops-tab-inventario" data-sim="inventario" aria-controls="ops-panel-inventario" aria-pressed="false"><span class="ops-item-ix">05</span><span class="ops-item-name">Automatizar inventario</span></button>
-            <button type="button" class="ops-item" id="ops-tab-cobranzas" data-sim="cobranzas" aria-controls="ops-panel-cobranzas" aria-pressed="false"><span class="ops-item-ix">06</span><span class="ops-item-name">Automatizar cobranzas</span></button>
-            <button type="button" class="ops-item" id="ops-tab-ia-local" data-sim="ia-local" aria-controls="ops-panel-ia-local" aria-pressed="false"><span class="ops-item-ix">07</span><span class="ops-item-name">IA local (data center propio)</span></button>
+          <div class="ops-group" role="none">
+            <div class="ops-group-title" aria-hidden="true">Operación</div>
+            <button type="button" class="ops-item" id="ops-tab-inventario" data-sim="inventario" role="tab" aria-controls="ops-panel-inventario" aria-selected="false" tabindex="-1"><span class="ops-item-ix">05</span><span class="ops-item-name">Automatizar inventario</span></button>
+            <button type="button" class="ops-item" id="ops-tab-cobranzas" data-sim="cobranzas" role="tab" aria-controls="ops-panel-cobranzas" aria-selected="false" tabindex="-1"><span class="ops-item-ix">06</span><span class="ops-item-name">Automatizar cobranzas</span></button>
+            <button type="button" class="ops-item" id="ops-tab-ia-local" data-sim="ia-local" role="tab" aria-controls="ops-panel-ia-local" aria-selected="false" tabindex="-1"><span class="ops-item-ix">07</span><span class="ops-item-name">IA local (data center propio)</span></button>
           </div>
-          <div class="ops-group">
-            <h3 class="ops-group-title">Ventas</h3>
-            <button type="button" class="ops-item" id="ops-tab-crm-pymes" data-sim="crm-pymes" aria-controls="ops-panel-crm-pymes" aria-pressed="false"><span class="ops-item-ix">08</span><span class="ops-item-name">CRM para pymes</span></button>
-            <button type="button" class="ops-item" id="ops-tab-dealer-vehiculos" data-sim="dealer-vehiculos" aria-controls="ops-panel-dealer-vehiculos" aria-pressed="false"><span class="ops-item-ix">09</span><span class="ops-item-name">Dealer de vehículos</span></button>
-            <button type="button" class="ops-item" id="ops-tab-marketplace" data-sim="marketplace" aria-controls="ops-panel-marketplace" aria-pressed="false"><span class="ops-item-ix">10</span><span class="ops-item-name">Marketplace con pasarela de pago</span></button>
+          <div class="ops-group" role="none">
+            <div class="ops-group-title" aria-hidden="true">Ventas</div>
+            <button type="button" class="ops-item" id="ops-tab-crm-pymes" data-sim="crm-pymes" role="tab" aria-controls="ops-panel-crm-pymes" aria-selected="false" tabindex="-1"><span class="ops-item-ix">08</span><span class="ops-item-name">CRM para pymes</span></button>
+            <button type="button" class="ops-item" id="ops-tab-dealer-vehiculos" data-sim="dealer-vehiculos" role="tab" aria-controls="ops-panel-dealer-vehiculos" aria-selected="false" tabindex="-1"><span class="ops-item-ix">09</span><span class="ops-item-name">Dealer de vehículos</span></button>
+            <button type="button" class="ops-item" id="ops-tab-marketplace" data-sim="marketplace" role="tab" aria-controls="ops-panel-marketplace" aria-selected="false" tabindex="-1"><span class="ops-item-ix">10</span><span class="ops-item-name">Marketplace con pasarela de pago</span></button>
           </div>
-          <div class="ops-group">
-            <h3 class="ops-group-title">Crecimiento</h3>
-            <button type="button" class="ops-item" id="ops-tab-seo-ia" data-sim="seo-ia" aria-controls="ops-panel-seo-ia" aria-pressed="false"><span class="ops-item-ix">11</span><span class="ops-item-name">Posicionamiento en Google · SEO + IA</span></button>
-            <button type="button" class="ops-item" id="ops-tab-mapa-calor" data-sim="mapa-calor" aria-controls="ops-panel-mapa-calor" aria-pressed="false"><span class="ops-item-ix">12</span><span class="ops-item-name">Mapa de calor en tienda · Neuromarketing en supermercado</span></button>
+          <div class="ops-group" role="none">
+            <div class="ops-group-title" aria-hidden="true">Crecimiento</div>
+            <button type="button" class="ops-item" id="ops-tab-seo-ia" data-sim="seo-ia" role="tab" aria-controls="ops-panel-seo-ia" aria-selected="false" tabindex="-1"><span class="ops-item-ix">11</span><span class="ops-item-name">Posicionamiento en Google · SEO + IA</span></button>
+            <button type="button" class="ops-item" id="ops-tab-mapa-calor" data-sim="mapa-calor" role="tab" aria-controls="ops-panel-mapa-calor" aria-selected="false" tabindex="-1"><span class="ops-item-ix">12</span><span class="ops-item-name">Mapa de calor en tienda · Neuromarketing en supermercado</span></button>
           </div>
-          </nav>
+          </div>
 
           <div class="ops-stage">
             <div class="ops-stage-bar">
               <span class="ops-live"><i aria-hidden="true"></i>Consola de operaciones</span>
               <span class="ops-demo-note">Escenarios con datos de demostración, no resultados de clientes.</span>
             </div>
-            <article class="ops-panel is-active" id="ops-panel-whatsapp-despacho" data-sim="whatsapp-despacho" data-name="WhatsApp → Despacho" aria-labelledby="ops-tab-whatsapp-despacho">
+            <article class="ops-panel is-active" id="ops-panel-whatsapp-despacho" data-sim="whatsapp-despacho" data-name="WhatsApp → Despacho" role="tabpanel" aria-labelledby="ops-tab-whatsapp-despacho">
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 01</span>
                 <h3>WhatsApp → Despacho</h3>
@@ -658,7 +658,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-chatbot-whatsapp" data-sim="chatbot-whatsapp" data-name="¿Qué chatbot de WhatsApp te conviene?" aria-labelledby="ops-tab-chatbot-whatsapp" hidden>
+            <article class="ops-panel" id="ops-panel-chatbot-whatsapp" data-sim="chatbot-whatsapp" data-name="¿Qué chatbot de WhatsApp te conviene?" role="tabpanel" aria-labelledby="ops-tab-chatbot-whatsapp" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 02</span>
                 <h3>¿Qué chatbot de WhatsApp te conviene?</h3>
@@ -688,7 +688,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-call-center-voz" data-sim="call-center-voz" data-name="Call center con IA · Agentes de voz" aria-labelledby="ops-tab-call-center-voz" hidden>
+            <article class="ops-panel" id="ops-panel-call-center-voz" data-sim="call-center-voz" data-name="Call center con IA · Agentes de voz" role="tabpanel" aria-labelledby="ops-tab-call-center-voz" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 03</span>
                 <h3>Call center con IA · Agentes de voz</h3>
@@ -718,7 +718,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-clinica-dentista" data-sim="clinica-dentista" data-name="Clínica / Dentista" aria-labelledby="ops-tab-clinica-dentista" hidden>
+            <article class="ops-panel" id="ops-panel-clinica-dentista" data-sim="clinica-dentista" data-name="Clínica / Dentista" role="tabpanel" aria-labelledby="ops-tab-clinica-dentista" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 04</span>
                 <h3>Clínica / Dentista</h3>
@@ -748,7 +748,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-inventario" data-sim="inventario" data-name="Automatizar inventario" aria-labelledby="ops-tab-inventario" hidden>
+            <article class="ops-panel" id="ops-panel-inventario" data-sim="inventario" data-name="Automatizar inventario" role="tabpanel" aria-labelledby="ops-tab-inventario" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Operación · Simulador 05</span>
                 <h3>Automatizar inventario</h3>
@@ -779,7 +779,7 @@
               </div>
             </article>
 
-        <article class="ops-panel" id="ops-panel-cobranzas" data-sim="cobranzas" data-name="Automatizar cobranzas" aria-labelledby="ops-tab-cobranzas" hidden>
+        <article class="ops-panel" id="ops-panel-cobranzas" data-sim="cobranzas" data-name="Automatizar cobranzas" role="tabpanel" aria-labelledby="ops-tab-cobranzas" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Operación · Simulador 06</span>
                 <h3>Automatizar cobranzas</h3>
@@ -809,7 +809,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-ia-local" data-sim="ia-local" data-name="IA local (data center propio)" aria-labelledby="ops-tab-ia-local" hidden>
+            <article class="ops-panel" id="ops-panel-ia-local" data-sim="ia-local" data-name="IA local (data center propio)" role="tabpanel" aria-labelledby="ops-tab-ia-local" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Operación · Simulador 07</span>
                 <h3>IA local (data center propio)</h3>
@@ -839,7 +839,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-crm-pymes" data-sim="crm-pymes" data-name="CRM para pymes" aria-labelledby="ops-tab-crm-pymes" hidden>
+            <article class="ops-panel" id="ops-panel-crm-pymes" data-sim="crm-pymes" data-name="CRM para pymes" role="tabpanel" aria-labelledby="ops-tab-crm-pymes" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Ventas · Simulador 08</span>
                 <h3>CRM para pymes</h3>
@@ -869,7 +869,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-dealer-vehiculos" data-sim="dealer-vehiculos" data-name="Dealer de vehículos" aria-labelledby="ops-tab-dealer-vehiculos" hidden>
+            <article class="ops-panel" id="ops-panel-dealer-vehiculos" data-sim="dealer-vehiculos" data-name="Dealer de vehículos" role="tabpanel" aria-labelledby="ops-tab-dealer-vehiculos" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Ventas · Simulador 09</span>
                 <h3>Dealer de vehículos</h3>
@@ -900,7 +900,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-marketplace" data-sim="marketplace" data-name="Marketplace con pasarela de pago" aria-labelledby="ops-tab-marketplace" hidden>
+            <article class="ops-panel" id="ops-panel-marketplace" data-sim="marketplace" data-name="Marketplace con pasarela de pago" role="tabpanel" aria-labelledby="ops-tab-marketplace" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Ventas · Simulador 10</span>
                 <h3>Marketplace con pasarela de pago</h3>
@@ -930,7 +930,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-seo-ia" data-sim="seo-ia" data-name="Posicionamiento en Google · SEO + IA" aria-labelledby="ops-tab-seo-ia" hidden>
+            <article class="ops-panel" id="ops-panel-seo-ia" data-sim="seo-ia" data-name="Posicionamiento en Google · SEO + IA" role="tabpanel" aria-labelledby="ops-tab-seo-ia" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Crecimiento · Simulador 11</span>
                 <h3>Posicionamiento en Google · SEO + IA</h3>
@@ -960,7 +960,7 @@
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
             </article>
-            <article class="ops-panel" id="ops-panel-mapa-calor" data-sim="mapa-calor" data-name="Mapa de calor en tienda · Neuromarketing en supermercado" aria-labelledby="ops-tab-mapa-calor" hidden>
+            <article class="ops-panel" id="ops-panel-mapa-calor" data-sim="mapa-calor" data-name="Mapa de calor en tienda · Neuromarketing en supermercado" role="tabpanel" aria-labelledby="ops-tab-mapa-calor" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Crecimiento · Simulador 12</span>
                 <h3>Mapa de calor en tienda · Neuromarketing en supermercado</h3>
