@@ -160,13 +160,21 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   const faqItems = document.querySelectorAll('.faq-item');
+  const syncFaqItem = (item, open) => {
+    item.setAttribute('data-open', String(open));
+    const trigger = item.querySelector('.faq-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', String(open));
+    const panel = item.querySelector('.faq-panel');
+    if (panel) panel.inert = !open;
+  };
   faqItems.forEach((item) => {
+    syncFaqItem(item, item.getAttribute('data-open') === 'true');
     const trigger = item.querySelector('.faq-trigger');
     if (!trigger) return;
     trigger.addEventListener('click', () => {
       const isOpen = item.getAttribute('data-open') === 'true';
-      faqItems.forEach((other) => { other.setAttribute('data-open', 'false'); const b = other.querySelector('.faq-trigger'); if (b) b.setAttribute('aria-expanded', 'false'); });
-      if (!isOpen) { item.setAttribute('data-open', 'true'); trigger.setAttribute('aria-expanded', 'true'); }
+      faqItems.forEach((other) => syncFaqItem(other, false));
+      if (!isOpen) syncFaqItem(item, true);
     });
   });
 
