@@ -129,12 +129,30 @@ document.addEventListener('DOMContentLoaded', () => {
     bar.className = 'mobile-cta-bar';
     bar.setAttribute('role', 'region');
     bar.setAttribute('aria-label', 'Contacto rápido');
-    bar.innerHTML = `<a class="mcb-wa" href="https://wa.me/18498028229?text=${waText}" target="_blank" rel="noopener">`
-      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c0-.1-.3-.2-.5-.3Z"/></svg>'
-      + 'Escríbenos por WhatsApp</a>'
-      + '<a class="mcb-tel" href="tel:+18498028229" aria-label="Llamar al (849) 802-8229">'
-      + '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.3 1Z"/></svg>'
-      + 'Llamar</a>';
+    const makeSvgIcon = (d) => {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+      path.setAttribute('fill', 'currentColor');
+      path.setAttribute('d', d);
+      svg.appendChild(path);
+      return svg;
+    };
+    const waLink = document.createElement('a');
+    waLink.className = 'mcb-wa';
+    waLink.href = `https://wa.me/18498028229?text=${waText}`;
+    waLink.target = '_blank';
+    waLink.rel = 'noopener noreferrer';
+    waLink.appendChild(makeSvgIcon('M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c0-.1-.3-.2-.5-.3Z'));
+    waLink.appendChild(document.createTextNode('Escríbenos por WhatsApp'));
+    const telLink = document.createElement('a');
+    telLink.className = 'mcb-tel';
+    telLink.href = 'tel:+18498028229';
+    telLink.setAttribute('aria-label', 'Llamar al (849) 802-8229');
+    telLink.appendChild(makeSvgIcon('M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .6 3.6 1 1 0 0 1-.3 1Z'));
+    telLink.appendChild(document.createTextNode('Llamar'));
+    bar.append(waLink, telLink);
     document.body.appendChild(bar);
     document.body.classList.add('has-mobile-cta');
     const footer = document.querySelector('.site-footer');
@@ -420,7 +438,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const z = heatZonesData[key]; if (!z) return;
     heatButtons.forEach((b) => { const a = b.dataset.zone === key; b.classList.toggle('active', a); b.setAttribute('aria-pressed', String(a)); });
     const out = document.getElementById('sim-heat-readout'), bdg = document.getElementById('sim-heat-badge');
-    if (out) out.innerHTML = `<strong>${z.name}</strong> &middot; Tiempo promedio: <strong>${z.time}</strong> &middot; ${z.level}<br>${z.note}`;
+    if (out) {
+      const sName = document.createElement('strong'); sName.textContent = z.name;
+      const sTime = document.createElement('strong'); sTime.textContent = z.time;
+      out.replaceChildren(sName, document.createTextNode(' · Tiempo promedio: '), sTime, document.createTextNode(` · ${z.level}`), document.createElement('br'), document.createTextNode(z.note));
+    }
     if (bdg) { bdg.textContent = z.level; bdg.classList.add('ok'); }
   }
   heatButtons.forEach((b) => b.addEventListener('click', () => selectHeatZone(b.dataset.zone)));
@@ -458,7 +480,7 @@ document.addEventListener('DOMContentLoaded', () => {
     bC.classList.remove('show'); bA.classList.remove('show'); tk.classList.remove('show', 'ready'); steps.forEach((s) => setStepState(s, 'pending', 'active', 'done'));
     if (sb) { sb.textContent = 'Esperando mensaje'; sb.classList.remove('ok'); }
     waTimers.push(setTimeout(() => { bC.textContent = sc.clientMsg; bC.classList.add('show'); setStepState(steps[0], 'active', 'active', 'done'); if (sb) sb.textContent = 'Agente leyendo...'; }, 220));
-    waTimers.push(setTimeout(() => { bA.textContent = sc.agentMsg; bA.classList.add('show'); if (idEl) idEl.textContent = sc.orderId; if (itEl) itEl.innerHTML = sc.items.map((i) => `<div class="dispatch-row"><span>${i}</span><strong>OK</strong></div>`).join(''); if (zEl) zEl.textContent = sc.zone; if (tEl) tEl.textContent = sc.total; tk.classList.add('show'); setStepState(steps[0], 'done', 'active', 'done'); setStepState(steps[1], 'active', 'active', 'done'); setStepState(steps[2], 'pending', 'active', 'done'); if (sb) sb.textContent = 'En preparación'; }, 1050));
+    waTimers.push(setTimeout(() => { bA.textContent = sc.agentMsg; bA.classList.add('show'); if (idEl) idEl.textContent = sc.orderId; if (itEl) itEl.replaceChildren(...sc.items.map((i) => { const row = document.createElement('div'); row.className = 'dispatch-row'; const sp = document.createElement('span'); sp.textContent = i; const st = document.createElement('strong'); st.textContent = 'OK'; row.append(sp, st); return row; })); if (zEl) zEl.textContent = sc.zone; if (tEl) tEl.textContent = sc.total; tk.classList.add('show'); setStepState(steps[0], 'done', 'active', 'done'); setStepState(steps[1], 'active', 'active', 'done'); setStepState(steps[2], 'pending', 'active', 'done'); if (sb) sb.textContent = 'En preparación'; }, 1050));
     waTimers.push(setTimeout(() => { tk.classList.add('ready'); setStepState(steps[0], 'done', 'active', 'done'); setStepState(steps[1], 'done', 'active', 'done'); setStepState(steps[2], 'done', 'active', 'done'); if (sb) { sb.textContent = 'Listo para entregar'; sb.classList.add('ok'); } }, 2150));
   }
   document.getElementById('btn-sim-wa')?.addEventListener('click', runWaDispatchSim);
@@ -505,9 +527,14 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderVoice() {
     const wave = document.getElementById('sim-voice-wave'), line = document.getElementById('sim-voice-line'), route = document.getElementById('sim-voice-route'), bdg = document.getElementById('sim-voice-badge');
     if (!wave || !line || !route) return;
-    if (voiceState === 0) { wave.classList.add('active'); line.textContent = 'Cliente llama consultando disponibilidad y horario...'; route.innerHTML = '<span>Agente de voz IA</span><span class="sim-pill warn">Atendiendo en vivo</span>'; bdg.textContent = 'Llamada en curso'; bdg.classList.remove('ok'); }
-    else if (voiceState === 1) { wave.classList.add('active'); line.textContent = 'Consulta frecuente resuelta y cita agendada sin ocupar un operador.'; route.innerHTML = '<span>Resultado</span><span class="sim-pill ok">Resuelto por IA</span>'; bdg.textContent = 'Atención automática'; bdg.classList.add('ok'); }
-    else { wave.classList.remove('active'); line.textContent = 'Caso complejo detectado: transferencia inmediata con resumen al asesor.'; route.innerHTML = '<span>Escalado inteligente</span><span class="sim-pill ok">Pasado a humano</span>'; bdg.textContent = 'Solo lo necesario'; bdg.classList.add('ok'); }
+    const setVoiceRoute = (label, pillText, pillClass) => {
+      const sLabel = document.createElement('span'); sLabel.textContent = label;
+      const sPill = document.createElement('span'); sPill.className = `sim-pill ${pillClass}`; sPill.textContent = pillText;
+      route.replaceChildren(sLabel, sPill);
+    };
+    if (voiceState === 0) { wave.classList.add('active'); line.textContent = 'Cliente llama consultando disponibilidad y horario...'; setVoiceRoute('Agente de voz IA', 'Atendiendo en vivo', 'warn'); bdg.textContent = 'Llamada en curso'; bdg.classList.remove('ok'); }
+    else if (voiceState === 1) { wave.classList.add('active'); line.textContent = 'Consulta frecuente resuelta y cita agendada sin ocupar un operador.'; setVoiceRoute('Resultado', 'Resuelto por IA', 'ok'); bdg.textContent = 'Atención automática'; bdg.classList.add('ok'); }
+    else { wave.classList.remove('active'); line.textContent = 'Caso complejo detectado: transferencia inmediata con resumen al asesor.'; setVoiceRoute('Escalado inteligente', 'Pasado a humano', 'ok'); bdg.textContent = 'Solo lo necesario'; bdg.classList.add('ok'); }
   }
   document.getElementById('btn-sim-voice')?.addEventListener('click', () => { voiceState = (voiceState + 1) % 3; renderVoice(); });
   document.getElementById('btn-reset-voice')?.addEventListener('click', () => { voiceState = 0; renderVoice(); });
@@ -529,9 +556,29 @@ document.addEventListener('DOMContentLoaded', () => {
     seoImproved = !seoImproved;
     const list = document.getElementById('sim-seo-list'), bdg = document.getElementById('sim-seo-badge'), btn = document.getElementById('btn-sim-seo');
     if (!list) return;
-    list.innerHTML = seoImproved
-      ? '<div class="serp-row yours"><span class="serp-rank">#1</span><span>Tu empresa &mdash; Optimizada con SEO técnico e IA</span><span class="sim-pill ok" style="margin-left:auto">Top Google</span></div><div class="serp-row"><span class="serp-rank">#2</span><span>Competidor regional A</span></div><div class="serp-row"><span class="serp-rank">#3</span><span>Directorio genérico</span></div>'
-      : '<div class="serp-row"><span class="serp-rank">#1</span><span>Competidor regional A</span></div><div class="serp-row"><span class="serp-rank">#2</span><span>Directorio genérico</span></div><div class="serp-row yours"><span class="serp-rank">#8</span><span>Tu empresa &mdash; Sin SEO estructurado</span></div>';
+    const mkSerpRow = (rank, text, yours, pill) => {
+      const row = document.createElement('div');
+      row.className = yours ? 'serp-row yours' : 'serp-row';
+      const r = document.createElement('span'); r.className = 'serp-rank'; r.textContent = rank;
+      const t = document.createElement('span'); t.textContent = text;
+      row.append(r, t);
+      if (pill) {
+        const sp = document.createElement('span'); sp.className = 'sim-pill ok'; sp.style.marginLeft = 'auto'; sp.textContent = pill;
+        row.appendChild(sp);
+      }
+      return row;
+    };
+    list.replaceChildren(...(seoImproved
+      ? [
+          mkSerpRow('#1', 'Tu empresa — Optimizada con SEO técnico e IA', true, 'Top Google'),
+          mkSerpRow('#2', 'Competidor regional A', false, null),
+          mkSerpRow('#3', 'Directorio genérico', false, null),
+        ]
+      : [
+          mkSerpRow('#1', 'Competidor regional A', false, null),
+          mkSerpRow('#2', 'Directorio genérico', false, null),
+          mkSerpRow('#8', 'Tu empresa — Sin SEO estructurado', true, null),
+        ]));
     if (bdg) { bdg.textContent = seoImproved ? 'Posicionamiento activo' : 'Baja visibilidad'; bdg.classList.toggle('ok', seoImproved); }
     if (btn) btn.textContent = seoImproved ? 'Ver estado inicial' : 'Simular avance SEO';
   }
