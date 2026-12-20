@@ -5,7 +5,7 @@ JSON-LD inválido, enlaces internos rotos, páginas huérfanas, sitemap desincro
 pie de enlaces distinto entre páginas, términos prohibidos de competencia, o promesas de salida no aprobadas."""
 import re, glob, json, os, sys, hashlib
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
-pages = sorted(glob.glob('*/index.html')) + ['index.html']
+pages = sorted(f.replace(os.sep, '/') for f in glob.glob('*/index.html')) + ['index.html']
 U = lambda f: '/' if f == 'index.html' else '/' + f[:-10]
 urls = {U(f): f for f in pages}
 errs = []
@@ -13,7 +13,7 @@ titles, descs, h1s, footers = {}, {}, {}, {}
 inbound = {u: 0 for u in urls}
 BAN = ['Botmaker', 'SendPulse', 'Avify', 'Revista Mercado', 'cancela cuando quieras', 'sin permanencia', 'sin contrato', 'GoodFirms', 'Clutch.co']
 for f in pages:
-    s = open(f).read(); u = U(f)
+    s = open(f, encoding='utf-8').read(); u = U(f)
     t = re.search(r'<title>(.*?)</title>', s); d = re.search(r'name="description" content="(.*?)"', s)
     if not t or not d: errs.append(f'{f}: falta title/description'); continue
     titles.setdefault(t[1], []).append(f); descs.setdefault(d[1], []).append(f)
@@ -55,15 +55,15 @@ for name, dct in (('title', titles), ('description', descs), ('H1', h1s)):
         if len(v) > 1: errs.append(f'{name} duplicado en {v}')
 if len(footers) > 1: errs.append(f'pie distinto entre páginas: {[v for v in footers.values()]}')
 errs += [f'página huérfana {u}' for u, n in inbound.items() if n == 0]
-sm = re.findall(r'<loc>https://automatizard.com([^<]*)', open('sitemap.xml').read())
+sm = re.findall(r'<loc>https://automatizard.com([^<]*)', open('sitemap.xml', encoding='utf-8').read())
 errs += [f'sitemap sin {u}' for u in urls if u not in sm]
 errs += [f'sitemap con URL no-página {u}' for u in sm if u not in urls]
 for f in ['llms.txt', 'llms-full.txt', 'robots.txt']:
     if not os.path.exists(f): errs.append(f'falta {f}')
 for f in ['llms.txt', 'llms-full.txt']:
     for w in BAN:
-        if w.lower() in open(f).read().lower(): errs.append(f'{f}: término prohibido «{w}»')
-cp = open('.cpanel.yml').read()
+        if w.lower() in open(f, encoding='utf-8').read().lower(): errs.append(f'{f}: término prohibido «{w}»')
+cp = open('.cpanel.yml', encoding='utf-8').read()
 errs += [f'.cpanel.yml no copia {u.strip("/")}' for u in urls if u != '/' and u.strip('/') + '/index.html' not in cp]
 print(f'{len(pages)} páginas revisadas; {len(errs)} problemas')
 for e in errs: print(' -', e)
