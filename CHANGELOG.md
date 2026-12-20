@@ -1,19 +1,32 @@
 ﻿# Changelog — Automatiza RD
 
-## [En PR — 2026-12-20] — Política de cancelación sin permanencia (`feat/politica-cancelacion-sin-permanencia`)
+## [2026-12-20] — Política de cancelación sin permanencia (`f0a846a`, PR #34)
 
-> **Estado:** PR abierto desde `b0eb523` (Fase 1). **Pendiente:** filtro y merge de Abby, despliegue y verificación en producción (`https://automatizard.com/` sigue en `109a399`).
+> **Estado:** mergeado en `main` (`f0a846a`, `2026-12-20T13:13:13Z`), desplegado y verificado en producción (`https://automatizard.com/`) el **`2026-12-20T13:14:10Z`**. El PR documental posterior de cierre (`CHANGELOG.md`, `docs/`) no altera archivos del docroot ni requiere despliegue; producción permanece en `f0a846a`.
 
-### Decisión aplicada (fuente de verdad de Abel)
+### Merge, despliegue y verificación en vivo (`f0a846a`)
+- **PR #34** (`feat/politica-cancelacion-sin-permanencia` → `main`, `f0a846a88ea2a4740ee4a014337bb12aaf72562f`, `2026-12-20T13:13:13Z`): filtrado y mergeado por Abby (`20` archivos, `+92 / −43`; sin precios nuevos ni promesas no decididas).
+- **CI GitHub Actions (`Validar sitio`):** `pass` (`5s`, run `50629452730`).
+- **Respaldo previo:** `/home/znsmexueor/backups-automatiza/pre-20261220-f0a846a.tgz` (`1.2M`).
+- **Validación local y servidor:** `23 páginas revisadas; 0 problemas`.
+- **Despliegue:** `.cpanel.yml` ejecutado (`DEPLOY_OK`, `2026-12-20T13:14:10Z`) + `CMP_OK (17/17 files identical)` (15 HTML + `llms.txt` + `llms-full.txt`); `.htaccess` y `.ftpquota` preservados.
+- **Verificación HTTP en vivo (URLs normales y `?cb=f0a846a`, idénticas):**
+  - `/`, `/cuanto-cuesta-chatbot-whatsapp-rd/`, `/datos-clave-automatiza-rd/`, `/llms.txt` y `/llms-full.txt`: HTTP `200`, `Last-Modified: Sun, 20 Dec 2026 13:14:10 GMT`, `CF-Cache-Status: DYNAMIC`, `preaviso=0`, `30 días=0`; `/llms.txt` (`10,872 B`) y `/llms-full.txt` (`21,281 B`) con `match_repo_LF=True`.
+- **Verificación independiente de Abby en navegador (URLs normales, sin cache-bust):**
+  - `https://automatizard.com/` muestra *«Sin permanencia — Puedes cancelar cuando quieras, sin permanencia»* en Garantía.
+  - `/cuanto-cuesta-chatbot-whatsapp-rd/` y `/datos-clave-automatiza-rd/` (FAQ expandida) muestran *«Puedes cancelar cuando quieras, sin permanencia»*.
+  - `/llms.txt` y `/llms-full.txt` incluyen la política en Modelo comercial/Garantía y `llms.txt` no contiene `preaviso`.
+
+### Alcance aplicado (fuente de verdad de Abel)
 - Texto canónico breve incorporado: *«Puedes cancelar cuando quieras, sin permanencia»*, sin añadir ni modificar precios, montos, monedas, bancos ni condiciones económicas.
 - **Web (15 páginas HTML donde ya se trataba membresía, modelo, salida/propiedad o FAQ/JSON-LD):** `/`, `/cuanto-cuesta-chatbot-whatsapp-rd/`, `/agencia-automatizacion-ia-rd/`, `/datos-clave-automatiza-rd/`, `/agencia-automatizacion-santiago/`, `/agentes-de-voz-call-center-ia-rd/`, `/auditoria-proyectos-hechos-con-ia-rd/`, `/crm-whatsapp-pymes-rd/`, `/captador-clientes-dealers-vehiculos-rd/`, `/automatizacion-de-procesos-rd/`, `/automatizacion-restaurantes-pedidos-whatsapp/`, `/chatbot-whatsapp-empresas-rd/`, `/citas-clinicas-dentistas-whatsapp/`, `/cobros-recordatorios-whatsapp/` y `/control-inventario-ia-rd/`.
 - **GEO (`llms.txt` y `llms-full.txt`):** política integrada en modelo comercial y garantía de propiedad/cancelación (y resumen en `llms.txt` / sección 2 en `llms-full.txt`), preservando cobertura 23/23 URLs y estructura.
 - **Validador (`scripts/validate_site.py`):** retirado `'sin permanencia'` de `BAN`; añadida exigencia de `'cancelar cuando quieras'` y `'sin permanencia'` en 5 páginas clave y ambos `llms*.txt`; añadidos patrones `BAN_RE` para impedir `preaviso`, permanencia obligatoria/mínima, `con permanencia`, plazo/período/compromiso mínimo, aviso previo, plazos de cancelación en días, `30 días`, meses de permanencia/compromiso y prohibición de cancelar (sin bloquear `'sin permanencia'`).
 - **Memoria:** actualizados `docs/HANDOFF-2026-12-20.md` y este `CHANGELOG.md`.
 
-### Límites y ambigüedades señaladas (no publicadas)
-- No se añadieron *«escribiendo CANCELAR por WhatsApp»*, *«sin penalidades»*, *«sin avisos»*, reembolsos, fechas de efecto ni efectos adicionales sobre soporte/migración post-cancelación porque no forman parte de la decisión confirmada (*«cancelar cuando quiera, sin permanencia»*).
-- `docs/DESPLIEGUE-RUNBOOK.md:48` aún menciona esos detalles adicionales de una nota previa; quedan señalados para confirmación explícita de Abel antes de cualquier cambio en el sitio.
+### Límites y ambigüedad preservada (no publicada)
+- No se añadieron *«escribiendo CANCELAR por WhatsApp»*, *«sin penalidades»*, *«sin avisos»*, reembolsos, fechas de efecto ni efectos adicionales sobre soporte/migración post-cancelación porque no forman parte de la decisión confirmada (*«Puedes cancelar cuando quieras, sin permanencia»*).
+- `docs/DESPLIEGUE-RUNBOOK.md:48` aún conserva esos detalles de una nota previa; quedan pendientes de decisión explícita de Abel antes de publicarlos en el sitio.
 - `'cancela cuando quieras'` y `'sin contrato'` permanecen en `BAN` en `scripts/validate_site.py`.
 
 ## [2026-12-20] — Schema JSON-LD, GEO `llms-full.txt`, validador CI y playbook SEO local (`109a399`, PRs #28–#32)
@@ -43,7 +56,7 @@
   - LiteSpeed `/home/znsmexueor/lscache` vacío. Sin acceso API/MCP de Cloudflare en la sesión (no cambiaron JS/CSS/PNG desde `c1d6e58`).
 
 ### Discrepancia y pendientes registrados (sin cambios aplicados en producción)
-- **Discrepancia P0 (copy de cancelación):** `109a399` no incluye las frases literales *«escribiendo CANCELAR por WhatsApp»*, *«sin permanencia»*, *«sin penalidades»* ni *«sin avisos»* (y `'sin permanencia'` sigue en `BAN` en `scripts/validate_site.py:24`). Lo publicado refleja que al cancelar código, cuentas y datos quedan con el cliente, la IA local deja de estar incluida y la IA externa la paga el cliente. Requiere confirmación y nuevo PR si se desea ajustar copy y `BAN`.
+- **Discrepancia P0 (copy de cancelación — resuelto en PR #34 / `f0a846a`):** `109a399` no incluía *«sin permanencia»* ni *«cancelar cuando quieras»* (corregido y desplegado en `f0a846a`). Los detalles adicionales de la nota previa (*«escribiendo CANCELAR por WhatsApp»*, *«sin penalidades»*, *«sin avisos»*) siguen sin publicarse y pendientes de decisión explícita de Abel.
 - Resto de pendientes priorizados (GBP, verificación de 6 perfiles `sameAs`, HSTS/CSP, branch protection en `main`, línea base IA/GEO, Cloudflare purge, higiene `<lastmod>`): ver [docs/HANDOFF-2026-12-20.md](docs/HANDOFF-2026-12-20.md) y [docs/PLAYBOOK-SEO-LOCAL-2026-12-20.md](docs/PLAYBOOK-SEO-LOCAL-2026-12-20.md).
 
 ## [2026-12-20 UTC / 2026-12-19 RD] — Seguridad, rendimiento, CI y cache-busting (`c1d6e58`, PRs #23–#27)
