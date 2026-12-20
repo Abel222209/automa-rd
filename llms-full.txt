@@ -9,7 +9,7 @@
 - **Eslogan:** Tu empresa trabajando sola.
 - **Primer paso:** Diagnóstico gratis de 15 minutos por WhatsApp/llamada
 - **Modelo comercial:** Instalación gratis (sin pago por proyecto) + membresía mensual por proyecto activo (cotización a medida tras diagnóstico)
-- **Garantía de propiedad:** Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; si deja de trabajar con nosotros, todo se queda con él; trato directo sin intermediarios
+- **Garantía de propiedad y cancelación:** Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios. Si cancelas la membresía, el código, las cuentas y los datos configurados a tu nombre quedan contigo; la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 - **Infraestructura diferenciadora:** Nuestro laboratorio / data center propio para inteligencia artificial local
 - **Alcance importante:** Automatiza RD no ofrece capacitaciones para equipos; entrega procesos documentados y sistemas funcionando con acompañamiento mensual
 - **Sede principal:** Santiago de los Caballeros, República Dominicana
@@ -23,7 +23,7 @@
 
 - **Diagnóstico gratis de 15 minutos:** llamada directa para revisar la operación, identificar qué conviene automatizar primero y decir con franqueza si la IA es la respuesta o no.
 - **Membresía mensual, instalación gratis:** sin cobro por desarrollo inicial ni pago por proyecto.
-- **El código y los datos son tuyos:** todas las integraciones se configuran en las cuentas del cliente y a su nombre; código, cuentas y SOPs permanecen bajo su propiedad; sin intermediarios.
+- **El código y los datos son tuyos:** todas las integraciones se configuran en las cuentas del cliente y a su nombre; código, cuentas y SOPs permanecen bajo su propiedad; sin intermediarios. Si cancelas la membresía, la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 
 ## 3. Nuestro laboratorio: IA local en data center propio
 
@@ -31,7 +31,7 @@ Automatiza RD cuenta con un laboratorio / data center propio donde se almacenan 
 - **Sin pagar a plataformas externas de IA:** el cliente no necesita pagar suscripciones ni consumo de API a ChatGPT, OpenAI ni Claude de Anthropic.
 - **Datos bajo control:** la información operativa de la empresa se procesa dentro del entorno privado del laboratorio sin salir a servicios externos de terceros.
 
-## 4. Catálogo completo de servicios (13 soluciones + 2 diferenciadores)
+## 4. Catálogo completo de servicios (16 soluciones y diferenciadores)
 
 > En la página principal (`https://automatizard.com/#servicios`), la primera vista muestra únicamente los servicios destacados para facilitar la lectura, con un botón **«Ver todos los servicios (13)»** que despliega el catálogo completo.
 
@@ -122,12 +122,16 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **Educación y academias:** seguimiento de interesados e inscripciones.
 - **Distribuidoras:** pedidos, cartera y despachos conectados.
 - **Supermercados y retail:** monitoreo de pasillos con cámaras para estudio de comportamiento del cliente en exhibición de productos (neuromarketing en punto de venta) y control de inventario con IA.
-- **Gobierno e instituciones**, **Agencias de mercadeo**, **Finanzas y crédito**, **Servicios profesionales** y **Formación corporativa**.
+- **Gobierno e instituciones**, **Agencias de mercadeo**, **Finanzas y crédito**, **Servicios profesionales** y **Empresas de formación corporativa** (automatización operativa; Automatiza RD no imparte cursos).
 
 ## 6. Páginas dedicadas por servicio, recurso gratuito y contacto
 
 - **Hub de servicios por situación:** https://automatizard.com/automatizacion-de-procesos-rd/ — Qué automatizar según la situación de la empresa (mensajes sin atender, llamadas, citas, cobros, leads, inventario, sistemas desconectados) con enlace a cada servicio.
 - **Agencia de automatización con IA en RD:** https://automatizard.com/agencia-automatizacion-ia-rd/ — Quiénes somos, cómo trabajamos, qué puedes verificar y qué no hacemos ni prometemos (sin cursos, sin precios publicados).
+- **Automatización con n8n, integración con ERP y OCR:** https://automatizard.com/automatizacion-n8n-erp-ocr/ — Flujos internos con n8n, lectura y clasificación de documentos con OCR y sincronización con sistemas contables/ERP.
+- **IA para negocios locales en RD:** https://automatizard.com/ia-para-negocios-locales/ — Inteligencia artificial aplicada a negocios locales en República Dominicana con laboratorio / data center propio y acompañamiento para equipos pequeños sin personal técnico.
+- **Casos reales de automatización en RD:** https://automatizard.com/casos-automatizacion-rd/ — Tres implementaciones reales verificadas (sin nombres de clientes, cifras inventadas ni testimonios ficticios).
+- **Cómo elegir una agencia de automatización e IA:** https://automatizard.com/como-elegir-agencia-automatizacion-ia/ — Guía neutra de 7 criterios para evaluar cualquier proveedor de automatización e IA.
 - **Chatbot de WhatsApp en RD:** https://automatizard.com/chatbot-whatsapp-empresas-rd/ — Bot de botones vs agente de IA, API oficial de Meta, traspaso a humano y componentes de costo (sin tarifas fijas inventadas).
 - **Restaurantes (pedidos WhatsApp + voz):** https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/ — Pedidos por WhatsApp y llamadas telefónicas con pago en línea o efectivo contra entrega.
 - **Clínicas y dentistas (citas por WhatsApp):** https://automatizard.com/citas-clinicas-dentistas-whatsapp/ — Agenda, recordatorios 48h/24h/2h y lista de espera; nunca decide tratamientos ni opina sobre salud.
