@@ -278,6 +278,27 @@
 .ops-cta:hover { background: linear-gradient(180deg, var(--cta-bg-hover-top) 0%, var(--cta-bg-hover-bottom) 100%); transform: translateY(-2px); box-shadow: 0 14px 30px -10px rgba(222, 111, 73, 0.9); }
 .ops-cta:hover::after { transform: translateX(4px); }
 .ops-cta:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.ops-cta-secondary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 11px 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--ops-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ops-line-strong);
+  border-radius: 9px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.ops-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--ops-text);
+  transform: translateY(-1px);
+}
+.ops-cta-secondary:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 .ops-cta-note { margin: 0; font-size: 0.78rem; line-height: 1.5; color: var(--ops-muted); }
 .ops-cta-note strong { color: var(--ops-text); overflow-wrap: anywhere; }
 
@@ -303,5 +324,5 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ops-live i, .ops-panel.is-active, .ops-impact-item.is-active, .ops-flow.is-running .ops-node::after { animation: none; }
-  .ops-log-line, .ops-node, .ops-metric, .ops-run, .ops-cta { transition: none; }
+  .ops-log-line, .ops-node, .ops-metric, .ops-run, .ops-cta, .ops-cta-secondary { transition: none; }
 }

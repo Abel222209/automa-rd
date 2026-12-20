@@ -10,6 +10,7 @@
   var panels = Array.prototype.slice.call(root.querySelectorAll('.ops-panel'));
   var impacts = Array.prototype.slice.call(root.querySelectorAll('.ops-impact-item'));
   var cta = document.getElementById('ops-cta');
+  var ctaForm = document.getElementById('ops-cta-form');
   var ctaSim = document.getElementById('ops-cta-sim');
   var current = null;
   var timers = [];
@@ -83,11 +84,15 @@
       if (on) p.removeAttribute('hidden'); else p.setAttribute('hidden', '');
     });
 
-    // CTA unico: preselecciona el simulador elegido
+    // CTA principal (WhatsApp) y secundario (formulario): preseleccionan el simulador elegido
     if (cta) {
       cta.setAttribute('href', waLink(name));
       cta.setAttribute('data-sim', key);
       cta.setAttribute('aria-label', 'Quiero este: ' + name);
+    }
+    if (ctaForm) {
+      ctaForm.setAttribute('data-sim', key);
+      ctaForm.setAttribute('aria-label', 'Prefiero llenar el formulario para ' + name);
     }
     if (ctaSim) ctaSim.textContent = name;
     root.setAttribute('data-selected', key);
@@ -191,13 +196,27 @@
     });
   }
 
-  // CTA: ademas de abrir WhatsApp con el simulador, deja la eleccion en el formulario de contacto
+  // CTA: deja el simulador elegido en #f-proceso tanto al abrir WhatsApp como al ir al formulario
+  function fillProcessField() {
+    var ta = document.getElementById('f-proceso');
+    if (ta && current) {
+      var name = panelFor(current).getAttribute('data-name');
+      ta.value = 'Simulador elegido: ' + name;
+    }
+  }
   if (cta) {
-    cta.addEventListener('click', function () {
-      var ta = document.getElementById('f-proceso');
-      if (ta && current) {
-        var name = panelFor(current).getAttribute('data-name');
-        ta.value = 'Simulador elegido: ' + name;
+    cta.addEventListener('click', fillProcessField);
+  }
+  if (ctaForm) {
+    ctaForm.addEventListener('click', function (e) {
+      fillProcessField();
+      var contacto = document.getElementById('contacto');
+      if (contacto) {
+        e.preventDefault();
+        contacto.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, '', '#contacto');
+        }
       }
     });
   }
