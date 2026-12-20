@@ -84,8 +84,10 @@ document.addEventListener('DOMContentLoaded', () => {
     window.gtag('js', new Date());
     window.gtag('config', GA4_MEASUREMENT_ID, { anonymize_ip: true });
   }
-  const trackWhatsapp = (placement, label) => {
+  const trackWhatsapp = (placement, label, extra) => {
     const params = { page_path: pagePath, page_key: pageKey, placement, link_text: (label || '').trim().slice(0, 80) };
+    if (extra && extra.simulator_id) params.simulator_id = extra.simulator_id;
+    if (extra && extra.solution_key) params.solution_key = extra.solution_key;
     window.dataLayer.push(Object.assign({ event: 'whatsapp_click' }, params));
     if (typeof window.gtag === 'function') window.gtag('event', 'whatsapp_click', params);
   };
@@ -106,18 +108,29 @@ document.addEventListener('DOMContentLoaded', () => {
     const sec = el.closest('section[id]');
     return sec ? sec.id : 'otro';
   };
+  const withPageAttribution = (message) => {
+    const base = (message || '').trim();
+    if (!base) return `Hola Automatiza RD. Página: ${pageKey}`;
+    return /Página:/.test(base) ? base : `${base} Página: ${pageKey}`;
+  };
+  const buildWaUrl = (message) => `https://wa.me/18498028229?text=${encodeURIComponent(withPageAttribution(message))}`;
   document.querySelectorAll('a[href*="wa.me/18498028229"]').forEach((a) => {
     try {
       const u = new URL(a.href);
       const base = u.searchParams.get('text') || '';
-      if (base && !/Página:/.test(base)) { a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(`${base} Página: ${pageKey}`)}`; }
+      if (!/Página:/.test(base)) { a.href = `${u.origin}${u.pathname}?text=${encodeURIComponent(withPageAttribution(base))}`; }
     } catch (e) { /* enlace sin URL válida: se deja igual */ }
   });
   document.addEventListener('click', (e) => {
     const a = e.target.closest && e.target.closest('a[href*="wa.me/"]');
-    if (a) trackWhatsapp(placementOf(a), a.textContent);
+    if (a) {
+      const extra = {};
+      if (a.dataset.sim) extra.simulator_id = a.dataset.sim;
+      if (a.dataset.solution) extra.solution_key = a.dataset.solution;
+      trackWhatsapp(placementOf(a), a.textContent, extra);
+    }
     const tel = e.target.closest && e.target.closest('a[href^="tel:" i]');
-    if (tel) trackEvent('phone_click');
+    if (tel) trackEvent('phone_click', { page_key: pageKey, placement: placementOf(tel) });
   }, true);
 
   // --- Barra fija de contacto en móvil -------------------------------------
@@ -200,7 +213,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (contactForm) {
     contactForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      trackEvent('quote_form_submit', { form_type: 'diagnostico' });
+      const formParams = { form_type: 'diagnostico', page_key: pageKey, placement: placementOf(contactForm) };
+      const simId = document.getElementById('ops-console')?.dataset.selected;
+      if (simId) formParams.simulator_id = simId;
+      trackEvent('quote_form_submit', formParams);
       const g = (id) => (document.getElementById(id)?.value || '').trim();
       const pageTitle = (document.body.dataset.pageTitle || '').trim();
       const lines = ['Hola Automatiza RD, quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.', pageTitle ? `Página consultada: ${pageTitle}` : '', `Nombre: ${g('f-nombre')}`, `Empresa: ${g('f-empresa')}`, `WhatsApp: ${g('f-whatsapp')}`, `Proceso a automatizar: ${g('f-proceso')}`].filter(Boolean);
@@ -353,7 +369,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero agendar una visita para hacer el levantamiento de todos los servicios que nos pueden ofrecer.`;
     const waBtn = document.getElementById('finder-res-wa');
     if (waBtn) {
-      waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(waMsg)}`;
+      waBtn.href = buildWaUrl(waMsg);
+      waBtn.dataset.solution = key;
       waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: ${sol.title}`);
     }
     const mailSub = `Solicitud de visita y levantamiento — ${sol.label} (Automatiza RD)`;
@@ -382,7 +399,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const pageLink = document.getElementById('finder-res-page'); if (pageLink) { pageLink.href = '/automatizacion-de-procesos-rd/'; pageLink.textContent = 'Explorar guía completa'; }
     const waBtn = document.getElementById('finder-res-wa');
     if (waBtn) {
-      waBtn.href = `https://wa.me/18498028229?text=${encodeURIComponent(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`)}`;
+      waBtn.href = buildWaUrl(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`);
+      waBtn.dataset.solution = 'no_match';
       waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: evaluación personalizada para ${rawQuery}`);
     }
     const mailBtn = document.getElementById('finder-res-mail'); if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(`Consulta personalizada: ${rawQuery} — Automatiza RD`)}&body=${encodeURIComponent(`Hola Automatiza RD,\n\nBusqué «${rawQuery}» en su sitio web y me gustaría que evaluemos cómo pueden ayudarnos.\n\nNombre:\nEmpresa:\nWhatsApp:`)}`;
@@ -634,7 +652,7 @@ document.addEventListener('DOMContentLoaded', () => {
     compTabs.forEach((t, i) => { t.classList.toggle('active', i === idx); t.setAttribute('aria-selected', String(i === idx)); });
     const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
     set('comp-title', opt.title); set('comp-desc', opt.desc); set('comp-ideal', opt.ideal); set('comp-badge', opt.badge);
-    const cta = document.getElementById('comp-wa-cta'); if (cta) cta.href = `https://wa.me/18498028229?text=${encodeURIComponent(opt.waText)}`;
+    const cta = document.getElementById('comp-wa-cta'); if (cta) cta.href = buildWaUrl(opt.waText);
     const pC = document.getElementById('comp-prev-client'), pB = document.getElementById('comp-prev-bot');
     if (pC && pB) { pC.classList.remove('show'); pB.classList.remove('show'); setTimeout(() => { pC.textContent = opt.previewClient; pC.classList.add('show'); }, 90); setTimeout(() => { pB.textContent = opt.previewBot; pB.classList.add('show'); }, 320); }
   }
@@ -665,7 +683,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (guideForm) {
     guideForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      trackEvent('quote_form_submit', { form_type: 'guia' });
+      const formParams = { form_type: 'guia', page_key: pageKey, placement: placementOf(guideForm) };
+      const simId = document.getElementById('ops-console')?.dataset.selected;
+      if (simId) formParams.simulator_id = simId;
+      trackEvent('quote_form_submit', formParams);
       const contacto = (document.getElementById('g-contacto')?.value || '').trim();
       const empresa = (document.getElementById('g-empresa')?.value || '').trim();
       const msg = ['Hola Automatiza RD, quiero recibir la guía gratuita sobre automatización para mi negocio.', `Correo o WhatsApp: ${contacto}`, empresa ? `Empresa: ${empresa}` : ''].filter(Boolean).join('\n');

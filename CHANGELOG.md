@@ -1,4 +1,32 @@
-﻿# Changelog — Automatiza RD
+# Changelog — Automatiza RD
+
+## [2026-12-20] — Enriquecimiento de eventos GA4 y atribución de página en WhatsApp (pendiente de merge/despliegue)
+
+> **Estado:** rama `stitch/enrich-ga4-events-whatsapp-attribution-jm0-ac7e0062-4448-4970-ae51-f106ae8d94fc` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `script.js`, `consola.js` y las 23 páginas HTML (`?v=20261220-s1`).
+
+### Cambios aplicados
+- **Atribución unificada en `wa.me/18498028229` (`script.js`, `index.html`, `datos-clave-automatiza-rd/index.html`):**
+  - Añadidos helpers `withPageAttribution` y `buildWaUrl` en `script.js` para incluir siempre `Página: <pageKey>` (sin duplicarlo) incluso en enlaces sin parámetro `text` y en reescrituras dinámicas (`selectFinderSolution`, `showNoMatchState`, `selectWaBotOption`).
+  - Añadidos textos por defecto con `Página:` en `#finder-res-wa` (`index.html`) y en el enlace oficial de WhatsApp de `datos-clave-automatiza-rd/index.html` para que la atribución funcione incluso antes de ejecutar JS.
+  - Añadido `data-page-title` al `<body>` de `index.html` para que `#contact-form` incluya `Página consultada:` en los envíos desde inicio.
+- **Payloads enriquecidos en `dataLayer` / `gtag` (`script.js`):**
+  - `whatsapp_click` incorpora `simulator_id` (desde `data-sim`) y `solution_key` (desde `data-solution`, incluyendo `no_match`) cuando aplican.
+  - `phone_click` incorpora `page_key` y `placement`.
+  - `quote_form_submit` (`#contact-form` y `#guide-form`) incorpora `page_key`, `placement` y `simulator_id` opcional desde `#ops-console`, manteniendo todos los campos de texto libre fuera de `dataLayer` (cero PII).
+  - Se conserva el modelo de un solo evento por acción y la arquitectura GTM sin cookies.
+- **Telemetría de simuladores (`consola.js`):**
+  - Añadido `trackSimEvent` (con inicialización defensiva de `window.dataLayer` y soporte opcional `window.gtag`, sin SDKs ni cookies).
+  - Emite `simulator_select` únicamente en interacciones del usuario (clic, teclado y saltos por `#sim-...`), omitiendo la selección inicial por defecto al cargar la página.
+  - Emite `simulator_run` al ejecutar una simulación (incluyendo modo `prefers-reduced-motion: reduce`) con `page_path`, `page_key` y `simulator_id`.
+- **Cache-busting y validación:**
+  - Actualizado `?v=20261219-s1` → `?v=20261220-s1` en `script.js` (23 páginas HTML) y `consola.js` (`index.html`).
+  - `python3 scripts/validate_site.py`: `23 páginas revisadas; 0 problemas`.
+  - Verificación automatizada en Chrome headless sobre `/` y `/datos-clave-automatiza-rd/` confirmando 0 enlaces `wa.me` sin `Página:`, 0 `simulator_select` en carga inicial, 0 PII en `dataLayer` y payloads completos para los 5 eventos.
+
+### Delta de medición esperado y notas de despliegue
+- **Antes:** `phone_click` sin `page_key`/`placement`, `quote_form_submit` sin `page_key`/`placement`/`simulator_id`, `whatsapp_click` sin `simulator_id`/`solution_key`, 0 eventos `simulator_select`/`simulator_run` y enlaces `wa.me` desnudos o dinámicos sin `Página:`.
+- **Después:** 100 % de los enlaces `wa.me` estáticos y dinámicos llevan `Página: <pageKey>`, los 3 eventos de conversión clave llevan `page_key`, `placement` y contexto de simulador/solución sin PII, y GA4 recibe interacción de simuladores (`simulator_select`, `simulator_run`).
+- **Despliegue y rollback:** tras mergear a `main`, desplegar con `.cpanel.yml`; `?v=20261220-s1` invalida automáticamente caché de navegador y Cloudflare para `script.js` y `consola.js`. Para revertir, hacer `git revert` del commit en `main` y redesplegar vía `.cpanel.yml`.
 
 ## [2026-12-20] — Política de cancelación sin permanencia (`f0a846a`, PR #34)
 

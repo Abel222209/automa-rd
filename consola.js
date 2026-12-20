@@ -13,6 +13,16 @@
   var ctaSim = document.getElementById('ops-cta-sim');
   var current = null;
   var timers = [];
+  var pagePath = window.location.pathname;
+  var pageKey = pagePath === '/' ? 'inicio' : pagePath.replace(/^\/|\/$/g, '');
+
+  function trackSimEvent(name, simId) {
+    if (!simId) return;
+    var params = { page_path: pagePath, page_key: pageKey, simulator_id: simId };
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ event: name, page_path: pagePath, page_key: pageKey, simulator_id: simId });
+    if (typeof window.gtag === 'function') window.gtag('event', name, params);
+  }
 
   // Enlaces antiguos del sitio (#sim-...) -> simulador de la consola
   var LEGACY = {
@@ -81,6 +91,7 @@
     }
     if (ctaSim) ctaSim.textContent = name;
     root.setAttribute('data-selected', key);
+    if (!opts.silent) trackSimEvent('simulator_select', key);
 
     if (opts.scroll) {
       var top = root.getBoundingClientRect().top + window.pageYOffset - 90;
@@ -91,6 +102,7 @@
 
   function run(panel) {
     if (!panel) return;
+    trackSimEvent('simulator_run', panel.getAttribute('data-sim'));
     resetPanel(panel);
     var btn = panel.querySelector('.ops-run');
     var st = panel.querySelector('.ops-run-status');
@@ -203,6 +215,6 @@
   });
   window.addEventListener('hashchange', function () { fromHash(true); });
 
-  select(root.getAttribute('data-default') || items[0].getAttribute('data-sim'));
+  select(root.getAttribute('data-default') || items[0].getAttribute('data-sim'), { silent: true });
   fromHash(false);
 })();
