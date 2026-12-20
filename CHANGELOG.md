@@ -1,5 +1,35 @@
 ﻿# Changelog — Automatiza RD
 
+## [2026-12-20] — Schema JSON-LD, GEO `llms-full.txt`, validador CI y playbook SEO local (`109a399`, PRs #28–#32)
+
+> **Estado:** desplegado y verificado en producción (`https://automatizard.com/`) en **`109a399`** (`2026-12-20T11:13:35Z`). El PR posterior de documentación de cierre (`CHANGELOG.md`, `docs/`) no altera archivos del docroot ni se redespliega.
+
+### Fusionado en `main` (5/5 PRs) y desplegado en producción
+- **#28** (`de14169`, `fix/schema-dangling-service-ids`, `2026-12-20T11:04:50Z`): `fix(schema): corregir 5 referencias #service colgadas en JSON-LD`.
+- **#29** (`fab4767`, `fix/schema-org-entity-consistency`, `2026-12-20T11:05:09Z`): `fix(schema): unificar entidad #organization en inicio, Santiago y datos clave`.
+- **#30** (`4e5cd9b`, `docs/llms-full-geo-sync`, `2026-12-20T11:05:26Z`): `docs(geo): sincronizar llms-full.txt con 23 páginas y política de cancelación`.
+- **#31** (`f499bc0`, `chore/validate-site-jsonld-refs`, `2026-12-20T11:07:15Z`): `chore(ci): validar referencias @id JSON-LD y cobertura en llms*.txt`.
+- **#32** (`109a399`, `docs/local-seo-playbook-audit`, `2026-12-20T11:07:38Z`): `docs(seo-local): auditoría y playbook local SEO legítimo (2026-12-20)`.
+
+### Despliegue y evidencia de verificación en vivo (`109a399`, `2026-12-20T11:13:35Z`)
+- **Respaldo previo:** `/home/znsmexueor/backups-automatiza/pre-20261220-109a399.tgz` (`1.2M`).
+- **Validación en servidor:** `python3 scripts/validate_site.py` → `23 páginas revisadas; 0 problemas`.
+- **Despliegue:** `.cpanel.yml` ejecutado desde `/home/znsmexueor/repositories/automa-rd` hacia `/home/znsmexueor/automatizard.com/` (`DEPLOY_OK`) + `CMP_OK` en los 13 archivos verificados (9 modificados + `index.html`, `script.js`, `sitemap.xml`, `robots.txt`).
+- **CI GitHub Actions (`Validar sitio`):** verde en PR #28–#32 (último run `50617225129`, `2026-12-20T11:07:51Z`, `11s`).
+- **Verificado en vivo (`https://automatizard.com/`):**
+  - `23/23` URLs de `sitemap.xml` → HTTP `200`, `Last-Modified: Sun, 20 Dec 2026 11:13:35 GMT` (`CF-Cache-Status: DYNAMIC`; `robots.txt` `MISS`).
+  - `/llms-full.txt`: HTTP `200` · `21,133 B` · idéntico a `109a399` · `23/23` URLs · `+1 (849) 802-8229` · `0` menciones de `30 días`/`preaviso`/`Botmaker`/precios/bancos inventados.
+  - `/llms.txt`: HTTP `200` · `10,724 B` · idéntico a `109a399` · `23/23` URLs · `(849) 802-8229` (`https://wa.me/18498028229`) · `0` menciones prohibidas/inventadas.
+  - `/sitemap.xml`: HTTP `200` · `4,470 B` · `23` `<loc>`, sin `llms*.txt`. `/robots.txt`: HTTP `200` · `887 B`.
+  - JSON-LD en las 23 páginas (`72` `@id` definidos): `0` `#service` colgados globales y `0` `@id` internos colgados globales (`/cuanto-cuesta-chatbot-whatsapp-rd/` → `/chatbot-whatsapp-empresas-rd/#service` resuelve en destino).
+  - `#organization` en `/`, `/agencia-automatizacion-santiago/` y `/datos-clave-automatiza-rd/`: las 16 propiedades compartidas son 100 % idénticas (`/` añade `hasOfferCatalog`, 17 ítems).
+  - `/script.js?v=20261219-s1`: HTTP `200` · `53,450 B` · `quote_form_submit=True`, `phone_click=True`, `innerHTML=False`.
+  - LiteSpeed `/home/znsmexueor/lscache` vacío. Sin acceso API/MCP de Cloudflare en la sesión (no cambiaron JS/CSS/PNG desde `c1d6e58`).
+
+### Discrepancia y pendientes registrados (sin cambios aplicados en producción)
+- **Discrepancia P0 (copy de cancelación):** `109a399` no incluye las frases literales *«escribiendo CANCELAR por WhatsApp»*, *«sin permanencia»*, *«sin penalidades»* ni *«sin avisos»* (y `'sin permanencia'` sigue en `BAN` en `scripts/validate_site.py:24`). Lo publicado refleja que al cancelar código, cuentas y datos quedan con el cliente, la IA local deja de estar incluida y la IA externa la paga el cliente. Requiere confirmación y nuevo PR si se desea ajustar copy y `BAN`.
+- Resto de pendientes priorizados (GBP, verificación de 6 perfiles `sameAs`, HSTS/CSP, branch protection en `main`, línea base IA/GEO, Cloudflare purge, higiene `<lastmod>`): ver [docs/HANDOFF-2026-12-20.md](docs/HANDOFF-2026-12-20.md) y [docs/PLAYBOOK-SEO-LOCAL-2026-12-20.md](docs/PLAYBOOK-SEO-LOCAL-2026-12-20.md).
+
 ## [2026-12-20 UTC / 2026-12-19 RD] — Seguridad, rendimiento, CI y cache-busting (`c1d6e58`, PRs #23–#27)
 
 ### Fusionado en `main` (5/5 PRs) y desplegado en producción (`https://automatizard.com/`)
