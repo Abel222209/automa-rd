@@ -9,7 +9,7 @@
 - Eslogan: Tu empresa trabajando sola.
 - Primer paso: Diagnóstico gratis de 15 minutos por llamada o WhatsApp para definir qué conviene automatizar primero y con franqueza si la IA es la respuesta o no
 - Modelo comercial: Instalación gratis + membresía mensual por proyecto (sin pago inicial por proyecto; cotización a medida tras diagnóstico)
-- Garantía de propiedad: Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios
+- Garantía de propiedad: Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios. Si cancelas la membresía, el código, las cuentas y los datos configurados a tu nombre quedan contigo; la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 - Diferenciador técnico: Laboratorio / data center propio para IA local (datos bajo control del cliente, sin pagar OpenAI, ChatGPT ni Claude de Anthropic)
 - Alcance explícito: Automatiza RD NO ofrece cursos ni capacitaciones para equipos; entrega sistemas operando y procedimientos documentados
 - Sede: Santiago de los Caballeros, República Dominicana
