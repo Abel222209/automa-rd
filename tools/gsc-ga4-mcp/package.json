@@ -1,0 +1,1 @@
+{"description":"Custom MCP de solo lectura: Google Search Console + GA4 para Stitch Loop (Cloudflare Worker sin dependencias).","name":"custom-mcp-gsc-ga4","private":true,"scripts":{"check":"node --check src/index.js && node --check test/mcp.test.js","test":"node --test"},"type":"module","version":"1.0.0"}

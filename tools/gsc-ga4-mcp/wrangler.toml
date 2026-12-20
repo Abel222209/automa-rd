@@ -1,0 +1,14 @@
+# Custom MCP Search Console + GA4 (solo lectura) para Stitch Loop.
+# Sin secretos en este archivo: los tokens y la clave de la cuenta de
+# servicio se cargan con `wrangler secret put` al desplegar.
+name = "gsc-ga4-mcp"
+main = "src/index.js"
+compatibility_date = "2025-06-18"
+workers_dev = true
+
+# Variables no secretas. Ajustar el siteUrl si la propiedad de Search
+# Console resulta ser de prefijo URL (ej. "https://solcariberd.com/")
+# en vez de propiedad de dominio.
+[vars]
+SOL_CARIBE_GSC_SITE_URL = "sc-domain:solcariberd.com"
+AUTOMATIZA_GSC_SITE_URL = "https://automatizard.com/"
