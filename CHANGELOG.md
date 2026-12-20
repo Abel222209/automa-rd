@@ -22,6 +22,27 @@
 - **Antes:** 4 soluciones del buscador mal enrutadas o sin página dedicada, `#contact-form` abriendo WhatsApp con texto de visita de levantamiento, `#ops-console` sin opción directa al formulario `#contacto`, y solo 7 de 22 subpáginas (31.8 %) con enlace contextual `<main>` a simuladores.
 - **Después:** 100 % de las 22 subpáginas (22/22) enlazan desde `<main>` a un simulador o buscador verificado, las 4 intenciones del buscador dirigen a sus guías dedicadas, `#contact-form` prellena *«diagnóstico gratis de 15 minutos»* y `#ops-console` ofrece ruta directa al formulario conservando el simulador elegido.
 - **Riesgo y rollback:** riesgo técnico bajo (HTML estático, CSS y JS vanilla sin estado de servidor). Para revertir, hacer `git revert` de los commits en `main` y redesplegar mediante `.cpanel.yml`.
+## [2026-12-20] — Sincronización de citabilidad (`llms*.txt`), enlaces de entidad y validador estático (pendiente de merge/despliegue)
+
+> **Estado:** rama `stitch/sync-citability-entity-links-validator-jm0-61825989-281b-437c-86b0-69468c83b2ed` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `llms.txt`, `llms-full.txt`, `casos-automatizacion-rd/index.html` e `index.html`.
+
+### Cambios aplicados
+- **`llms.txt`:** añadida sección concisa *«Buscador interactivo y 12 simuladores en vivo»* documentando el buscador «¿Qué quieres automatizar en tu empresa?» (`https://automatizard.com/#buscador`) y los 12 simuladores interactivos (`https://automatizard.com/#simuladores`), alineada con `llms-full.txt`.
+- **`llms-full.txt`:** normalizado el teléfono en la línea 17 de `+1 (849) 802-8229` a `(849) 802-8229` para mantener un único formato visible en `llms.txt`, `llms-full.txt` y las 23 páginas HTML (estándar NAP de Capa 4).
+- **`casos-automatizacion-rd/index.html`:** incorporado dentro de `<main>` (`#transparencia-datos`) un bloque explícito de garantía de propiedad (código, cuentas y datos a nombre del cliente + política de cancelación aprobada sin permanencia) e IA local en laboratorio y data center propio sin pagar a ChatGPT, OpenAI ni Claude de Anthropic.
+- **`index.html`:** añadidos enlaces contextuales dentro de `<main>` (`#membresia`, bloque de garantía de propiedad) hacia `/datos-clave-automatiza-rd/` y `/agencia-automatizacion-ia-rd/`.
+- **`scripts/validate_site.py`:** extendido (sin dependencias externas, solo biblioteca estándar de Python y sin alterar `BAN`, `BAN_RE`, HSTS/CSP ni `sitemap.xml`) con 4 comprobaciones estáticas de citabilidad:
+  1. Presencia de `#simuladores` y `#buscador` en `llms.txt`.
+  2. Uso uniforme de `(849) 802-8229` y cero ocurrencias de `+1 (849) 802-8229` en `llms.txt` y `llms-full.txt`.
+  3. Mención de propiedad del cliente (código/cuentas/datos) e IA local dentro de `<main>` en las 23 páginas HTML.
+  4. Enlaces contextuales dentro de `<main>` en `index.html` hacia `/datos-clave-automatiza-rd/` y `/agencia-automatizacion-ia-rd/`.
+- **Validación:** `python3 scripts/validate_site.py` → `23 páginas revisadas; 0 problemas` (exit 0); pruebas negativas locales confirmaron exit 1 al romper cada una de las 4 reglas nuevas; verificación visual en Chrome headless sobre `/#membresia` y `/casos-automatizacion-rd/#transparencia-datos`.
+
+### Medición esperada (antes / después), riesgo y rollback
+- **Antes:** auditoría GEO (`metric_1_geo_consistency`) en `1/10` (10 %) al commit `b0eb523`; `3` enlaces entrantes contextuales en `<main>` hacia `/datos-clave-automatiza-rd/` y `3` hacia `/agencia-automatizacion-ia-rd/`.
+- **Después:** `metric_1_geo_consistency` sube a `5/10` (50 %) al pasar `llms_txt_mentions_simulators_and_finder`, `phone_format_uniform_in_llms_files`, `all_23_pages_mention_local_ai_and_ownership` y `homepage_main_links_core_entity_pages`; enlaces entrantes contextuales en `<main>` suben de `3` a `4` para cada página de entidad; impacto en vivo medido post-despliegue en Search Console (impresiones, clics, CTR, posición) y GA4 (`whatsapp_click`, `phone_click`, `quote_form_submit`) sin cifras inventadas.
+- **Riesgo y mitigación:** expresiones regulares demasiado rígidas en `scripts/validate_site.py` podrían causar falsos positivos en futuras ediciones de copy; mitigado usando raíces concisas validadas contra las 23 páginas actuales.
+- **Rollback:** ejecutar `git revert <commit_sha>` en `main`, verificar `python3 scripts/validate_site.py` (0 problemas) y redesplegar mediante `.cpanel.yml`.
 
 ## [2026-12-20] — Enriquecimiento de eventos GA4 y atribución de página en WhatsApp (pendiente de merge/despliegue)
 
