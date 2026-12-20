@@ -28,7 +28,15 @@ R=$HOME/repositories/automa-rd; { [ -d "$R/.git" ] && git -C "$R" fetch -q origi
 ## Si bloquea
 - Una línea con: intento, error exacto y qué falta de Abel.
 - No reintentar igual en nube si es 2083/401.
-## Notas Automatiza RD (19-dic-2026)
-- Terminal cPanel en server4; repo en ~/repositories/automa-rd; docroot /home/znsmexueor/automatizard.com (no public_html).
-- Pasos: actualizar a origin/main, ejecutar las tareas de .cpanel.yml, verificar Last-Modified y una marca concreta del cambio.
+## Notas Automatiza RD (19–20-dic-2026)
+- Terminal cPanel en server4 (o MCP `spaceship-hosting` con rutas absolutas `/home/znsmexueor/...`); repo en `~/repositories/automa-rd`; docroot `/home/znsmexueor/automatizard.com` (no `public_html`).
+- **Pasos recomendados:**
+  1. Respaldo fuera del docroot: `tar -czf ~/backups-automatiza/pre-YYYYMMDD-<sha>.tgz -C ~ automatizard.com`.
+  2. Actualizar clon: `git -C ~/repositories/automa-rd fetch origin main && git -C ~/repositories/automa-rd reset --hard origin/main`.
+  3. Validar antes de copiar: `python3 scripts/validate_site.py` (debe reportar `23 páginas revisadas; 0 problemas`).
+  4. Copiar solo archivos del repo sin borrar extras (preserva `.htaccess`, `.ftpquota`, etc.): `grep -E '^[[:space:]]+- ' .cpanel.yml | sed -E 's/^[[:space:]]+- //' | tr -d '\r' | bash -e && echo DEPLOY_OK`.
+  5. Verificar `cmp -s` repo vs docroot (`index.html`, `script.js`, assets tocados) + `Last-Modified` en vivo + marca concreta del cambio.
+- **Caché de Cloudflare:** los activos JS/CSS/PNG se sirven con `Cache-Control: public, max-age=604800`. Al modificar `script.js`, `styles.css` u otro activo existente, actualizar el query `?v=` en las 23 páginas HTML (o purgar caché en Cloudflare) para evitar servir la versión cacheada anterior. Versión en vivo actual: `?v=20261219-s1` (commit `c1d6e58`).
+- **Git en Windows:** evitar `git fetch origin` sin rama si el repo tiene ramas pesadas de assets (ej. `stitch/pr-assets`); usar `git fetch origin main` o `git fetch origin <rama> main` con `GIT_TERMINAL_PROMPT=0`.
+- **Estado producción actual (20-dic-2026 UTC):** `c1d6e58` (PRs #23–#27 incluidos), CI `Validar sitio` en verde, `/script.js?v=20261219-s1` (`53,450` B, `innerHTML=0`), logo `logo-automatiza-rd-nav-192.png` (`12,031` B, `fetchpriority="high"`), SRI SHA-384 verificado contra `cdn.jsdelivr.net`.
 - Cancelación decidida por Abel: código, cuentas y datos quedan del cliente; la IA local deja de estar incluida; la IA externa la paga el cliente. Sin permanencia, penalidades, avisos, soporte ni migración post-cancelación.
