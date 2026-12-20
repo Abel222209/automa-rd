@@ -3,7 +3,9 @@
 Falla (exit 1) si hay: títulos/descripciones/H1 duplicados o H1 != 1, canonical incorrecto, noindex,
 JSON-LD inválido o referencias @id colgadas, enlaces internos rotos, páginas huérfanas, sitemap desincronizado (o con llms*.txt),
 llms.txt/llms-full.txt sin alguna página canónica, pie de enlaces distinto entre páginas, términos prohibidos de competencia,
-política de cancelación sin permanencia ausente en páginas clave/llms*.txt, o plazos/permanencia/preavisos contradictorios."""
+política de cancelación sin permanencia ausente en páginas clave/llms*.txt, plazos/permanencia/preavisos contradictorios,
+o desviaciones de citabilidad (simuladores/buscador en llms.txt, formato de teléfono uniforme en llms*.txt,
+propiedad del cliente e IA local en <main> de las 23 páginas, o enlaces contextuales clave en <main> de inicio)."""
 import re, glob, json, os, sys, hashlib
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
 pages = sorted(f.replace(os.sep, '/') for f in glob.glob('*/index.html')) + ['index.html']
@@ -42,6 +44,18 @@ POLICY_PAGES = [
     'agencia-automatizacion-santiago/index.html',
 ]
 POLICY_PHRASES = ['cancelar cuando quieras', 'sin permanencia']
+OWNERSHIP_RE = re.compile(
+    r'(?:c[oó]digo|cuentas|datos|propiedad).{0,80}(?:tuy[oa]s?|suy[oa]s?|del\s+cliente|pertenecen|quedan\s+contigo|a\s+tu\s+nombre|a\s+nombre\s+del\s+cliente)'
+    r'|(?:tuy[oa]s?|suy[oa]s?|del\s+cliente|propiedad\s+total).{0,80}(?:c[oó]digo|cuentas|datos)',
+    re.I | re.S,
+)
+LOCAL_AI_RE = re.compile(
+    r'ia\s+local|inteligencia\s+artificial\s+local|laboratorio\s*(?:/|y)\s*data\s+center\s+propio',
+    re.I,
+)
+HOME_ENTITY_LINKS = ['/datos-clave-automatiza-rd/', '/agencia-automatizacion-ia-rd/']
+PHONE_STD = '(849) 802-8229'
+PHONE_DRIFT = '+1 (849) 802-8229'
 for f in pages:
     s = open(f, encoding='utf-8').read(); u = U(f)
     t = re.search(r'<title>(.*?)</title>', s); d = re.search(r'name="description" content="(.*?)"', s)
@@ -66,6 +80,20 @@ for f in pages:
         sl = s.lower()
         for ph in POLICY_PHRASES:
             if ph not in sl: errs.append(f'{f}: falta política de cancelación «{ph}»')
+    mm = re.search(r'<main\b[^>]*>(.*?)</main>', s, re.S)
+    if not mm:
+        errs.append(f'{f}: falta etiqueta <main>')
+    else:
+        main_html = mm[1]
+        main_text = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', ' ', main_html))
+        if not OWNERSHIP_RE.search(main_text):
+            errs.append(f'{f}: falta mención de propiedad de código/cuentas/datos en <main>')
+        if not LOCAL_AI_RE.search(main_text):
+            errs.append(f'{f}: falta mención de IA local en <main>')
+        if f == 'index.html':
+            for target in HOME_ENTITY_LINKS:
+                if f'href="{target}"' not in main_html:
+                    errs.append(f'index.html: falta enlace contextual en <main> hacia {target}')
     for m in re.finditer(r'href="(/[^"]*)"', s):
         p = m[1].split('#')[0].split('?')[0]
         if not p: continue
@@ -107,6 +135,14 @@ for f in ['llms.txt', 'llms-full.txt']:
     tl = txt.lower()
     for ph in POLICY_PHRASES:
         if ph not in tl: errs.append(f'{f}: falta política de cancelación «{ph}»')
+    if PHONE_STD not in txt:
+        errs.append(f'{f}: falta teléfono estándar «{PHONE_STD}»')
+    if PHONE_DRIFT in txt:
+        errs.append(f'{f}: formato de teléfono inconsistente «{PHONE_DRIFT}» (usar «{PHONE_STD}»)')
+    if f == 'llms.txt':
+        for anchor in ('#simuladores', '#buscador'):
+            if anchor not in txt:
+                errs.append(f'llms.txt: falta referencia a {anchor}')
     for u in urls:
         full_u = 'https://automatizard.com' + u
         if full_u not in txt: errs.append(f'{f}: falta URL {full_u}')

@@ -54,6 +54,11 @@
 2. **Agente de voz para restaurante**: contesta las llamadas del restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
 3. **Captador de clientes para vendedores de vehículos (dealer)**: recoge y depura la información hasta el cierre, registrando qué vehículo busca la persona, si quiere vender su vehículo y si desea entregar uno como parte de pago.
 
+## Buscador interactivo y 12 simuladores en vivo
+
+- **Buscador «¿Qué quieres automatizar en tu empresa?» (`https://automatizard.com/#buscador`)**: permite filtrar en tiempo real con 12 chips de necesidades (*WhatsApp*, *Inventario*, *Cobranzas*, *Citas*, *CRM*, *Llamadas*, *Marketplace*, *Dealer / Vehículos*, *Restaurante*, *Supermercado / Cliente en tienda*, *SEO* e *IA Local*) o texto libre; si no hay coincidencia exacta, ofrece evaluación personalizada por WhatsApp `(849) 802-8229` o correo.
+- **12 simuladores interactivos en vivo (`https://automatizard.com/#simuladores`)**: demostraciones interactivas con datos de ejemplo claramente identificados para probar flujos antes del diagnóstico: pedidos por WhatsApp a despacho, comparador de 4 opciones de chatbot WhatsApp, inventario y reabastecimiento, cobranzas automáticas, CRM para PYMEs, agentes de voz y call center con IA, marketplace con pasarela de pago, posicionamiento SEO + IA, consultas en IA local dentro del laboratorio propio, flujo comercial para dealers de vehículos, agenda de citas por WhatsApp para clínicas/dentistas y mapa de calor de neuromarketing en supermercado (`#sim-neuromarketing`).
+
 ## Enlaces canónicos principales
 
 ### Inicio y referencia institucional
