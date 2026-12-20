@@ -1,8 +1,8 @@
 # Changelog — Automatiza RD
 
-## [2026-12-20] — Alineación del buscador de inicio, CTAs de consola y enlaces a simuladores en las 22 subpáginas (pendiente de merge/despliegue)
+## [2026-12-20] — Alineación del buscador de inicio, CTAs de consola y enlaces a simuladores en las 22 subpáginas (`839547d`, PR #38)
 
-> **Estado:** rama `stitch/align-finder-console-ctas-simulator-links-jm0-78b175fd-6ea0-44c1-b97f-b6a57f383543` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `script.js`, `consola.js`, `consola.css` y las 23 páginas HTML (`?v=20261220-s2`).
+> **Estado:** mergeado en `main` (`839547d47e45e054f887784478c28669d6c7b7d4`, `2026-12-20T16:16:16Z`, CI `50649071279` `success`), **desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-20T16:53:15Z`** (`?v=20261220-s2`, respaldo `/home/znsmexueor/backups-automatiza/pre-lote2-20261220-839547d.tgz`, `1.2M`).
 
 ### Cambios aplicados
 - **Enrutamiento del buscador de inicio y copy del formulario (`script.js`):**
@@ -22,9 +22,9 @@
 - **Antes:** 4 soluciones del buscador mal enrutadas o sin página dedicada, `#contact-form` abriendo WhatsApp con texto de visita de levantamiento, `#ops-console` sin opción directa al formulario `#contacto`, y solo 7 de 22 subpáginas (31.8 %) con enlace contextual `<main>` a simuladores.
 - **Después:** 100 % de las 22 subpáginas (22/22) enlazan desde `<main>` a un simulador o buscador verificado, las 4 intenciones del buscador dirigen a sus guías dedicadas, `#contact-form` prellena *«diagnóstico gratis de 15 minutos»* y `#ops-console` ofrece ruta directa al formulario conservando el simulador elegido.
 - **Riesgo y rollback:** riesgo técnico bajo (HTML estático, CSS y JS vanilla sin estado de servidor). Para revertir, hacer `git revert` de los commits en `main` y redesplegar mediante `.cpanel.yml`.
-## [2026-12-20] — Sincronización de citabilidad (`llms*.txt`), enlaces de entidad y validador estático (pendiente de merge/despliegue)
+## [2026-12-20] — Sincronización de citabilidad (`llms*.txt`), enlaces de entidad y validador estático (`676a751`, PR #37)
 
-> **Estado:** rama `stitch/sync-citability-entity-links-validator-jm0-61825989-281b-437c-86b0-69468c83b2ed` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `llms.txt`, `llms-full.txt`, `casos-automatizacion-rd/index.html` e `index.html`.
+> **Estado:** mergeado en `main` (`676a751f5f386dd22fa328a724efb6b09306ff49`, `2026-12-20T16:09:26Z`, CI `50648335642` `success`) y **desplegado en producción dentro de `839547d`** (`2026-12-20T16:53:15Z`; `/llms.txt` `12,054 B`, `/llms-full.txt` `21,278 B` y `/casos-automatizacion-rd/` `#transparencia-datos` verificados en vivo).
 
 ### Cambios aplicados
 - **`llms.txt`:** añadida sección concisa *«Buscador interactivo y 12 simuladores en vivo»* documentando el buscador «¿Qué quieres automatizar en tu empresa?» (`https://automatizard.com/#buscador`) y los 12 simuladores interactivos (`https://automatizard.com/#simuladores`), alineada con `llms-full.txt`.
@@ -44,9 +44,9 @@
 - **Riesgo y mitigación:** expresiones regulares demasiado rígidas en `scripts/validate_site.py` podrían causar falsos positivos en futuras ediciones de copy; mitigado usando raíces concisas validadas contra las 23 páginas actuales.
 - **Rollback:** ejecutar `git revert <commit_sha>` en `main`, verificar `python3 scripts/validate_site.py` (0 problemas) y redesplegar mediante `.cpanel.yml`.
 
-## [2026-12-20] — Enriquecimiento de eventos GA4 y atribución de página en WhatsApp (pendiente de merge/despliegue)
+## [2026-12-20] — Enriquecimiento de eventos GA4 y atribución de página en WhatsApp (`a71ce83`, PR #36)
 
-> **Estado:** rama `stitch/enrich-ga4-events-whatsapp-attribution-jm0-ac7e0062-4448-4970-ae51-f106ae8d94fc` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `script.js`, `consola.js` y las 23 páginas HTML (`?v=20261220-s1`).
+> **Estado:** mergeado en `main` (`a71ce83d98bdb142d273692020d7e87f8853b11c`, `2026-12-20T14:32:34Z`, CI `50637964183` `success`), **desplegado y verificado en producción** el `2026-12-20T14:40:51Z` (`10:40:51 -04:00` RD; respaldo `pre-20261220-a71ce83.tgz`, `1.2M`; `CMP_OK_COUNT=25/25`; `/script.js?v=20261220-s1` `54,568 B` y `/consola.js?v=20261220-s1` `9,057 B` idénticos byte a byte; posteriormente superado por `839547d` con `?v=20261220-s2`).
 
 ### Cambios aplicados
 - **Atribución unificada en `wa.me/18498028229` (`script.js`, `index.html`, `datos-clave-automatiza-rd/index.html`):**
