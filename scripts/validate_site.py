@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Validador estático del sitio (sin dependencias). Uso: python3 scripts/validate_site.py
 Falla (exit 1) si hay: títulos/descripciones/H1 duplicados o H1 != 1, canonical incorrecto, noindex,
-JSON-LD inválido, enlaces internos rotos, páginas huérfanas, sitemap desincronizado (o con llms*.txt),
-pie de enlaces distinto entre páginas, términos prohibidos de competencia, o promesas de salida no aprobadas."""
+JSON-LD inválido o referencias @id colgadas, enlaces internos rotos, páginas huérfanas, sitemap desincronizado (o con llms*.txt),
+llms.txt/llms-full.txt sin alguna página canónica, pie de enlaces distinto entre páginas, términos prohibidos de competencia, o promesas de salida no aprobadas."""
 import re, glob, json, os, sys, hashlib
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
 pages = sorted(f.replace(os.sep, '/') for f in glob.glob('*/index.html')) + ['index.html']
@@ -11,6 +11,16 @@ urls = {U(f): f for f in pages}
 errs = []
 titles, descs, h1s, footers = {}, {}, {}, {}
 inbound = {u: 0 for u in urls}
+defined_ids, ref_ids = set(), []
+def _walk_ids(obj, page_file):
+    if isinstance(obj, dict):
+        if '@id' in obj:
+            if len(obj) > 1: defined_ids.add(obj['@id'])
+            else: ref_ids.append((page_file, obj['@id']))
+        for k, v in obj.items():
+            if k != '@id': _walk_ids(v, page_file)
+    elif isinstance(obj, list):
+        for item in obj: _walk_ids(item, page_file)
 BAN = ['Botmaker', 'SendPulse', 'Avify', 'Revista Mercado', 'cancela cuando quieras', 'sin permanencia', 'sin contrato', 'GoodFirms', 'Clutch.co']
 for f in pages:
     s = open(f, encoding='utf-8').read(); u = U(f)
@@ -26,7 +36,7 @@ for f in pages:
     if not c or c[1] != 'https://automatizard.com' + u + ('' if u == '/' else '/')[0:0] : errs.append(f'{f}: canonical {c and c[1]}')
     if 'noindex' in s.lower(): errs.append(f'{f}: noindex')
     for m in re.finditer(r'<script type="application/ld\+json">(.*?)</script>', s, re.S):
-        try: json.loads(m[1])
+        try: _walk_ids(json.loads(m[1]), f)
         except Exception as e: errs.append(f'{f}: JSON-LD inválido {e}')
     for w in BAN:
         if w.lower() in s.lower(): errs.append(f'{f}: término prohibido «{w}»')
@@ -60,9 +70,15 @@ errs += [f'sitemap sin {u}' for u in urls if u not in sm]
 errs += [f'sitemap con URL no-página {u}' for u in sm if u not in urls]
 for f in ['llms.txt', 'llms-full.txt', 'robots.txt']:
     if not os.path.exists(f): errs.append(f'falta {f}')
+for pf, rid in ref_ids:
+    if rid not in defined_ids: errs.append(f'{pf}: JSON-LD @id colgado {rid}')
 for f in ['llms.txt', 'llms-full.txt']:
+    txt = open(f, encoding='utf-8').read()
     for w in BAN:
-        if w.lower() in open(f, encoding='utf-8').read().lower(): errs.append(f'{f}: término prohibido «{w}»')
+        if w.lower() in txt.lower(): errs.append(f'{f}: término prohibido «{w}»')
+    for u in urls:
+        full_u = 'https://automatizard.com' + u
+        if full_u not in txt: errs.append(f'{f}: falta URL {full_u}')
 cp = open('.cpanel.yml', encoding='utf-8').read()
 errs += [f'.cpanel.yml no copia {u.strip("/")}' for u in urls if u != '/' and u.strip('/') + '/index.html' not in cp]
 print(f'{len(pages)} páginas revisadas; {len(errs)} problemas')
