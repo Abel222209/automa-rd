@@ -2,7 +2,8 @@
 """Validador estático del sitio (sin dependencias). Uso: python3 scripts/validate_site.py
 Falla (exit 1) si hay: títulos/descripciones/H1 duplicados o H1 != 1, canonical incorrecto, noindex,
 JSON-LD inválido o referencias @id colgadas, enlaces internos rotos, páginas huérfanas, sitemap desincronizado (o con llms*.txt),
-llms.txt/llms-full.txt sin alguna página canónica, pie de enlaces distinto entre páginas, términos prohibidos de competencia, o promesas de salida no aprobadas."""
+llms.txt/llms-full.txt sin alguna página canónica, pie de enlaces distinto entre páginas, términos prohibidos de competencia,
+política de cancelación sin permanencia ausente en páginas clave/llms*.txt, o plazos/permanencia/preavisos contradictorios."""
 import re, glob, json, os, sys, hashlib
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
 pages = sorted(f.replace(os.sep, '/') for f in glob.glob('*/index.html')) + ['index.html']
@@ -21,7 +22,26 @@ def _walk_ids(obj, page_file):
             if k != '@id': _walk_ids(v, page_file)
     elif isinstance(obj, list):
         for item in obj: _walk_ids(item, page_file)
-BAN = ['Botmaker', 'SendPulse', 'Avify', 'Revista Mercado', 'cancela cuando quieras', 'sin permanencia', 'sin contrato', 'GoodFirms', 'Clutch.co']
+BAN = ['Botmaker', 'SendPulse', 'Avify', 'Revista Mercado', 'cancela cuando quieras', 'sin contrato', 'GoodFirms', 'Clutch.co']
+BAN_RE = [
+    ('preaviso', re.compile(r'\bpreavisos?\b', re.I)),
+    ('permanencia obligatoria/mínima', re.compile(r'(?<!sin )\bpermanencia\s+(?:m[ií]nima|obligatoria|forzosa|exigida|de\s+\d+)', re.I)),
+    ('con permanencia', re.compile(r'\bcon\s+permanencia\b', re.I)),
+    ('plazo/período/compromiso mínimo', re.compile(r'\b(?:plazo|per[ií]odo|compromiso)\s+m[ií]nimo\b', re.I)),
+    ('aviso previo', re.compile(r'\baviso\s+(?:previo|de\s+\d+\s*d[ií]as|por\s+anticipado)\b', re.I)),
+    ('plazo de cancelación en días', re.compile(r'\b(?:15|30|60|90)\s*d[ií]as\b.{0,40}\b(?:cancel|baja|aviso|antes|anticipaci[oó]n)', re.I)),
+    ('30 días', re.compile(r'\b30\s*d[ií]as\b', re.I)),
+    ('meses de permanencia/compromiso', re.compile(r'\b\d+\s*meses\s+de\s+(?:permanencia|contrato|compromiso|membres[ií]a)\b', re.I)),
+    ('prohibición de cancelar', re.compile(r'\bno\s+(?:puedes|se\s+puede)\s+cancelar\b', re.I)),
+]
+POLICY_PAGES = [
+    'index.html',
+    'cuanto-cuesta-chatbot-whatsapp-rd/index.html',
+    'agencia-automatizacion-ia-rd/index.html',
+    'datos-clave-automatiza-rd/index.html',
+    'agencia-automatizacion-santiago/index.html',
+]
+POLICY_PHRASES = ['cancelar cuando quieras', 'sin permanencia']
 for f in pages:
     s = open(f, encoding='utf-8').read(); u = U(f)
     t = re.search(r'<title>(.*?)</title>', s); d = re.search(r'name="description" content="(.*?)"', s)
@@ -40,6 +60,12 @@ for f in pages:
         except Exception as e: errs.append(f'{f}: JSON-LD inválido {e}')
     for w in BAN:
         if w.lower() in s.lower(): errs.append(f'{f}: término prohibido «{w}»')
+    for label, rx in BAN_RE:
+        if rx.search(s): errs.append(f'{f}: término contradictorio «{label}»')
+    if f in POLICY_PAGES:
+        sl = s.lower()
+        for ph in POLICY_PHRASES:
+            if ph not in sl: errs.append(f'{f}: falta política de cancelación «{ph}»')
     for m in re.finditer(r'href="(/[^"]*)"', s):
         p = m[1].split('#')[0].split('?')[0]
         if not p: continue
@@ -76,6 +102,11 @@ for f in ['llms.txt', 'llms-full.txt']:
     txt = open(f, encoding='utf-8').read()
     for w in BAN:
         if w.lower() in txt.lower(): errs.append(f'{f}: término prohibido «{w}»')
+    for label, rx in BAN_RE:
+        if rx.search(txt): errs.append(f'{f}: término contradictorio «{label}»')
+    tl = txt.lower()
+    for ph in POLICY_PHRASES:
+        if ph not in tl: errs.append(f'{f}: falta política de cancelación «{ph}»')
     for u in urls:
         full_u = 'https://automatizard.com' + u
         if full_u not in txt: errs.append(f'{f}: falta URL {full_u}')

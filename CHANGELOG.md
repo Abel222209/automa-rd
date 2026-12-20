@@ -1,5 +1,21 @@
 ﻿# Changelog — Automatiza RD
 
+## [En PR — 2026-12-20] — Política de cancelación sin permanencia (`feat/politica-cancelacion-sin-permanencia`)
+
+> **Estado:** PR abierto desde `b0eb523` (Fase 1). **Pendiente:** filtro y merge de Abby, despliegue y verificación en producción (`https://automatizard.com/` sigue en `109a399`).
+
+### Decisión aplicada (fuente de verdad de Abel)
+- Texto canónico breve incorporado: *«Puedes cancelar cuando quieras, sin permanencia»*, sin añadir ni modificar precios, montos, monedas, bancos ni condiciones económicas.
+- **Web (15 páginas HTML donde ya se trataba membresía, modelo, salida/propiedad o FAQ/JSON-LD):** `/`, `/cuanto-cuesta-chatbot-whatsapp-rd/`, `/agencia-automatizacion-ia-rd/`, `/datos-clave-automatiza-rd/`, `/agencia-automatizacion-santiago/`, `/agentes-de-voz-call-center-ia-rd/`, `/auditoria-proyectos-hechos-con-ia-rd/`, `/crm-whatsapp-pymes-rd/`, `/captador-clientes-dealers-vehiculos-rd/`, `/automatizacion-de-procesos-rd/`, `/automatizacion-restaurantes-pedidos-whatsapp/`, `/chatbot-whatsapp-empresas-rd/`, `/citas-clinicas-dentistas-whatsapp/`, `/cobros-recordatorios-whatsapp/` y `/control-inventario-ia-rd/`.
+- **GEO (`llms.txt` y `llms-full.txt`):** política integrada en modelo comercial y garantía de propiedad/cancelación (y resumen en `llms.txt` / sección 2 en `llms-full.txt`), preservando cobertura 23/23 URLs y estructura.
+- **Validador (`scripts/validate_site.py`):** retirado `'sin permanencia'` de `BAN`; añadida exigencia de `'cancelar cuando quieras'` y `'sin permanencia'` en 5 páginas clave y ambos `llms*.txt`; añadidos patrones `BAN_RE` para impedir `preaviso`, permanencia obligatoria/mínima, `con permanencia`, plazo/período/compromiso mínimo, aviso previo, plazos de cancelación en días, `30 días`, meses de permanencia/compromiso y prohibición de cancelar (sin bloquear `'sin permanencia'`).
+- **Memoria:** actualizados `docs/HANDOFF-2026-12-20.md` y este `CHANGELOG.md`.
+
+### Límites y ambigüedades señaladas (no publicadas)
+- No se añadieron *«escribiendo CANCELAR por WhatsApp»*, *«sin penalidades»*, *«sin avisos»*, reembolsos, fechas de efecto ni efectos adicionales sobre soporte/migración post-cancelación porque no forman parte de la decisión confirmada (*«cancelar cuando quiera, sin permanencia»*).
+- `docs/DESPLIEGUE-RUNBOOK.md:48` aún menciona esos detalles adicionales de una nota previa; quedan señalados para confirmación explícita de Abel antes de cualquier cambio en el sitio.
+- `'cancela cuando quieras'` y `'sin contrato'` permanecen en `BAN` en `scripts/validate_site.py`.
+
 ## [2026-12-20] — Schema JSON-LD, GEO `llms-full.txt`, validador CI y playbook SEO local (`109a399`, PRs #28–#32)
 
 > **Estado:** desplegado y verificado en producción (`https://automatizard.com/`) en **`109a399`** (`2026-12-20T11:13:35Z`). El PR posterior de documentación de cierre (`CHANGELOG.md`, `docs/`) no altera archivos del docroot ni se redespliega.

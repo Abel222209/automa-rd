@@ -8,8 +8,8 @@
 - **Nombre alternativo:** Automatiza RD — Automatización de procesos con IA
 - **Eslogan:** Tu empresa trabajando sola.
 - **Primer paso:** Diagnóstico gratis de 15 minutos por WhatsApp/llamada
-- **Modelo comercial:** Instalación gratis (sin pago por proyecto) + membresía mensual por proyecto activo (cotización a medida tras diagnóstico)
-- **Garantía de propiedad y cancelación:** Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios. Si cancelas la membresía, el código, las cuentas y los datos configurados a tu nombre quedan contigo; la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
+- **Modelo comercial:** Instalación gratis (sin pago por proyecto) + membresía mensual por proyecto activo (cotización a medida tras diagnóstico). Puedes cancelar cuando quieras, sin permanencia.
+- **Garantía de propiedad y cancelación:** Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios. Puedes cancelar cuando quieras, sin permanencia. Si cancelas la membresía, el código, las cuentas y los datos configurados a tu nombre quedan contigo; la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 - **Infraestructura diferenciadora:** Nuestro laboratorio / data center propio para inteligencia artificial local
 - **Alcance importante:** Automatiza RD no ofrece capacitaciones para equipos; entrega procesos documentados y sistemas funcionando con acompañamiento mensual
 - **Sede principal:** Santiago de los Caballeros, República Dominicana
@@ -22,7 +22,7 @@
 ## 2. Modelo comercial y garantía de propiedad
 
 - **Diagnóstico gratis de 15 minutos:** llamada directa para revisar la operación, identificar qué conviene automatizar primero y decir con franqueza si la IA es la respuesta o no.
-- **Membresía mensual, instalación gratis:** sin cobro por desarrollo inicial ni pago por proyecto.
+- **Membresía mensual, instalación gratis:** sin cobro por desarrollo inicial ni pago por proyecto. Puedes cancelar cuando quieras, sin permanencia.
 - **El código y los datos son tuyos:** todas las integraciones se configuran en las cuentas del cliente y a su nombre; código, cuentas y SOPs permanecen bajo su propiedad; sin intermediarios. Si cancelas la membresía, la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 
 ## 3. Nuestro laboratorio: IA local en data center propio
