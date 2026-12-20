@@ -1,5 +1,27 @@
 # Changelog — Automatiza RD
 
+## [2026-12-20] — Alineación del buscador de inicio, CTAs de consola y enlaces a simuladores en las 22 subpáginas (pendiente de merge/despliegue)
+
+> **Estado:** rama `stitch/align-finder-console-ctas-simulator-links-jm0-78b175fd-6ea0-44c1-b97f-b6a57f383543` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `script.js`, `consola.js`, `consola.css` y las 23 páginas HTML (`?v=20261220-s2`).
+
+### Cambios aplicados
+- **Enrutamiento del buscador de inicio y copy del formulario (`script.js`):**
+  - Actualizado `finderSolutions` para enlazar `inventario` → `/control-inventario-ia-rd/`, `llamadas` → `/agentes-de-voz-call-center-ia-rd/`, `dealer` → `/captador-clientes-dealers-vehiculos-rd/` y `ialocal` → `/ia-para-negocios-locales/` con etiquetas acordes (`pageLabel`).
+  - Actualizado el mensaje inicial de WhatsApp en `#contact-form` para solicitar explícitamente el *«diagnóstico gratis de 15 minutos»* en lugar de una visita de levantamiento.
+- **CTA secundario al formulario dentro de `#ops-console` (`index.html`, `consola.js`, `consola.css`):**
+  - Añadido `#ops-cta-form` (`href="#contacto"`, clase `.ops-cta-secondary`) debajo de `#ops-cta` en `#ops-console`, manteniendo el color naranja reservado para la acción principal de WhatsApp.
+  - Al hacer clic en `#ops-cta-form`, `consola.js` rellena `#f-proceso` con el simulador activo (`Simulador elegido: <nombre>`) y desplaza suavemente (respetando `prefers-reduced-motion`) hacia `#contacto`, manteniendo `#ops-cta` funcional para WhatsApp.
+- **Cobertura de enlaces contextuales a simuladores en `<main>` (15 subpáginas actualizadas → 22/22 = 100 %):**
+  - Corregidos 3 botones existentes en `.hero-actions` que apuntaban a `/#inicio`: `automatizacion-restaurantes-pedidos-whatsapp/index.html` (`/#simuladores`), `captador-clientes-dealers-vehiculos-rd/index.html` (`/#simuladores`) y `control-inventario-ia-rd/index.html` (`/#sim-inventario`).
+  - Añadido enlace contextual `<main>` en `#contacto` hacia anclas verificadas (`/#simuladores`, `/#buscador`, `/#sim-voz`, `/#sim-crm`, `/#sim-cobranzas`) en las 12 subpáginas restantes: `agencia-automatizacion-ia-rd`, `agencia-automatizacion-santiago`, `agentes-de-voz-call-center-ia-rd`, `agentes-ia-ventas-calificacion-seguimiento-leads-rd`, `auditoria-proyectos-hechos-con-ia-rd`, `automatizacion-n8n-erp-ocr`, `como-elegir-agencia-automatizacion-ia`, `conectar-facturacion-electronica-e-cf-rd`, `crm-vs-erp-diferencia-automatizacion-rd`, `cuanto-cuesta-chatbot-whatsapp-rd`, `datos-clave-automatiza-rd` y `sistema-comercial-automatizado-agentes-ia-rd`.
+- **Cache-busting y validación:**
+  - Actualizado `?v=` a `?v=20261220-s2` en `script.js` (23 páginas HTML), `consola.js` (`index.html`) y `consola.css` (`index.html`).
+  - `python3 scripts/validate_site.py`: `23 páginas revisadas; 0 problemas`.
+
+### Delta de medición esperado, riesgo y rollback
+- **Antes:** 4 soluciones del buscador mal enrutadas o sin página dedicada, `#contact-form` abriendo WhatsApp con texto de visita de levantamiento, `#ops-console` sin opción directa al formulario `#contacto`, y solo 7 de 22 subpáginas (31.8 %) con enlace contextual `<main>` a simuladores.
+- **Después:** 100 % de las 22 subpáginas (22/22) enlazan desde `<main>` a un simulador o buscador verificado, las 4 intenciones del buscador dirigen a sus guías dedicadas, `#contact-form` prellena *«diagnóstico gratis de 15 minutos»* y `#ops-console` ofrece ruta directa al formulario conservando el simulador elegido.
+- **Riesgo y rollback:** riesgo técnico bajo (HTML estático, CSS y JS vanilla sin estado de servidor). Para revertir, hacer `git revert` de los commits en `main` y redesplegar mediante `.cpanel.yml`.
 ## [2026-12-20] — Sincronización de citabilidad (`llms*.txt`), enlaces de entidad y validador estático (pendiente de merge/despliegue)
 
 > **Estado:** rama `stitch/sync-citability-entity-links-validator-jm0-61825989-281b-437c-86b0-69468c83b2ed` lista para revisión y merge en `main`. Requiere despliegue vía `.cpanel.yml` tras el merge porque modifica `llms.txt`, `llms-full.txt`, `casos-automatizacion-rd/index.html` e `index.html`.
