@@ -12,3 +12,6 @@ workers_dev = true
 [vars]
 SOL_CARIBE_GSC_SITE_URL = "sc-domain:solcariberd.com"
 AUTOMATIZA_GSC_SITE_URL = "https://automatizard.com/"
+
+[observability]
+enabled = true
