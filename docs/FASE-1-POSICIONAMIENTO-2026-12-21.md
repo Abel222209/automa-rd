@@ -1,6 +1,6 @@
 # Fase 1 — Posicionamiento Automatiza RD (2026-12-21)
 
-> **Estado:** Cambios preparados en PR para revisión y aprobación de **Abby**. **No se ha desplegado nada en producción** (`https://automatizard.com/` permanece en `839547d` hasta que Abby apruebe y autorice despliegue).
+> **Estado:** **Mergeado en `main` (PR #40, `881aa98`) y desplegado/verificado en producción (`https://automatizard.com/`)** el `2026-12-21T23:02:54Z` (`19:02:54 -04:00` AST RD; respaldo `pre-20261221-881aa98.tgz`, `CMP_OK_COUNT=10/10`). Ver evidencia completa en [HANDOFF-2026-12-21.md](./HANDOFF-2026-12-21.md).
 >
 > **Datos confirmados por Abel (fuente de verdad aplicada tal cual):**
 > - **Precio / modelo comercial:** pago mensual, sin inversión inicial; instalación gratis + membresía. **Sin ninguna cifra mensual, rango ni «desde».**

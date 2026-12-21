@@ -1,5 +1,26 @@
 # Changelog — Automatiza RD
 
+## [2026-12-21] — Fase 1 posicionamiento: desambiguación no-domótica, área de servicio SAB, schema/llms (`881aa98`, PR #40) y ajustes MCP
+
+> **Estado:** **PR #40 mergeado en `main`** (`881aa9828660d67bff15d7cd4d2f0b7a3f20191f`, `2026-12-21T22:56:03Z` / `18:56:03 -04:00` RD; CI `Validar sitio` `SUCCESS`: PR `50918844902`, `main` `50919604601`). **Desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-21T23:02:54Z`** (`19:02:54 -04:00` AST RD; respaldo `pre-20261221-881aa98.tgz`, `1.2M`; `DEPLOY_OK`; `CMP_OK_COUNT=10/10`; `.htaccess` y `.ftpquota` preservados).
+
+### Cambios en `main` el 2026-12-21
+- **PR #40 (`f7cb68e` → `881aa98`, `feat/fase1-posicionamiento-desambiguacion-sab`):**
+  - **Desambiguación de marca (`no domótica / hogares inteligentes`):** añadida de forma neutra y explícita en `disambiguatingDescription` de los 3 nodos `#organization`, **FAQ Q7** (visible + JSON-LD) en `/`, ficha y FAQ Q1 en `/datos-clave-automatiza-rd/`, bloque *No hacemos* y tarjeta en `/agencia-automatizacion-ia-rd/`, alcance en `/agencia-automatizacion-santiago/`, `llms.txt` y `llms-full.txt`.
+  - **Modalidad área de servicio (SAB) y modelo comercial confirmado por Abel:** base Santiago de los Caballeros y el Cibao, cobertura nacional, **sin dirección física exacta**; pago mensual sin inversión inicial (instalación gratis + membresía mensual por proyecto, **cero cifras mensuales**, rangos ni «desde»). Prioridades reflejadas: **clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp**.
+  - **Schema JSON-LD y `sitemap.xml`:** los 3 nodos `#organization` sincronizados idénticamente (incluye `AdministrativeArea` `Región del Cibao` en `areaServed`); oferta *dealers* en `index.html` corregida a `/captador-clientes-dealers-vehiculos-rd/`; `<lastmod>2026-12-21</lastmod>` actualizado **solo** en las 4 URLs editadas.
+  - **Guardrails en `scripts/validate_site.py`:** bloquea `streetAddress`/`postalCode`/`hasMap` en JSON-LD, exige `disambiguatingDescription` y paridad exacta en los 3 nodos `#organization`, y exige desambiguación explícita (`no domótica`) en `datos-clave-automatiza-rd/index.html`, `llms.txt` y `llms-full.txt`.
+  - **Documentación operativa:** creado `docs/FASE-1-POSICIONAMIENTO-2026-12-21.md` (estado por frente, copy listo para GBP SAB / Bing Places, bloqueantes externos y checklist post-despliegue) y `docs/HANDOFF-2026-12-21.md`.
+- **Commits en `tools/gsc-ga4-mcp/` (Abel, mañana 2026-12-21):**
+  - `fb1d150` (`11:19:07 -04:00`): `fix(mcp): aceptar clave privada pegada como JSON o entre comillas`.
+  - `bd13c85` (`11:30:48 -04:00`): `fix(mcp): activar observability en wrangler`.
+
+### Verificación y pendientes
+- **Local:** `python scripts/validate_site.py` → `23 páginas revisadas; 0 problemas`; paridad `FAQPage` JSON-LD ↔ HTML visible → `PARITY_ERRORS: 0`; `0` cifras mensuales inventadas y `0` campos de dirección física prohibidos.
+- **En vivo (`2026-12-21T23:02:54Z`):** los 7 archivos web de PR #40 HTTP `200`, `CF=DYNAMIC`, `LM=Mon, 21 Dec 2026 23:02:53–54 GMT`; `/llms.txt` (`13,272 B`), `/llms-full.txt` (`22,456 B`) y `/sitemap.xml` (`4,470 B`, 23 URLs, 4 `<lastmod>2026-12-21</lastmod>`) con `exact_881aa98=True`; las 4 páginas HTML (`/` `170,707 B`, `/agencia-automatizacion-ia-rd/` `38,956 B`, `/agencia-automatizacion-santiago/` `44,371 B`, `/datos-clave-automatiza-rd/` `41,728 B`) con marcas Fase 1 activas (`domótica`/`hogares inteligentes`/`SAB`/`sin inversión inicial`, `+367 B` solo por beacon CF); `#organization` con **17 propiedades compartidas idénticas**, `disambiguatingDescription`, `Región del Cibao` y `0` campos de dirección prohibidos; oferta *dealers* apuntando a `/captador-clientes-dealers-vehiculos-rd/`.
+- **CI remoto:** `Validar sitio` (`validate`) **`SUCCESS`** (`50918844902` / `50919604601`); `Workers Builds: gsc-ga4-mcp` **`FAILURE`** (revisar aparte en Cloudflare Dashboard; PR #40 no tocó `tools/gsc-ga4-mcp/`).
+- **Pendientes:** ejecutar `scripts/indexnow.sh` (HTTP `200`/`202`), reenviar `sitemap.xml` en GSC/BWT, Rich Results Test en las 3 páginas `#organization`, verificar GBP (SAB ocultando dirección) e importar Bing Places, revisar los 6 perfiles `sameAs`, recopilar las 40 consultas literales de la línea base (`1/40`) y revisar el build de `gsc-ga4-mcp`. Ver detalle en [docs/HANDOFF-2026-12-21.md](docs/HANDOFF-2026-12-21.md).
+
 ## [2026-12-20] — Alineación del buscador de inicio, CTAs de consola y enlaces a simuladores en las 22 subpáginas (`839547d`, PR #38)
 
 > **Estado:** mergeado en `main` (`839547d47e45e054f887784478c28669d6c7b7d4`, `2026-12-20T16:16:16Z`, CI `50649071279` `success`), **desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-20T16:53:15Z`** (`?v=20261220-s2`, respaldo `/home/znsmexueor/backups-automatiza/pre-lote2-20261220-839547d.tgz`, `1.2M`).
