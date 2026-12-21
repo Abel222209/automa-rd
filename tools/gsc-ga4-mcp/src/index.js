@@ -274,11 +274,23 @@ export function buildJwtClaims(email, nowSeconds) {
 }
 
 function pemToArrayBuffer(pem) {
-  const normalized = String(pem).replace(/\\n/g, "\n");
-  const base64 = normalized
-    .replace(/-----BEGIN [^-]+-----/, "")
-    .replace(/-----END [^-]+-----/, "")
-    .replace(/\s+/g, "");
+  let value = String(pem).trim();
+  // Acepta el JSON completo de la cuenta de servicio o el valor entre comillas,
+  // formatos comunes al pegar el secreto en Cloudflare.
+  if (value.startsWith("{")) {
+    try {
+      const parsed = JSON.parse(value);
+      if (typeof parsed.private_key === "string") value = parsed.private_key;
+    } catch {
+      // Sigue con la extracción del bloque PEM de abajo.
+    }
+  }
+  value = value.replace(/^["']|["']$/g, "");
+  const normalized = value.replace(/\\n/g, "\n");
+  const block = normalized.match(
+    /-----BEGIN [^-]+-----([\s\S]*?)-----END [^-]+-----/
+  );
+  const base64 = (block ? block[1] : normalized).replace(/[^A-Za-z0-9+/=]/g, "");
   const binary = atob(base64);
   const bytes = new Uint8Array(binary.length);
   for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
