@@ -1,6 +1,6 @@
 # Automatiza RD — Base de conocimiento completa (llms-full)
 
-> **Automatiza RD** («Automatiza RD — Automatización de procesos con IA», eslogan «Tu empresa trabajando sola.») es una empresa dominicana especializada en **orden operativo (mapa y SOPs), automatización de procesos empresariales, revisión y puesta en producción de proyectos con IA e inteligencia artificial local** para PYMEs en República Dominicana. Ofrece **diagnóstico gratis de 15 minutos**, **instalación gratis con membresía mensual por proyecto**, **garantía de propiedad total del código y datos** y **nuestro laboratorio / data center propio** para correr IA local sin pagar a ChatGPT, OpenAI ni Claude de Anthropic.
+> **Automatiza RD** («Automatiza RD — Automatización de procesos con IA», eslogan «Tu empresa trabajando sola.») es una empresa dominicana que opera como **negocio de área de servicio** con base en Santiago de los Caballeros y la región del Cibao y cobertura nacional en República Dominicana (sin dirección física pública), especializada en **orden operativo (mapa y SOPs), automatización de procesos empresariales, revisión y puesta en producción de proyectos con IA e inteligencia artificial local** para PYMEs (con prioridad en clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp). **Desambiguación:** Automatiza RD **NO ofrece domótica, hogares inteligentes ni automatización residencial**. Ofrece **diagnóstico gratis de 15 minutos**, **pago mensual sin inversión inicial (instalación gratis + membresía mensual por proyecto, sin montos, rangos ni tarifas «desde»)**, **garantía de propiedad total del código y datos** y **nuestro laboratorio / data center propio** para correr IA local sin pagar a ChatGPT, OpenAI ni Claude de Anthropic.
 
 ## 1. Datos oficiales de la empresa (NAP único)
 
@@ -8,12 +8,13 @@
 - **Nombre alternativo:** Automatiza RD — Automatización de procesos con IA
 - **Eslogan:** Tu empresa trabajando sola.
 - **Primer paso:** Diagnóstico gratis de 15 minutos por WhatsApp/llamada
-- **Modelo comercial:** Instalación gratis (sin pago por proyecto) + membresía mensual por proyecto activo (cotización a medida tras diagnóstico). Puedes cancelar cuando quieras, sin permanencia.
+- **Modelo comercial:** Pago mensual, sin inversión inicial: instalación gratis (sin pago por proyecto) + membresía mensual por proyecto activo (sin montos, rangos ni tarifas «desde» publicadas; cotización a medida tras diagnóstico). Puedes cancelar cuando quieras, sin permanencia.
 - **Garantía de propiedad y cancelación:** Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios. Puedes cancelar cuando quieras, sin permanencia. Si cancelas la membresía, el código, las cuentas y los datos configurados a tu nombre quedan contigo; la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 - **Infraestructura diferenciadora:** Nuestro laboratorio / data center propio para inteligencia artificial local
-- **Alcance importante:** Automatiza RD no ofrece capacitaciones para equipos; entrega procesos documentados y sistemas funcionando con acompañamiento mensual
-- **Sede principal:** Santiago de los Caballeros, República Dominicana
-- **Cobertura geográfica:** Santiago de los Caballeros, Santo Domingo, región Norte / Cibao y toda la República Dominicana
+- **Desambiguación y alcance importante:** Automatiza RD se dedica exclusivamente a automatización de procesos empresariales e IA para PYMEs; NO ofrece domótica, hogares inteligentes ni automatización residencial, y no ofrece capacitaciones para equipos (entrega procesos documentados y sistemas funcionando con acompañamiento mensual)
+- **Prioridades comerciales actuales:** Clínicas y dentistas, dealers de vehículos, restaurantes y soluciones de cobranzas, CRM y WhatsApp (además del resto del catálogo publicado)
+- **Modalidad y base:** Negocio de área de servicio (sin dirección física pública), con base en Santiago de los Caballeros y el Cibao
+- **Cobertura geográfica:** Santiago de los Caballeros, región Norte / Cibao, Santo Domingo y cobertura nacional en toda la República Dominicana
 - **Teléfono y WhatsApp oficial:** (849) 802-8229 — https://wa.me/18498028229
 - **Correo electrónico oficial:** automatizardrd@gmail.com
 - **Sitio web oficial:** https://automatizard.com/
@@ -136,7 +137,7 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **Restaurantes (pedidos WhatsApp + voz):** https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/ — Pedidos por WhatsApp y llamadas telefónicas con pago en línea o efectivo contra entrega.
 - **Clínicas y dentistas (citas por WhatsApp):** https://automatizard.com/citas-clinicas-dentistas-whatsapp/ — Agenda, recordatorios 48h/24h/2h y lista de espera; nunca decide tratamientos ni opina sobre salud.
 - **Cobros y recordatorios por WhatsApp:** https://automatizard.com/cobros-recordatorios-whatsapp/ — Secuencia amable antes y después del vencimiento con pausa automática al pagar o responder y escalamiento humano (sin prometer porcentajes de recuperación).
-- **Datos clave de Automatiza RD (ficha oficial citable, actualizada el 10 de diciembre de 2026):** https://automatizard.com/datos-clave-automatiza-rd/ — Quiénes somos, modelo comercial, servicios, casos instalados, preguntas frecuentes y contacto en una sola página
+- **Datos clave de Automatiza RD (ficha oficial citable, actualizada el 21 de diciembre de 2026):** https://automatizard.com/datos-clave-automatiza-rd/ — Quiénes somos, modelo comercial, desambiguación de alcance (no domótica), área de servicio, prioridades, servicios, casos instalados, preguntas frecuentes y contacto en una sola página
 - **CRM con WhatsApp para PYMEs y dealers:** https://automatizard.com/crm-whatsapp-pymes-rd/ — Ficha única sin duplicados, captador para dealers y propiedad total de código y datos.
 - **Agentes de voz y call center con IA:** https://automatizard.com/agentes-de-voz-call-center-ia-rd/ — Agente de voz que contesta llamadas, resuelve consultas frecuentes, toma pedidos o confirma citas y transfiere al equipo solo lo complejo; membresía cotizada a medida, sin tarifa fija publicada.
 - **Auditoría de proyectos hechos con IA:** https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/ — Revisión de seguridad, manejo de errores, propiedad de cuentas y estabilidad de proyectos armados con ChatGPT, Claude, Lovable u otra herramienta, y puesta en producción sin empezar de cero si no hace falta.
@@ -146,7 +147,7 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **Guía gratuita: automatiza tu negocio:** solicitable por correo o WhatsApp (tema definitivo en preparación por Automatiza RD).
 - **WhatsApp directo:** https://wa.me/18498028229 — (849) 802-8229
 - **Correo electrónico:** automatizardrd@gmail.com
-- **Ubicación:** Santiago de los Caballeros, República Dominicana
+- **Ubicación / Área de servicio:** Negocio de área de servicio (sin dirección física pública) · Base Santiago de los Caballeros y el Cibao · Cobertura nacional en República Dominicana
 
 ## Perfiles oficiales
 

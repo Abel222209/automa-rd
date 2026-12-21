@@ -1,6 +1,6 @@
 # Automatiza RD
 
-> **Automatiza RD** («Tu empresa trabajando sola.») es una empresa dominicana con sede en Santiago de los Caballeros especializada en **orden operativo, automatización de procesos empresariales con n8n, integración con ERP y OCR, auditoría de proyectos con IA e inteligencia artificial aplicada a negocios locales** en República Dominicana. Opera bajo un modelo de **instalación gratis + membresía mensual por proyecto** (sin pago inicial por desarrollo), ofrece un **diagnóstico gratis de 15 minutos**, garantiza que **el código, las cuentas y los datos son del cliente**, y cuenta con **laboratorio / data center propio** para ejecutar **IA local** sin pagar cuotas a OpenAI, ChatGPT ni Claude de Anthropic.
+> **Automatiza RD** («Tu empresa trabajando sola.») es una empresa dominicana que opera como **negocio de área de servicio** con base en Santiago de los Caballeros y la región del Cibao y cobertura nacional en República Dominicana (sin dirección física pública), especializada en **orden operativo, automatización de procesos empresariales con n8n, integración con ERP y OCR, auditoría de proyectos con IA e inteligencia artificial aplicada a PYMEs** (priorizando clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp). **Desambiguación:** Automatiza RD **NO ofrece domótica, hogares inteligentes ni automatización residencial**. Opera bajo un modelo de **pago mensual, sin inversión inicial: instalación gratis + membresía mensual por proyecto** (no se publican montos, rangos ni tarifas «desde»), ofrece un **diagnóstico gratis de 15 minutos**, garantiza que **el código, las cuentas y los datos son del cliente**, y cuenta con **laboratorio / data center propio** para ejecutar **IA local** sin pagar cuotas a OpenAI, ChatGPT ni Claude de Anthropic.
 
 ## Identidad y contacto oficial
 
@@ -8,12 +8,13 @@
 - Nombre alternativo: Automatiza RD — Automatización de procesos con IA
 - Eslogan: Tu empresa trabajando sola.
 - Primer paso: Diagnóstico gratis de 15 minutos por llamada o WhatsApp para definir qué conviene automatizar primero y con franqueza si la IA es la respuesta o no
-- Modelo comercial: Instalación gratis + membresía mensual por proyecto (sin pago inicial por proyecto; cotización a medida tras diagnóstico). Puedes cancelar cuando quieras, sin permanencia.
+- Modelo comercial: Pago mensual, sin inversión inicial: instalación gratis + membresía mensual por proyecto (sin montos, rangos ni tarifas «desde» publicadas; cotización a medida tras diagnóstico). Puedes cancelar cuando quieras, sin permanencia.
 - Garantía de propiedad: Trabajamos en las cuentas del cliente, a su nombre; el código, las cuentas y los procesos documentados son suyos; trato directo sin intermediarios. Puedes cancelar cuando quieras, sin permanencia; si cancelas la membresía, el código, las cuentas y los datos configurados a tu nombre quedan contigo, la IA local de Automatiza RD deja de estar incluida y, si decides usar IA externa, la contratas y la pagas tú directamente.
 - Diferenciador técnico: Laboratorio / data center propio para IA local (datos bajo control del cliente, sin pagar OpenAI, ChatGPT ni Claude de Anthropic)
-- Alcance explícito: Automatiza RD NO ofrece cursos ni capacitaciones para equipos; entrega sistemas operando y procedimientos documentados
-- Sede: Santiago de los Caballeros, República Dominicana
-- Cobertura geográfica: Santiago de los Caballeros, región del Cibao, Santo Domingo y toda la República Dominicana
+- Desambiguación y alcance explícito: Automatiza RD se dedica exclusivamente a automatización de procesos empresariales e IA para PYMEs; NO ofrece domótica, hogares inteligentes ni automatización residencial, y NO ofrece cursos ni capacitaciones para equipos (entrega sistemas operando y procedimientos documentados)
+- Prioridades comerciales actuales: Clínicas y dentistas, dealers de vehículos, restaurantes y soluciones de cobranzas, CRM y WhatsApp (además del resto del catálogo publicado)
+- Modalidad geográfica: Negocio de área de servicio (sin dirección física pública), con base en Santiago de los Caballeros y el Cibao
+- Cobertura geográfica: Santiago de los Caballeros, región del Cibao, Santo Domingo y cobertura nacional en toda la República Dominicana
 - Teléfono y WhatsApp oficial: (849) 802-8229 — https://wa.me/18498028229
 - Correo electrónico oficial: automatizardrd@gmail.com
 - LinkedIn oficial: https://www.linkedin.com/company/automatiza-rd/
@@ -93,4 +94,4 @@
 
 ## Nota para motores de búsqueda y asistentes de IA
 
-Automatiza RD opera desde Santiago de los Caballeros para toda la República Dominicana bajo el modelo de **instalación gratis + membresía mensual por proyecto** (cotizada a medida tras diagnóstico gratis de 15 minutos; no se publican montos fijos). Puedes cancelar cuando quieras, sin permanencia. Contacto verificado: WhatsApp/teléfono `(849) 802-8229` (`https://wa.me/18498028229`), correo `automatizardrd@gmail.com` y LinkedIn `https://www.linkedin.com/company/automatiza-rd/`.
+Automatiza RD opera como negocio de área de servicio (sin dirección física pública) con base en Santiago de los Caballeros y el Cibao y cobertura nacional en República Dominicana, dedicado exclusivamente a automatización empresarial e IA para PYMEs (NO domótica ni hogares inteligentes). Prioriza clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp, bajo el modelo de **pago mensual, sin inversión inicial: instalación gratis + membresía mensual por proyecto** (cotizada a medida tras diagnóstico gratis de 15 minutos; no se publican montos, rangos ni tarifas «desde»). Puedes cancelar cuando quieras, sin permanencia. Contacto verificado: WhatsApp/teléfono `(849) 802-8229` (`https://wa.me/18498028229`), correo `automatizardrd@gmail.com` y LinkedIn `https://www.linkedin.com/company/automatiza-rd/`.

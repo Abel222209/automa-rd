@@ -15,8 +15,16 @@ errs = []
 titles, descs, h1s, footers = {}, {}, {}, {}
 inbound = {u: 0 for u in urls}
 defined_ids, ref_ids = set(), []
+org_nodes = {}
+FORBIDDEN_SCHEMA_KEYS = ('streetAddress', 'postalCode', 'hasMap')
+ORG_SHARED_KEYS = ('name', 'alternateName', 'description', 'disambiguatingDescription', 'telephone', 'email', 'address', 'areaServed', 'sameAs')
 def _walk_ids(obj, page_file):
     if isinstance(obj, dict):
+        for fk in FORBIDDEN_SCHEMA_KEYS:
+            if fk in obj:
+                errs.append(f'{page_file}: campo prohibido de dirección física «{fk}» (SAB sin dirección pública)')
+        if obj.get('@id') == 'https://automatizard.com/#organization' and 'description' in obj:
+            org_nodes[page_file] = obj
         if '@id' in obj:
             if len(obj) > 1: defined_ids.add(obj['@id'])
             else: ref_ids.append((page_file, obj['@id']))
@@ -126,8 +134,28 @@ for f in ['llms.txt', 'llms-full.txt', 'robots.txt']:
     if not os.path.exists(f): errs.append(f'falta {f}')
 for pf, rid in ref_ids:
     if rid not in defined_ids: errs.append(f'{pf}: JSON-LD @id colgado {rid}')
+if len(org_nodes) != 3:
+    errs.append(f'esperados 3 nodos #organization completos, encontrados {len(org_nodes)}: {sorted(org_nodes)}')
+else:
+    base_file = 'index.html'
+    base_org = org_nodes.get(base_file)
+    if not base_org:
+        errs.append('falta nodo #organization completo en index.html')
+    else:
+        if not base_org.get('disambiguatingDescription'):
+            errs.append('index.html: #organization sin disambiguatingDescription')
+        for pf, node in org_nodes.items():
+            if pf == base_file: continue
+            for k in ORG_SHARED_KEYS:
+                if node.get(k) != base_org.get(k):
+                    errs.append(f'{pf}: #organization.{k} difiere de index.html')
+NO_DOMOTICA_RE = re.compile(r'no\s+(?:ofrece(?:mos)?\s+)?dom[oó]tica', re.I)
+if not NO_DOMOTICA_RE.search(open('datos-clave-automatiza-rd/index.html', encoding='utf-8').read()):
+    errs.append('datos-clave-automatiza-rd/index.html: falta desambiguación explícita (no domótica)')
 for f in ['llms.txt', 'llms-full.txt']:
     txt = open(f, encoding='utf-8').read()
+    if not NO_DOMOTICA_RE.search(txt):
+        errs.append(f'{f}: falta desambiguación explícita (no domótica)')
     for w in BAN:
         if w.lower() in txt.lower(): errs.append(f'{f}: término prohibido «{w}»')
     for label, rx in BAN_RE:
