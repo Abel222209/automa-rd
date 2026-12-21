@@ -2,7 +2,7 @@
 
 ## [2026-12-21] — Fase 1 posicionamiento: desambiguación no-domótica, área de servicio SAB, schema/llms (`881aa98`, PR #40) y ajustes MCP
 
-> **Estado:** **PR #40 mergeado en `main`** (`881aa9828660d67bff15d7cd4d2f0b7a3f20191f`, `2026-12-21T22:56:03Z` / `18:56:03 -04:00` RD; CI `Validar sitio` `SUCCESS`, run `50918844902`). **Producción (`https://automatizard.com/`) permanece en `839547d`** (`last-modified: Sun, 20 Dec 2026 16:53:15 GMT`, verificado `2026-12-21T22:59:51Z`), **pendiente de despliegue y verificación post-despliegue**.
+> **Estado:** **PR #40 mergeado en `main`** (`881aa9828660d67bff15d7cd4d2f0b7a3f20191f`, `2026-12-21T22:56:03Z` / `18:56:03 -04:00` RD; CI `Validar sitio` `SUCCESS`: PR `50918844902`, `main` `50919604601`). **Desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-21T23:02:54Z`** (`19:02:54 -04:00` AST RD; respaldo `pre-20261221-881aa98.tgz`, `1.2M`; `DEPLOY_OK`; `CMP_OK_COUNT=10/10`; `.htaccess` y `.ftpquota` preservados).
 
 ### Cambios en `main` el 2026-12-21
 - **PR #40 (`f7cb68e` → `881aa98`, `feat/fase1-posicionamiento-desambiguacion-sab`):**
@@ -17,8 +17,9 @@
 
 ### Verificación y pendientes
 - **Local:** `python scripts/validate_site.py` → `23 páginas revisadas; 0 problemas`; paridad `FAQPage` JSON-LD ↔ HTML visible → `PARITY_ERRORS: 0`; `0` cifras mensuales inventadas y `0` campos de dirección física prohibidos.
-- **CI remoto PR #40:** `Validar sitio` (`validate`) **`SUCCESS`**; `Workers Builds: gsc-ga4-mcp` **`FAILURE`** (revisar aparte en Cloudflare Dashboard; PR #40 no tocó `tools/gsc-ga4-mcp/`).
-- **Pendientes:** desplegar `881aa98` en cPanel, ejecutar `scripts/indexnow.sh` (HTTP `200`/`202`), reenviar `sitemap.xml` en GSC/BWT, verificar GBP (SAB ocultando dirección) e importar Bing Places, revisar los 6 perfiles `sameAs` y recopilar las 40 consultas literales de la línea base (`1/40`). Ver detalle en [docs/HANDOFF-2026-12-21.md](docs/HANDOFF-2026-12-21.md).
+- **En vivo (`2026-12-21T23:02:54Z`):** los 7 archivos web de PR #40 HTTP `200`, `CF=DYNAMIC`, `LM=Mon, 21 Dec 2026 23:02:53–54 GMT`; `/llms.txt` (`13,272 B`), `/llms-full.txt` (`22,456 B`) y `/sitemap.xml` (`4,470 B`, 23 URLs, 4 `<lastmod>2026-12-21</lastmod>`) con `exact_881aa98=True`; las 4 páginas HTML (`/` `170,707 B`, `/agencia-automatizacion-ia-rd/` `38,956 B`, `/agencia-automatizacion-santiago/` `44,371 B`, `/datos-clave-automatiza-rd/` `41,728 B`) con marcas Fase 1 activas (`domótica`/`hogares inteligentes`/`SAB`/`sin inversión inicial`, `+367 B` solo por beacon CF); `#organization` con **17 propiedades compartidas idénticas**, `disambiguatingDescription`, `Región del Cibao` y `0` campos de dirección prohibidos; oferta *dealers* apuntando a `/captador-clientes-dealers-vehiculos-rd/`.
+- **CI remoto:** `Validar sitio` (`validate`) **`SUCCESS`** (`50918844902` / `50919604601`); `Workers Builds: gsc-ga4-mcp` **`FAILURE`** (revisar aparte en Cloudflare Dashboard; PR #40 no tocó `tools/gsc-ga4-mcp/`).
+- **Pendientes:** ejecutar `scripts/indexnow.sh` (HTTP `200`/`202`), reenviar `sitemap.xml` en GSC/BWT, Rich Results Test en las 3 páginas `#organization`, verificar GBP (SAB ocultando dirección) e importar Bing Places, revisar los 6 perfiles `sameAs`, recopilar las 40 consultas literales de la línea base (`1/40`) y revisar el build de `gsc-ga4-mcp`. Ver detalle en [docs/HANDOFF-2026-12-21.md](docs/HANDOFF-2026-12-21.md).
 
 ## [2026-12-20] — Alineación del buscador de inicio, CTAs de consola y enlaces a simuladores en las 22 subpáginas (`839547d`, PR #38)
 
