@@ -86,6 +86,7 @@
 - [Citas y recordatorios por WhatsApp para clínicas y dentistas](https://automatizard.com/citas-clinicas-dentistas-whatsapp/)
 - [Cobros y recordatorios automáticos por WhatsApp](https://automatizard.com/cobros-recordatorios-whatsapp/)
 - [CRM a medida con WhatsApp para PYMEs y dealers en RD](https://automatizard.com/crm-whatsapp-pymes-rd/)
+- [Cobranzas, CRM y WhatsApp con IA local (solución transversal)](https://automatizard.com/cobranzas-crm-whatsapp-ia-local/): arquitectura transversal que integra atención por WhatsApp, historial en CRM y recordatorios de pago con IA local propia y control humano, conectada con clínicas, dealers y restaurantes.
 - [Agentes de voz y call center con IA para atender llamadas](https://automatizard.com/agentes-de-voz-call-center-ia-rd/)
 - [Auditoría y puesta en producción de proyectos hechos con IA](https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/)
 - [Sistema comercial automatizado con agentes de IA](https://automatizard.com/sistema-comercial-automatizado-agentes-ia-rd/): atención, calificación, seguimiento, actualización automática del CRM sin carga manual, integración CRM–ERP–inventario y reportes.

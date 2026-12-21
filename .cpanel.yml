@@ -18,6 +18,8 @@ deployment:
     - /bin/cp -f cobros-recordatorios-whatsapp/index.html $DEPLOYPATH/cobros-recordatorios-whatsapp/
     - /bin/mkdir -p $DEPLOYPATH/crm-whatsapp-pymes-rd
     - /bin/cp -f crm-whatsapp-pymes-rd/index.html $DEPLOYPATH/crm-whatsapp-pymes-rd/
+    - /bin/mkdir -p $DEPLOYPATH/cobranzas-crm-whatsapp-ia-local
+    - /bin/cp -f cobranzas-crm-whatsapp-ia-local/index.html $DEPLOYPATH/cobranzas-crm-whatsapp-ia-local/
     - /bin/mkdir -p $DEPLOYPATH/datos-clave-automatiza-rd
     - /bin/cp -f datos-clave-automatiza-rd/index.html $DEPLOYPATH/datos-clave-automatiza-rd/
     - /bin/mkdir -p $DEPLOYPATH/agencia-automatizacion-santiago
