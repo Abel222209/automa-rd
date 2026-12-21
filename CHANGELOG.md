@@ -1,5 +1,16 @@
 # Changelog — Automatiza RD
 
+## [2026-12-21] — Páginas sectoriales y solución transversal cobranzas/CRM/WhatsApp con IA local (`af0209c`, PR #42)
+
+> **Estado:** **PR #42 mergeado en `main`** (`af0209cd06608b5a232ce427e8e9de5759622686`, `2026-12-21T23:23:10Z` / `19:23:10 -04:00` AST RD, rama `feat/paginas-sectores-abel`, commit `8eea79d`, `28` archivos, `+1523 / −366`). **Desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-21T23:44:08Z`** (`19:44:08 -04:00` AST RD; respaldo `pre-20261221-af0209c.tgz`, `1.2M`; `DEPLOY_OK`; `CMP_OK_COUNT=13/13`; `ALL_HTML_CMP_OK=24/24`; `.htaccess` y `.ftpquota` preservados).
+
+### Cambios aplicados en PR #42
+- **Mejoradas sin duplicar rutas:** `/citas-clinicas-dentistas-whatsapp/`, `/captador-clientes-dealers-vehiculos-rd/` (corrige placeholder heredado de restaurante `delivery/pedidos` en el formulario) y `/automatizacion-restaurantes-pedidos-whatsapp/` (flujo 5 pasos, dolores, IA local, límites humanos, modelo sin inversión inicial y 5 FAQs con paridad `FAQPage`).
+- **Nueva página transversal:** `/cobranzas-crm-whatsapp-ia-local/` (integra cobranzas, CRM y WhatsApp con IA local propia, tabla de responsabilidad IA vs equipo humano, conectada con clínicas, dealers y restaurantes; 5 FAQs).
+- **Enlazado interno, SAB y descubrimiento:** enlaces cruzados en inicio (`index.html`), hub (`automatizacion-de-procesos-rd/`) y los 3 pilares (`cobros`, `crm`, `chatbot`), etiqueta `Área de servicio` alineada con PR #40, pie unificado actualizado en las `24/24` páginas HTML, `llms.txt`, `llms-full.txt`, `sitemap.xml` (`24` `<loc>`, `12` `<lastmod>2026-12-21</lastmod>`) y `.cpanel.yml`.
+- **Verificación en vivo (`LIVE_VERIFY_ERRORS=0`, `LM=Mon, 21 Dec 2026 23:43:59 GMT`):** `/`, `/citas-clinicas-dentistas-whatsapp/`, `/captador-clientes-dealers-vehiculos-rd/` (`dealer_no_delivery=True`), `/automatizacion-restaurantes-pedidos-whatsapp/` y `/cobranzas-crm-whatsapp-ia-local/` HTTP `200` (`CF=DYNAMIC`, `footer_link=True`, `+367 B` beacon CF); `/sitemap.xml`, `/llms.txt`, `/llms-full.txt` y `/robots.txt` HTTP `200` (`exact=True`).
+- **Pendientes:** revisión visual en navegador (desktop + móvil 390px + acordeón FAQ, bloqueada por timeout de depuración remota Chrome en sesión previa), reenviar `sitemap.xml` en GSC/BWT, inspeccionar `/cobranzas-crm-whatsapp-ia-local/` y ejecutar `scripts/indexnow.sh`. Ver detalle en [docs/HANDOFF-2026-12-21.md](docs/HANDOFF-2026-12-21.md).
+
 ## [2026-12-21] — Fase 1 posicionamiento: desambiguación no-domótica, área de servicio SAB, schema/llms (`881aa98`, PR #40) y ajustes MCP
 
 > **Estado:** **PR #40 mergeado en `main`** (`881aa9828660d67bff15d7cd4d2f0b7a3f20191f`, `2026-12-21T22:56:03Z` / `18:56:03 -04:00` RD; CI `Validar sitio` `SUCCESS`: PR `50918844902`, `main` `50919604601`). **Desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-21T23:02:54Z`** (`19:02:54 -04:00` AST RD; respaldo `pre-20261221-881aa98.tgz`, `1.2M`; `DEPLOY_OK`; `CMP_OK_COUNT=10/10`; `.htaccess` y `.ftpquota` preservados).
