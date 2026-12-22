@@ -366,7 +366,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (simLink) { simLink.href = sol.simHref; simLink.textContent = sol.simLabel; }
     const pageLink = document.getElementById('finder-res-page');
     if (pageLink) { pageLink.href = sol.pageHref || '/automatizacion-de-procesos-rd/'; pageLink.textContent = sol.pageLabel || 'Ver guía de servicios'; }
-    const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero coordinar el el levantamiento de todos los servicios que nos pueden ofrecer.`;
+    const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero coordinar el levantamiento de todos los servicios que nos pueden ofrecer.`;
     const waBtn = document.getElementById('finder-res-wa');
     if (waBtn) {
       waBtn.href = buildWaUrl(waMsg);
@@ -374,7 +374,7 @@ document.addEventListener('DOMContentLoaded', () => {
       waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: ${sol.title}`);
     }
     const mailSub = `Solicitud de levantamiento — ${sol.label} (Automatiza RD)`;
-    const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero coordinar el el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
+    const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero coordinar el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
     const mailBtn = document.getElementById('finder-res-mail');
     if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
     if (announce && finderStatus) finderStatus.textContent = `Solución seleccionada: ${sol.title}.`;
