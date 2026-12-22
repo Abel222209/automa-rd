@@ -27,6 +27,8 @@
 
   // Enlaces antiguos del sitio (#sim-...) -> simulador de la consola
   var LEGACY = {
+    'sim-whatsapp-despacho': 'whatsapp-despacho',
+    'sim-chatbot-whatsapp': 'chatbot-whatsapp',
     'sim-inventario': 'inventario',
     'sim-cobranzas': 'cobranzas',
     'sim-crm': 'crm-pymes',
