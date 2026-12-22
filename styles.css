@@ -286,10 +286,8 @@ p { margin: 0; }
 .bottleneck-panel { background: linear-gradient(165deg, #17201E 0%, #101514 100%); color: var(--ink-on-dark); border: 1px solid var(--border-dark-strong); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-card-dark); }
 .bottleneck-panel-title { font-family: var(--font-mono); font-size: 0.74rem; color: var(--accent-copper); margin-bottom: 14px; }
 .bottleneck-bars { display: grid; gap: 12px; }
-.b-item-top { display: flex; justify-content: space-between; font-size: 0.84rem; color: #FAF7F2; margin-bottom: 5px; }
-.b-item-top span:last-child { font-family: var(--font-mono); font-size: 0.74rem; color: var(--ink-on-dark-muted); }
-.b-track { height: 7px; border-radius: 999px; background-color: rgba(245, 242, 235, 0.1); overflow: hidden; }
-.b-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-terracotta), var(--accent-copper)); }
+.b-item-top { display: flex; font-size: 0.84rem; color: #FAF7F2; padding-bottom: 10px; border-bottom: 1px solid rgba(245, 242, 235, 0.12); }
+.bottleneck-bars > div:last-child .b-item-top { padding-bottom: 0; border-bottom: 0; }
 .problem-list { display: grid; gap: 15px; }
 .problem-card { background-color: var(--bg-alabaster); border: 1px solid var(--border-light); border-left: 3px solid var(--accent-terracotta); border-radius: var(--radius-md); padding: 20px 22px; box-shadow: var(--shadow-card-light); transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition); }
 .problem-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-card-light-hover); border-color: var(--border-light-strong); border-left-color: var(--accent-terracotta); }
@@ -799,9 +797,6 @@ p { margin: 0; }
 
 /* --- Correcciones móvil/desktop (dic. 2026, auditoría con capturas) --- */
 .finder-chips-wrap { margin-top: 12px; }
-.b-item-top { gap: 12px; align-items: baseline; }
-.b-item-top > span:first-child { min-width: 0; }
-.b-item-top > span:last-child { flex-shrink: 0; white-space: nowrap; }
 .sim-row { flex-wrap: wrap; }
 .sim-row-label { flex: 1 1 14rem; }
 .sector-card-cta { grid-column: span 2; border-top-color: var(--accent-pine); }

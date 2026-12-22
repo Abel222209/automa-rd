@@ -32,19 +32,19 @@ Automatiza RD cuenta con un laboratorio / data center propio donde se almacenan 
 - **Sin pagar a plataformas externas de IA:** el cliente no necesita pagar suscripciones ni consumo de API a ChatGPT, OpenAI ni Claude de Anthropic.
 - **Datos bajo control:** la información operativa de la empresa se procesa dentro del entorno privado del laboratorio sin salir a servicios externos de terceros.
 
-## 4. Catálogo completo de servicios (16 soluciones y diferenciadores)
+## 4. Catálogo completo de servicios (soluciones y diferenciadores)
 
 > En la página principal (`https://automatizard.com/#servicios`), la primera vista muestra únicamente los servicios destacados para facilitar la lectura, con un botón **«Ver todos los servicios (13)»** que despliega el catálogo completo.
 
 1. **Ordenamos tu operación primero (Mapa + SOPs):** mapa de la operación, procedimientos y manuales documentados (SOPs), definición clara de quién hace qué y priorización de qué conviene automatizar primero por impacto.
 2. **Automatización interna de empresas con n8n:** automatización de procesos internos que incluye documentación, control de facturas, contabilidad, validación de formularios y aprobaciones.
-3. **Agente de IA para WhatsApp y control de citas:** chatbot WhatsApp con IA (bot de botones, IA, conectado a sistemas o agente oficial de Meta) y control de citas para que a las personas no se les pierdan sus citas, aplicable a cualquier sector económico.
+3. **Agente de IA para WhatsApp y control de citas:** chatbot WhatsApp con IA (bot de botones, IA, conectado a sistemas o agente oficial de Meta) y control de citas con recordatorios, aplicable a cualquier sector económico.
 4. **Sistema de pedidos por WhatsApp a despacho:** captura automática de pedidos por WhatsApp con productos, cantidades y precios, enviados en tiempo real a pantalla de despacho.
 5. **Automatizar inventario y reabastecimiento:** monitoreo de stock, alertas automáticas al mínimo y órdenes de reabastecimiento sugeridas.
 6. **Agentes de voz y call center con IA:** atención telefónica automática que califica y deriva al humano solo lo necesario.
 7. **Facturación automática y automatizar cobranzas:** envío de facturas, recordatorios por WhatsApp antes y después del vencimiento y registro de pagos.
 8. **CRM a medida para pymes e integración de sistemas:** desarrollo de CRM adaptados a cada persona y negocio, conectados con correo, calendario, Excel, formularios y software administrativo.
-9. **Captura y seguimiento de leads:** registro inmediato de prospectos, asignación a vendedores y seguimiento oportuno.
+9. **Captura y seguimiento de leads:** registro de prospectos, asignación a vendedores y seguimiento oportuno.
 10. **Reportes automáticos y tableros gerenciales:** consolidación automática de ventas, cobranzas, inventario y atención al cliente.
 11. **Marketplace con pasarela de pago:** tienda en línea propia con catálogo, pago por pasarela y confirmación automática de pedidos.
 12. **Revisión y puesta en producción (Auditoría):** revisión de proyectos ya armados con IA (ChatGPT, Claude, Lovable u otra herramienta) para identificar qué está bien, corregir riesgos y dejarlos seguros y estables en producción sin empezar de cero si no hace falta.
@@ -59,7 +59,7 @@ Automatiza RD cuenta con un laboratorio / data center propio donde se almacenan 
 El sitio web incluye en el encabezado principal un buscador interactivo diseñado para que cada visitante encuentre el servicio exacto que necesita sin recorrer toda la página:
 - **12 chips de necesidades:** *WhatsApp*, *Inventario*, *Cobranzas*, *Citas*, *CRM*, *Llamadas*, *Marketplace*, *Dealer / Vehículos*, *Restaurante*, *Supermercado / Cliente en tienda*, *SEO* e *IA Local*.
 - **Campo de texto libre por palabras clave:** filtra en tiempo real (sin distinción de tildes ni mayúsculas) y muestra **únicamente** las soluciones que coinciden con lo que escribió el visitante.
-- **Evaluación personalizada cuando no hay coincidencia:** si el visitante busca una necesidad que no aparece de forma exacta en la lista, el buscador nunca queda vacío; ofrece botones directos a **WhatsApp (`(849) 802-8229`)** y **correo (`automatizardrd@gmail.com`)** para solicitar evaluación personalizada y agendar visita y levantamiento.
+- **Evaluación personalizada cuando no hay coincidencia:** si el visitante busca una necesidad que no aparece de forma exacta en la lista, el buscador nunca queda vacío; ofrece botones directos a **WhatsApp (`(849) 802-8229`)** y **correo (`automatizardrd@gmail.com`)** para solicitar evaluación personalizada y coordinar el levantamiento.
 
 ### 12 simuladores interactivos en vivo (`https://automatizard.com/#simuladores`)
 El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para demostrar el funcionamiento de cada solución:
@@ -77,7 +77,7 @@ El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para dem
 12. **Simulador de mapa de calor de neuromarketing en supermercado (`#sim-neuromarketing`):** plano interactivo por zonas (*Entrada*, *Pasillo central*, *Exhibición*, *Carnes*, *Lácteos*, *Caja*) que ilustra tiempo de permanencia y nivel de atención frente a exhibiciones, con aviso explícito de que utiliza **datos de demostración de ejemplo** (no corresponden a un cliente real).
 
 ### Palabras clave principales por servicio
-- **WhatsApp y pedidos a despacho:** automatizar WhatsApp, chatbot, chatbot WhatsApp con IA, pedidos a despacho, pedidos por WhatsApp, atención 24/7.
+- **WhatsApp y pedidos a despacho:** automatizar WhatsApp, chatbot, chatbot WhatsApp con IA, pedidos a despacho, pedidos por WhatsApp, atención automatizada.
 - **Inventario:** inventario, control de inventario, stock, alertas de stock, reabastecimiento.
 - **Cobranzas y facturación:** cobranzas, facturación, facturación automática, facturas vencidas, recordatorios de pago.
 - **Citas y clínicas:** citas, control de citas, recordatorios de citas por WhatsApp, sistema de citas para dentistas, agente IA para clínicas.
@@ -93,30 +93,30 @@ El sitio reemplaza fotos genéricas por **12 simuladores interactivos** para dem
 
 - Detalle del caso de inventario: https://automatizard.com/control-inventario-ia-rd/
 - Detalle del caso de dealers: https://automatizard.com/captador-clientes-dealers-vehiculos-rd/
-- **Control de inventario con inteligencia artificial (negocio con inventario):** sistema de control de inventario con IA que se actualiza constantemente; controla entradas y salidas de productos, avisa cuando baja el stock, mantiene información de alta demanda de todo el inventario e indica cuándo es mejor comprar según fechas específicas de alta demanda.
-- **Agente de voz para un restaurante:** agente que contesta todas las llamadas que recibe el restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
+- **Control de inventario con inteligencia artificial (negocio con inventario):** sistema de control de inventario con IA que se actualiza con cada movimiento; controla entradas y salidas de productos, avisa cuando baja el stock, mantiene información de alta demanda de todo el inventario e indica cuándo es mejor comprar según fechas específicas de alta demanda.
+- **Agente de voz para un restaurante:** agente que contesta las llamadas del restaurante y toma el pedido, con opción de pago en línea o en efectivo contra entrega.
 - **Captador de clientes para vendedores de vehículos (dealer):** captador que recoge toda la información y la depura hasta cerrar la negociación: capta el vehículo que busca la persona, si quiere vender su vehículo y si desea entregar un vehículo como parte de pago.
 
 ## 4.6 Guías de costos y facturación electrónica
 
 - **Cuánto cuesta un chatbot de WhatsApp en RD:** https://automatizard.com/cuanto-cuesta-chatbot-whatsapp-rd/ . Automatiza RD no publica tarifa fija: instalación gratis y membresía mensual por proyecto cotizada tras un diagnóstico gratis de 15 minutos. La página explica los factores que cambian la cotización y aclara que los costos de terceros (por ejemplo, la API oficial de Meta) se confirman en el diagnóstico; no publica cifras de otras empresas.
 - **Conectar e-CF con un proveedor autorizado:** https://automatizard.com/conectar-facturacion-electronica-e-cf-rd/ . Automatiza RD conecta los sistemas del negocio con la herramienta de un proveedor autorizado por la DGII; la autorización y la certificación corresponden al proveedor y al contribuyente según aplique. Automatiza RD no es proveedor de e-CF. Datos de requisitos y plazos tomados de páginas oficiales de la DGII (consulta 15 dic 2026).
-- **Santiago y el Cibao:** https://automatizard.com/agencia-automatizacion-santiago/ cubre la sede en Santiago de los Caballeros y la atención a empresas del Cibao por llamada, WhatsApp y trabajo remoto estructurado, con sesiones presenciales cuando el levantamiento lo requiere.
+- **Santiago y el Cibao:** https://automatizard.com/agencia-automatizacion-santiago/ cubre la sede en Santiago de los Caballeros y la atención a empresas del Cibao por llamada, WhatsApp y trabajo remoto estructurado, y las visitas presenciales fuera de Santiago se confirman en cada caso.
 
-## 5. Sectores que atendemos (destacados + 16 industrias)
+## 5. Sectores que atendemos (destacados y otras industrias)
 
 ### 5.1 Sector destacado: Dealers y venta de vehículos (República Dominicana)
-Software para dealers en República Dominicana, CRM para dealers y automatización para concesionarios e importadores: captura desde WhatsApp, redes sociales y portales de clasificados; CRM depurado sin duplicados con vehículo buscado, presupuesto, inicial y plazo; preparación del expediente para la entidad de financiamiento que elija el dealer; agenda de test drive, recordatorios, recuperación de ausentes, cobros y cuotas; e inventario vivo de unidades (disponible, separado, vendido o en tránsito).
+Software para dealers en República Dominicana, CRM para dealers y automatización para concesionarios e importadores: captura desde WhatsApp, redes sociales y portales de clasificados; CRM depurado con vehículo buscado, presupuesto, inicial y plazo; preparación del expediente para la entidad de financiamiento que elija el dealer; agenda de test drive, recordatorios, recuperación de ausentes, cobros y cuotas; e inventario vivo de unidades (disponible, separado, vendido o en tránsito).
 
 ### 5.2 Sector destacado: Dentistas, médicos y clínicas
-Sistema de citas para dentistas, agente IA para clínicas y recordatorios de citas por WhatsApp: reserva 24/7 en lenguaje natural sin llamar; recordatorios 48h, 24h y 2h antes con botones Confirmar o Cambiar; reasignación automática de cancelaciones a lista de espera; controles y reactivación de pacientes; solicitud automática de valoración en Google e historial administrativo. Alcance claro: gestiona únicamente citas y seguimiento administrativo; nunca decide tratamientos ni opina sobre salud.
+Sistema de citas para dentistas, agente IA para clínicas y recordatorios de citas por WhatsApp: reserva en lenguaje natural sin llamar; recordatorios 48h, 24h y 2h antes con botones Confirmar o Cambiar; reasignación automática de cancelaciones a lista de espera; controles y reactivación de pacientes; solicitud automática de valoración en Google e historial administrativo. Alcance claro: gestiona únicamente citas y seguimiento administrativo; nunca decide tratamientos ni opina sobre salud.
 
 ### 5.3 Otros sectores atendidos
 - **Inmobiliarias (automatización para inmobiliarias, CRM para inmobiliarias):** captación de leads, seguimiento, agenda de visitas y propuestas.
 - **Abogados y despachos jurídicos (automatización para abogados):** primer filtro de consultas, agenda de primera reunión, recordatorios y seguimiento de casos.
 - **Contabilidad y gestorías:** facturas, consultas y seguimiento de documentos.
 - **Gimnasios y centros deportivos (automatización para gimnasios):** reservas, renovaciones de membresía, seguimiento y planes.
-- **Tiendas online y e-commerce:** atención 24/7, pedidos, devoluciones y recomendaciones.
+- **Tiendas online y e-commerce:** respuestas automáticas, pedidos, devoluciones y recomendaciones.
 - **Restaurantes y hotelería (automatización para restaurantes):** reservas, pedidos, inventario y reseñas.
 - **Peluquerías, barberos y esteticistas:** recordatorios de citas y petición de reseña después del servicio.
 - **Talleres y oficios (mecánicos, electricistas, fontaneros):** captación de solicitud con foto y dirección, presupuesto y recordatorio de mantenimiento.
@@ -146,7 +146,7 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **Clínicas y dentistas (citas por WhatsApp):** https://automatizard.com/citas-clinicas-dentistas-whatsapp/ — Agenda, recordatorios 48h/24h/2h y lista de espera; nunca decide tratamientos ni opina sobre salud.
 - **Cobros y recordatorios por WhatsApp:** https://automatizard.com/cobros-recordatorios-whatsapp/ — Secuencia amable antes y después del vencimiento con pausa automática al pagar o responder y escalamiento humano (sin prometer porcentajes de recuperación).
 - **Datos clave de Automatiza RD (ficha oficial citable, actualizada el 21 de diciembre de 2026):** https://automatizard.com/datos-clave-automatiza-rd/ — Quiénes somos, modelo comercial, desambiguación de alcance (no domótica), área de servicio, prioridades, servicios, casos instalados, preguntas frecuentes y contacto en una sola página
-- **CRM con WhatsApp para PYMEs y dealers:** https://automatizard.com/crm-whatsapp-pymes-rd/ — Ficha única sin duplicados, captador para dealers y propiedad total de código y datos.
+- **CRM con WhatsApp para PYMEs y dealers:** https://automatizard.com/crm-whatsapp-pymes-rd/ — Ficha única, captador para dealers y propiedad total de código y datos.
 - **Cobranzas, CRM y WhatsApp con IA local (solución transversal):** https://automatizard.com/cobranzas-crm-whatsapp-ia-local/ — Arquitectura transversal que conecta atención por WhatsApp, historial en CRM y recordatorios de pago con pausa automática bajo IA local propia y control humano explícito; adaptada a clínicas, dealers y restaurantes. Instalación gratis + membresía mensual, sin inversión inicial.
 - **Agentes de voz y call center con IA:** https://automatizard.com/agentes-de-voz-call-center-ia-rd/ — Agente de voz que contesta llamadas, resuelve consultas frecuentes, toma pedidos o confirma citas y transfiere al equipo solo lo complejo; membresía cotizada a medida, sin tarifa fija publicada.
 - **Auditoría de proyectos hechos con IA:** https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/ — Revisión de seguridad, manejo de errores, propiedad de cuentas y estabilidad de proyectos armados con ChatGPT, Claude, Lovable u otra herramienta, y puesta en producción sin empezar de cero si no hace falta.
