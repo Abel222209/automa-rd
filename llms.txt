@@ -40,7 +40,7 @@
 6. **Agentes de voz y call center con IA**: atención telefónica automática que responde consultas, toma pedidos y transfiere al equipo humano cuando hace falta.
 7. **Facturación automática y cobranzas por WhatsApp**: envío de facturas, recordatorios respetuosos antes y después del vencimiento con pausa automática al pagar o responder.
 8. **CRM a medida para PYMEs e integración de sistemas**: CRM adaptado a la operación real (incluyendo dealers y ventas consultivas), conectado con WhatsApp, correo, calendario y hojas de cálculo.
-9. **Captura y seguimiento automático de leads**: registro inmediato de prospectos, depuración y asignación a vendedores.
+9. **Captura y seguimiento automático de leads**: registro de prospectos, depuración y asignación a vendedores.
 10. **Reportes automáticos y tableros gerenciales**: consolidación automática de ventas, cobranzas, inventario y atención.
 11. **Marketplace con pasarela de pago**: tienda en línea propia con catálogo, pago en línea y confirmación automática.
 12. **Auditoría y puesta en producción de proyectos con IA**: revisión técnica de soluciones creadas con ChatGPT, Claude, Lovable u otras herramientas para dejarlas estables y seguras.
@@ -51,8 +51,8 @@
 
 ## Casos reales instalados (verificables, sin nombres de clientes ni cifras inventadas)
 
-1. **Control de inventario con IA (negocio con inventario)**: actualiza constantemente entradas y salidas, avisa cuando baja el stock, mantiene información de alta demanda y señala cuándo conviene comprar según fechas específicas de alta demanda.
-2. **Agente de voz para restaurante**: contesta las llamadas del restaurante y toma el pedido de inmediato, con opción de pago en línea o en efectivo contra entrega.
+1. **Control de inventario con IA (negocio con inventario)**: registra entradas y salidas, avisa cuando baja el stock, mantiene información de alta demanda y señala cuándo conviene comprar según fechas específicas de alta demanda.
+2. **Agente de voz para restaurante**: contesta las llamadas del restaurante y toma el pedido, con opción de pago en línea o en efectivo contra entrega.
 3. **Captador de clientes para vendedores de vehículos (dealer)**: recoge y depura la información hasta el cierre, registrando qué vehículo busca la persona, si quiere vender su vehículo y si desea entregar uno como parte de pago.
 
 ## Buscador interactivo y 12 simuladores en vivo
