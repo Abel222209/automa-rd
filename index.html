@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles.css?v=20261219-s1">
+  <link rel="stylesheet" href="/styles.css?v=20261222-s1">
   <link rel="stylesheet" href="/depth.css?v=20261219-s1">
   <link rel="stylesheet" href="/consola.css?v=20261220-s2">
 
@@ -338,7 +338,7 @@
   <header class="site-header">
     <div class="container header-inner">
       <a href="#inicio" class="brand-mark" aria-label="Automatiza RD — Inicio">
-        <img class="brand-logo" src="/assets/logo-automatiza-rd-nav-192.png?v=20261219-s1" alt="Automatiza RD" width="64" height="36" decoding="async" fetchpriority="high">
+        <img class="brand-logo" src="/assets/logo-automatiza-rd-nav-192.png?v=20261219-s1" alt="" width="64" height="36" decoding="async" fetchpriority="high">
         <span class="brand-name">Automatiza RD</span>
       </a>
 
@@ -373,6 +373,7 @@
       <li><a href="#ia-local">IA Local propia</a></li>
       <li><a href="#proceso">Cómo trabajamos</a></li>
       <li><a href="#preguntas">Preguntas frecuentes</a></li>
+      <li><a href="/sectores/">Automatización por sector</a></li>
       <li><a href="#contacto">Contacto</a></li>
     </ul>
     <a class="btn btn-primary btn-block" href="#contacto">Cotizar membresía</a>
@@ -646,7 +647,7 @@
               <span class="ops-live"><i aria-hidden="true"></i>Consola de operaciones</span>
               <span class="ops-demo-note">Escenarios con datos de demostración, no resultados de clientes.</span>
             </div>
-            <article class="ops-panel is-active" id="ops-panel-whatsapp-despacho" data-sim="whatsapp-despacho" data-name="WhatsApp → Despacho" role="tabpanel" aria-labelledby="ops-tab-whatsapp-despacho">
+            <div class="ops-panel is-active" id="ops-panel-whatsapp-despacho" data-sim="whatsapp-despacho" data-name="WhatsApp → Despacho" role="tabpanel" aria-labelledby="ops-tab-whatsapp-despacho">
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 01</span>
                 <h3>WhatsApp → Despacho</h3>
@@ -675,8 +676,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-chatbot-whatsapp" data-sim="chatbot-whatsapp" data-name="¿Qué chatbot de WhatsApp te conviene?" role="tabpanel" aria-labelledby="ops-tab-chatbot-whatsapp" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-chatbot-whatsapp" data-sim="chatbot-whatsapp" data-name="¿Qué chatbot de WhatsApp te conviene?" role="tabpanel" aria-labelledby="ops-tab-chatbot-whatsapp" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 02</span>
                 <h3>¿Qué chatbot de WhatsApp te conviene?</h3>
@@ -705,8 +706,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-call-center-voz" data-sim="call-center-voz" data-name="Call center con IA · Agentes de voz" role="tabpanel" aria-labelledby="ops-tab-call-center-voz" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-call-center-voz" data-sim="call-center-voz" data-name="Call center con IA · Agentes de voz" role="tabpanel" aria-labelledby="ops-tab-call-center-voz" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 03</span>
                 <h3>Call center con IA · Agentes de voz</h3>
@@ -735,8 +736,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-clinica-dentista" data-sim="clinica-dentista" data-name="Clínica / Dentista" role="tabpanel" aria-labelledby="ops-tab-clinica-dentista" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-clinica-dentista" data-sim="clinica-dentista" data-name="Clínica / Dentista" role="tabpanel" aria-labelledby="ops-tab-clinica-dentista" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Atención · Simulador 04</span>
                 <h3>Clínica / Dentista</h3>
@@ -765,8 +766,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-inventario" data-sim="inventario" data-name="Automatizar inventario" role="tabpanel" aria-labelledby="ops-tab-inventario" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-inventario" data-sim="inventario" data-name="Automatizar inventario" role="tabpanel" aria-labelledby="ops-tab-inventario" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Operación · Simulador 05</span>
                 <h3>Automatizar inventario</h3>
@@ -795,9 +796,9 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
+            </div>
 
-        <article class="ops-panel" id="ops-panel-cobranzas" data-sim="cobranzas" data-name="Automatizar cobranzas" role="tabpanel" aria-labelledby="ops-tab-cobranzas" hidden>
+        <div class="ops-panel" id="ops-panel-cobranzas" data-sim="cobranzas" data-name="Automatizar cobranzas" role="tabpanel" aria-labelledby="ops-tab-cobranzas" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Operación · Simulador 06</span>
                 <h3>Automatizar cobranzas</h3>
@@ -826,8 +827,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-ia-local" data-sim="ia-local" data-name="IA local (data center propio)" role="tabpanel" aria-labelledby="ops-tab-ia-local" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-ia-local" data-sim="ia-local" data-name="IA local (data center propio)" role="tabpanel" aria-labelledby="ops-tab-ia-local" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Operación · Simulador 07</span>
                 <h3>IA local (data center propio)</h3>
@@ -856,8 +857,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-crm-pymes" data-sim="crm-pymes" data-name="CRM para pymes" role="tabpanel" aria-labelledby="ops-tab-crm-pymes" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-crm-pymes" data-sim="crm-pymes" data-name="CRM para pymes" role="tabpanel" aria-labelledby="ops-tab-crm-pymes" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Ventas · Simulador 08</span>
                 <h3>CRM para pymes</h3>
@@ -886,8 +887,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-dealer-vehiculos" data-sim="dealer-vehiculos" data-name="Dealer de vehículos" role="tabpanel" aria-labelledby="ops-tab-dealer-vehiculos" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-dealer-vehiculos" data-sim="dealer-vehiculos" data-name="Dealer de vehículos" role="tabpanel" aria-labelledby="ops-tab-dealer-vehiculos" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Ventas · Simulador 09</span>
                 <h3>Dealer de vehículos</h3>
@@ -917,8 +918,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-marketplace" data-sim="marketplace" data-name="Marketplace con pasarela de pago" role="tabpanel" aria-labelledby="ops-tab-marketplace" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-marketplace" data-sim="marketplace" data-name="Marketplace con pasarela de pago" role="tabpanel" aria-labelledby="ops-tab-marketplace" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Ventas · Simulador 10</span>
                 <h3>Marketplace con pasarela de pago</h3>
@@ -947,8 +948,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-seo-ia" data-sim="seo-ia" data-name="Posicionamiento en Google · SEO + IA" role="tabpanel" aria-labelledby="ops-tab-seo-ia" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-seo-ia" data-sim="seo-ia" data-name="Posicionamiento en Google · SEO + IA" role="tabpanel" aria-labelledby="ops-tab-seo-ia" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Crecimiento · Simulador 11</span>
                 <h3>Posicionamiento en Google · SEO + IA</h3>
@@ -977,8 +978,8 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
-            <article class="ops-panel" id="ops-panel-mapa-calor" data-sim="mapa-calor" data-name="Mapa de calor en tienda · Neuromarketing en supermercado" role="tabpanel" aria-labelledby="ops-tab-mapa-calor" hidden>
+            </div>
+            <div class="ops-panel" id="ops-panel-mapa-calor" data-sim="mapa-calor" data-name="Mapa de calor en tienda · Neuromarketing en supermercado" role="tabpanel" aria-labelledby="ops-tab-mapa-calor" hidden>
               <header class="ops-panel-head">
                 <span class="ops-panel-kicker">Crecimiento · Simulador 12</span>
                 <h3>Mapa de calor en tienda · Neuromarketing en supermercado</h3>
@@ -1008,7 +1009,7 @@
                 <button type="button" class="ops-run">Ejecutar simulación</button>
                 <span class="ops-run-status" role="status" aria-live="polite">Listo para ejecutar</span>
               </div>
-            </article>
+            </div>
           </div>
 
           <aside class="ops-impact" aria-label="Impacto y conexiones del simulador elegido">
@@ -1756,22 +1757,23 @@
         </div>
 
         <div class="sectors-grid-15">
-          <article class="sector-card reveal"><span class="sector-num">01</span><h3>Inmobiliarias</h3><p class="sector-line"><strong>Problema:</strong> prospectos de propiedades se pierden entre portales y chats sin seguimiento.</p><p class="sector-line sol"><strong>Automatización:</strong> CRM para inmobiliarias con captación de leads, seguimiento, agenda de visitas y propuestas.</p></article>
+          <article class="sector-card reveal"><span class="sector-num">01</span><h3>Inmobiliarias</h3><p class="sector-line"><strong>Problema:</strong> prospectos de propiedades se pierden entre portales y chats sin seguimiento.</p><p class="sector-line sol"><strong>Automatización:</strong> CRM para inmobiliarias con captación de leads, seguimiento, agenda de visitas y propuestas. <a href="/automatizacion-inmobiliarias-rd/">Ver solución para inmobiliarias &rarr;</a></p></article>
           <article class="sector-card reveal" data-delay="1"><span class="sector-num">02</span><h3>Abogados y despachos jurídicos</h3><p class="sector-line"><strong>Problema:</strong> consultas repetitivas consumen horas antes de saber si el caso aplica.</p><p class="sector-line sol"><strong>Automatización:</strong> automatización para abogados con primer filtro de consultas, agenda de reunión, recordatorios y seguimiento de casos.</p></article>
           <article class="sector-card reveal" data-delay="2"><span class="sector-num">03</span><h3>Contabilidad y gestorías</h3><p class="sector-line"><strong>Problema:</strong> clientes envían comprobantes y documentos tarde o por canales dispersos.</p><p class="sector-line sol"><strong>Automatización:</strong> recepción ordenada de facturas, filtro de consultas frecuentes y seguimiento automático de documentos.</p></article>
           <article class="sector-card reveal"><span class="sector-num">04</span><h3>Gimnasios y centros deportivos</h3><p class="sector-line"><strong>Problema:</strong> vencimientos de membresías y reservas de clases se controlan a mano.</p><p class="sector-line sol"><strong>Automatización:</strong> automatización para gimnasios con reservas, renovaciones de membresía, seguimiento y planes.</p></article>
-          <article class="sector-card reveal" data-delay="1"><span class="sector-num">05</span><h3>Tiendas online y e-commerce</h3><p class="sector-line"><strong>Problema:</strong> preguntas fuera de horario y gestión manual de pedidos frenan ventas.</p><p class="sector-line sol"><strong>Automatización:</strong> atención 24/7, pedidos conectados, gestión de devoluciones y recomendaciones automáticas.</p></article>
+          <article class="sector-card reveal" data-delay="1"><span class="sector-num">05</span><h3>Tiendas online y e-commerce</h3><p class="sector-line"><strong>Problema:</strong> preguntas fuera de horario y gestión manual de pedidos frenan ventas.</p><p class="sector-line sol"><strong>Automatización:</strong> atención 24/7, pedidos conectados, gestión de devoluciones y recomendaciones automáticas. <a href="/automatizacion-tiendas-online-rd/">Ver solución para tiendas online &rarr;</a></p></article>
           <article class="sector-card reveal" data-delay="2"><span class="sector-num">06</span><h3>Restaurantes y hotelería</h3><p class="sector-line"><strong>Problema:</strong> reservas, pedidos por chat e inventario se cruzan en horas pico.</p><p class="sector-line sol"><strong>Automatización:</strong> automatización para restaurantes con reservas, pedidos a cocina/despacho, inventario y reseñas. <a href="/automatizacion-restaurantes-pedidos-whatsapp/">Ver solución para restaurantes &rarr;</a></p></article>
           <article class="sector-card reveal"><span class="sector-num">07</span><h3>Peluquerías, barberos y esteticistas</h3><p class="sector-line"><strong>Problema:</strong> citas olvidadas dejan sillas vacías y pocos clientes dejan reseña.</p><p class="sector-line sol"><strong>Automatización:</strong> recordatorios de citas por WhatsApp y petición automática de reseña después del servicio.</p></article>
-          <article class="sector-card reveal" data-delay="1"><span class="sector-num">08</span><h3>Talleres y oficios</h3><p class="sector-line"><strong>Problema:</strong> mecánicos, electricistas y fontaneros pierden tiempo pidiendo detalles básicos por teléfono.</p><p class="sector-line sol"><strong>Automatización:</strong> captar la solicitud con foto y dirección, enviar presupuesto y programar recordatorio de mantenimiento.</p></article>
+          <article class="sector-card reveal" data-delay="1"><span class="sector-num">08</span><h3>Talleres y oficios</h3><p class="sector-line"><strong>Problema:</strong> mecánicos, electricistas y fontaneros pierden tiempo pidiendo detalles básicos por teléfono.</p><p class="sector-line sol"><strong>Automatización:</strong> captar la solicitud con foto y dirección, enviar presupuesto y programar recordatorio de mantenimiento. <a href="/automatizacion-talleres-oficios-rd/">Ver solución para talleres &rarr;</a></p></article>
           <article class="sector-card reveal" data-delay="2"><span class="sector-num">09</span><h3>Educación y academias</h3><p class="sector-line"><strong>Problema:</strong> interesados piden información y se enfrían antes de completar su matrícula.</p><p class="sector-line sol"><strong>Automatización:</strong> seguimiento automático de interesados y gestión ordenada de inscripciones.</p></article>
-          <article class="sector-card reveal"><span class="sector-num">10</span><h3>Distribuidoras</h3><p class="sector-line"><strong>Problema:</strong> pedidos por WhatsApp, cartera vencida y despacho operan desconectados.</p><p class="sector-line sol"><strong>Automatización:</strong> pedidos capturados al instante, cartera de cobros y despachos conectados.</p></article>
+          <article class="sector-card reveal"><span class="sector-num">10</span><h3>Distribuidoras</h3><p class="sector-line"><strong>Problema:</strong> pedidos por WhatsApp, cartera vencida y despacho operan desconectados.</p><p class="sector-line sol"><strong>Automatización:</strong> pedidos capturados al instante, cartera de cobros y despachos conectados. <a href="/automatizacion-distribuidoras-rd/">Ver solución para distribuidoras &rarr;</a></p></article>
           <article class="sector-card reveal" data-delay="1"><span class="sector-num">11</span><h3>Gobierno e instituciones</h3><p class="sector-line"><strong>Problema:</strong> solicitudes ciudadanas y reportes internos se acumulan en trámites manuales.</p><p class="sector-line sol"><strong>Automatización:</strong> atención ordenada por canales digitales, trazabilidad documental y reportes consistentes.</p></article>
           <article class="sector-card reveal" data-delay="2"><span class="sector-num">12</span><h3>Agencias de mercadeo</h3><p class="sector-line"><strong>Problema:</strong> reportes mensuales y entrega de leads a clientes consumen horas operativas.</p><p class="sector-line sol"><strong>Automatización:</strong> captura de leads por cuenta, CRM ordenado y tableros automáticos.</p></article>
           <article class="sector-card reveal"><span class="sector-num">13</span><h3>Finanzas y crédito</h3><p class="sector-line"><strong>Problema:</strong> seguimiento de solicitudes, expedientes y cobranzas depende de trabajo manual.</p><p class="sector-line sol"><strong>Automatización:</strong> validación documental ordenada y recordatorios automáticos de cobranza por WhatsApp.</p></article>
           <article class="sector-card reveal" data-delay="1"><span class="sector-num">14</span><h3>Servicios profesionales</h3><p class="sector-line"><strong>Problema:</strong> coordinar agendas, cotizaciones y facturas quita tiempo facturable.</p><p class="sector-line sol"><strong>Automatización:</strong> agendamiento automático, filtro de consultas y facturación puntual.</p></article>
           <article class="sector-card reveal" data-delay="2"><span class="sector-num">15</span><h3>Formación corporativa</h3><p class="sector-line"><strong>Problema:</strong> coordinar participantes, inscripciones y pagos entre empresas exige mucho seguimiento manual.</p><p class="sector-line sol"><strong>Automatización:</strong> gestión de inscripciones, seguimiento a interesados y cobros automatizados.</p></article>
-          <article class="sector-card reveal"><span class="sector-num">16</span><h3>Supermercados y retail</h3><p class="sector-line"><strong>Problema:</strong> alto tráfico diario sin visibilidad real de qué pasillos y exhibiciones detienen al cliente.</p><p class="sector-line sol"><strong>Automatización:</strong> monitoreo de pasillos con cámaras y estudio de comportamiento del cliente (neuromarketing en punto de venta) más control de inventario.</p></article>
+          <article class="sector-card reveal"><span class="sector-num">16</span><h3>Supermercados y retail</h3><p class="sector-line"><strong>Problema:</strong> alto tráfico diario sin visibilidad real de qué pasillos y exhibiciones detienen al cliente.</p><p class="sector-line sol"><strong>Automatización:</strong> monitoreo de pasillos con cámaras y estudio de comportamiento del cliente (neuromarketing en punto de venta) más control de inventario. <a href="/automatizacion-supermercados-retail-rd/">Ver solución para supermercados &rarr;</a></p></article>
+          <article class="sector-card sector-card-cta reveal"><span class="sector-num">+</span><h3>¿No ves tu sector?</h3><p class="sector-line">En el diagnóstico gratis de 15 minutos revisamos tu operación y te decimos con franqueza si conviene automatizar.</p><p class="sector-line"><a href="/sectores/">Ver automatización por sector &rarr;</a> &middot; <a href="#contacto">Cuéntanos tu caso &rarr;</a></p></article>
         </div>
       </div>
     </section>
@@ -1975,7 +1977,7 @@
     <div class="container">
       <div class="footer-inner">
         <a href="#inicio" class="brand-mark" aria-label="Automatiza RD — Volver arriba">
-          <img class="brand-logo" src="/assets/logo-automatiza-rd-nav-192.png?v=20261219-s1" alt="Automatiza RD" width="64" height="36" loading="lazy" decoding="async">
+          <img class="brand-logo" src="/assets/logo-automatiza-rd-nav-192.png?v=20261219-s1" alt="" width="64" height="36" loading="lazy" decoding="async">
           <span class="brand-name">Automatiza RD</span>
         </a>
         <ul class="footer-nav">
@@ -1992,6 +1994,12 @@
         <span class="footer-seo-label">Soluciones:</span>
         <ul>
           <li><a href="/automatizacion-de-procesos-rd/">Qué automatizar por situación</a></li>
+          <li><a href="/sectores/">Automatización por sector</a></li>
+          <li><a href="/automatizacion-distribuidoras-rd/">Distribuidoras</a></li>
+          <li><a href="/automatizacion-inmobiliarias-rd/">Inmobiliarias</a></li>
+          <li><a href="/automatizacion-supermercados-retail-rd/">Supermercados y retail</a></li>
+          <li><a href="/automatizacion-tiendas-online-rd/">Tiendas online</a></li>
+          <li><a href="/automatizacion-talleres-oficios-rd/">Talleres y oficios</a></li>
           <li><a href="/agencia-automatizacion-ia-rd/">Agencia de automatización con IA</a></li>
           <li><a href="/sistema-comercial-automatizado-agentes-ia-rd/">Sistema comercial con agentes de IA</a></li>
           <li><a href="/agentes-ia-ventas-calificacion-seguimiento-leads-rd/">Agentes de IA de ventas</a></li>
@@ -2039,6 +2047,6 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="/script.js?v=20261220-s2" defer></script>
   <script src="/depth.js?v=20261219-s1" defer></script>
-  <script src="/consola.js?v=20261220-s2" defer></script>
+  <script src="/consola.js?v=20261222-s1" defer></script>
 </body>
 </html>

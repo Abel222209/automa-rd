@@ -125,6 +125,14 @@ Sistema de citas para dentistas, agente IA para clínicas y recordatorios de cit
 - **Supermercados y retail:** monitoreo de pasillos con cámaras para estudio de comportamiento del cliente en exhibición de productos (neuromarketing en punto de venta) y control de inventario con IA.
 - **Gobierno e instituciones**, **Agencias de mercadeo**, **Finanzas y crédito**, **Servicios profesionales** y **Empresas de formación corporativa** (automatización operativa; Automatiza RD no imparte cursos).
 
+### 5.4 Páginas por sector
+- [Automatización por sector](https://automatizard.com/sectores/): índice de sectores con página propia.
+- [Distribuidoras](https://automatizard.com/automatizacion-distribuidoras-rd/): pedidos por WhatsApp, cartera de cobros, inventario y despacho conectados.
+- [Inmobiliarias](https://automatizard.com/automatizacion-inmobiliarias-rd/): CRM con captación de prospectos, seguimiento, agenda de visitas y propuestas.
+- [Supermercados y retail](https://automatizard.com/automatizacion-supermercados-retail-rd/): estudio de comportamiento en tienda con cámaras y control de inventario con IA.
+- [Tiendas online](https://automatizard.com/automatizacion-tiendas-online-rd/): atención fuera de horario, pedidos conectados y tienda en línea con pasarela de pago.
+- [Talleres y oficios](https://automatizard.com/automatizacion-talleres-oficios-rd/): solicitudes con foto y dirección, presupuestos y recordatorios de mantenimiento.
+
 ## 6. Páginas dedicadas por servicio, recurso gratuito y contacto
 
 - **Hub de servicios por situación:** https://automatizard.com/automatizacion-de-procesos-rd/ — Qué automatizar según la situación de la empresa (mensajes sin atender, llamadas, citas, cobros, leads, inventario, sistemas desconectados) con enlace a cada servicio.

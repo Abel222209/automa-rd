@@ -796,3 +796,23 @@ p { margin: 0; }
   body.has-mobile-cta { padding-bottom: calc(70px + env(safe-area-inset-bottom)); }
 }
 @media (prefers-reduced-motion: reduce) { .mobile-cta-bar, .mobile-cta-bar.is-visible { transition: none; } }
+
+/* --- Correcciones móvil/desktop (dic. 2026, auditoría con capturas) --- */
+.finder-chips-wrap { margin-top: 12px; }
+.b-item-top { gap: 12px; align-items: baseline; }
+.b-item-top > span:first-child { min-width: 0; }
+.b-item-top > span:last-child { flex-shrink: 0; white-space: nowrap; }
+.sim-row { flex-wrap: wrap; }
+.sim-row-label { flex: 1 1 14rem; }
+.sector-card-cta { grid-column: span 2; border-top-color: var(--accent-pine); }
+.sector-line a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.sector-line.sol a { display: block; margin-top: 8px; }
+@media (max-width: 680px) { .sector-card-cta { grid-column: auto; } }
+@media (max-width: 1023px) {
+  /* objetivos táctiles de al menos 44px (teléfono y tableta) */
+  .finder-chip, .finder-motion-toggle, .btn-sim-cta, .btn-sim-action, .btn-sim-reset, .btn-service-link, .ops-section .ops-item { min-height: 44px; }
+  .btn-sim-cta, .btn-sim-action { justify-content: center; align-items: center; }
+  /* texto de los simuladores legible en teléfono */
+  .d-step, .sim-badge { font-size: 0.72rem; }
+  .sim-badge { white-space: normal; text-align: center; }
+}

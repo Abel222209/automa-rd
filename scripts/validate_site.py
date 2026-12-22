@@ -5,7 +5,7 @@ JSON-LD inválido o referencias @id colgadas, enlaces internos rotos, páginas h
 llms.txt/llms-full.txt sin alguna página canónica, pie de enlaces distinto entre páginas, términos prohibidos de competencia,
 política de cancelación sin permanencia ausente en páginas clave/llms*.txt, plazos/permanencia/preavisos contradictorios,
 o desviaciones de citabilidad (simuladores/buscador en llms.txt, formato de teléfono uniforme en llms*.txt,
-propiedad del cliente e IA local en <main> de las 23 páginas, o enlaces contextuales clave en <main> de inicio)."""
+propiedad del cliente e IA local en <main> de todas las páginas, o enlaces contextuales clave en <main> de inicio)."""
 import re, glob, json, os, sys, hashlib
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(root)
 pages = sorted(f.replace(os.sep, '/') for f in glob.glob('*/index.html')) + ['index.html']

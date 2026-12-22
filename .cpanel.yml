@@ -52,3 +52,15 @@ deployment:
     - /bin/cp -f crm-vs-erp-diferencia-automatizacion-rd/index.html $DEPLOYPATH/crm-vs-erp-diferencia-automatizacion-rd/
     - /bin/mkdir -p $DEPLOYPATH/agencia-automatizacion-ia-rd
     - /bin/cp -f agencia-automatizacion-ia-rd/index.html $DEPLOYPATH/agencia-automatizacion-ia-rd/
+    - /bin/mkdir -p $DEPLOYPATH/sectores
+    - /bin/cp -f sectores/index.html $DEPLOYPATH/sectores/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-distribuidoras-rd
+    - /bin/cp -f automatizacion-distribuidoras-rd/index.html $DEPLOYPATH/automatizacion-distribuidoras-rd/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-inmobiliarias-rd
+    - /bin/cp -f automatizacion-inmobiliarias-rd/index.html $DEPLOYPATH/automatizacion-inmobiliarias-rd/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-supermercados-retail-rd
+    - /bin/cp -f automatizacion-supermercados-retail-rd/index.html $DEPLOYPATH/automatizacion-supermercados-retail-rd/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-tiendas-online-rd
+    - /bin/cp -f automatizacion-tiendas-online-rd/index.html $DEPLOYPATH/automatizacion-tiendas-online-rd/
+    - /bin/mkdir -p $DEPLOYPATH/automatizacion-talleres-oficios-rd
+    - /bin/cp -f automatizacion-talleres-oficios-rd/index.html $DEPLOYPATH/automatizacion-talleres-oficios-rd/

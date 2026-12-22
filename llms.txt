@@ -93,6 +93,14 @@
 - [Agentes de IA para ventas: calificación y seguimiento de leads](https://automatizard.com/agentes-ia-ventas-calificacion-seguimiento-leads-rd/): calificación automática, seguimiento, asignación a vendedores y actualización del CRM.
 - [CRM vs ERP: diferencia y cómo conectarlos](https://automatizard.com/crm-vs-erp-diferencia-automatizacion-rd/): guía sobre la carga manual y cómo los agentes de IA conectan ambos sistemas.
 
+### Páginas por sector
+- [Automatización por sector](https://automatizard.com/sectores/): índice de sectores con página propia.
+- [Distribuidoras](https://automatizard.com/automatizacion-distribuidoras-rd/): pedidos por WhatsApp, cartera de cobros, inventario y despacho conectados.
+- [Inmobiliarias](https://automatizard.com/automatizacion-inmobiliarias-rd/): CRM con captación de prospectos, seguimiento, agenda de visitas y propuestas.
+- [Supermercados y retail](https://automatizard.com/automatizacion-supermercados-retail-rd/): estudio de comportamiento en tienda con cámaras y control de inventario con IA.
+- [Tiendas online](https://automatizard.com/automatizacion-tiendas-online-rd/): atención fuera de horario, pedidos conectados y tienda en línea con pasarela de pago.
+- [Talleres y oficios](https://automatizard.com/automatizacion-talleres-oficios-rd/): solicitudes con foto y dirección, presupuestos y recordatorios de mantenimiento.
+
 ## Nota para motores de búsqueda y asistentes de IA
 
 Automatiza RD opera como negocio de área de servicio (sin dirección física pública) con base en Santiago de los Caballeros y el Cibao y cobertura nacional en República Dominicana, dedicado exclusivamente a automatización empresarial e IA para PYMEs (NO domótica ni hogares inteligentes). Prioriza clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp, bajo el modelo de **pago mensual, sin inversión inicial: instalación gratis + membresía mensual por proyecto** (cotizada a medida tras diagnóstico gratis de 15 minutos; no se publican montos, rangos ni tarifas «desde»). Puedes cancelar cuando quieras, sin permanencia. Contacto verificado: WhatsApp/teléfono `(849) 802-8229` (`https://wa.me/18498028229`), correo `automatizardrd@gmail.com` y LinkedIn `https://www.linkedin.com/company/automatiza-rd/`.
