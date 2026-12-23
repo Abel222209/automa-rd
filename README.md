@@ -19,4 +19,4 @@ Automatiza RD — automatización de procesos con IA en República Dominicana (`
 
 ## Reglas comerciales y técnicas
 - Modelo: instalación gratis (`$0`) + membresía mensual por proyecto, sin precios inventados, con IA local.
-- Cache-busting: `styles.css` y `consola.js` en `?v=20261222-s1` (resto en `20261219/20261220`) (Cloudflare `max-age=604800`).
+- Cache-busting: `styles.css` y `script.js` en `?v=20261223-m1`, `consola.js` en `?v=20261222-s1`, `consola.css` en `?v=20261220-s2` (resto en `20261219-s1`) (Cloudflare `max-age=604800`).

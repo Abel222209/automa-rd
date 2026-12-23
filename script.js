@@ -260,12 +260,15 @@ document.addEventListener('DOMContentLoaded', () => {
     citas: { label: 'Control de citas (cualquier sector)', title: 'Agenda y recordatorios por WhatsApp con confirmación', desc: 'Reserva de citas 24/7 por WhatsApp, recordatorios 48h/24h/2h con Confirmar o Reprogramar y lista de espera para clínicas, dentistas o cualquier sector económico.', simHref: '#sim-clinica', simLabel: 'Ver simulador Citas', pageHref: '/citas-clinicas-dentistas-whatsapp/', pageLabel: 'Ver página Citas Clínicas' },
     crm: { label: 'CRM a medida para pymes', title: 'CRM adaptado a tu negocio y conectado a WhatsApp', desc: 'Cada lead de WhatsApp, web o anuncios se registra, se asigna al vendedor y dispara recordatorios de seguimiento comercial.', simHref: '#sim-crm', simLabel: 'Ver simulador CRM', pageHref: '/crm-whatsapp-pymes-rd/', pageLabel: 'Ver página CRM WhatsApp' },
     llamadas: { label: 'Call center con IA y voz', title: 'Agentes de voz que contestan llamadas', desc: 'Atención telefónica para responder consultas, tomar pedidos o agendar citas y transferir a un asesor humano solo lo necesario.', simHref: '#sim-voz', simLabel: 'Ver simulador Llamadas', pageHref: '/agentes-de-voz-call-center-ia-rd/', pageLabel: 'Ver página Agentes de Voz' },
-    marketplace: { label: 'Tienda online y pasarela', title: 'Marketplace propio con pasarela de pago integrada', desc: 'Tu catálogo en línea recibiendo pedidos 24/7, cobrando con tarjeta y confirmando pedidos directo a inventario y despacho.', simHref: '#sim-marketplace', simLabel: 'Ver simulador Marketplace', pageHref: '/automatizacion-de-procesos-rd/', pageLabel: 'Ver catálogo completo' },
-    dealer: { label: 'Dealers y venta de vehículos', title: 'CRM para dealers, depuración y financiamiento a bancos', desc: 'Captamos y depuramos interesados (compra, venta o parte de pago), enviamos expedientes a los bancos, agendamos test drive y llevamos inventario vivo.', simHref: '#sim-dealer', simLabel: 'Ver simulador Dealer', pageHref: '/captador-clientes-dealers-vehiculos-rd/', pageLabel: 'Ver página Captador para Dealers' },
+    marketplace: { label: 'Tienda online y pasarela', title: 'Marketplace propio con pasarela de pago integrada', desc: 'Tu catálogo en línea recibiendo pedidos 24/7, cobrando con tarjeta y confirmando pedidos directo a inventario y despacho.', simHref: '#sim-marketplace', simLabel: 'Ver simulador Marketplace', pageHref: '/automatizacion-tiendas-online-rd/', pageLabel: 'Ver solución Tiendas online' },
+    dealer: { label: 'Dealers y venta de vehículos', title: 'CRM para dealers, depuración y expediente de financiamiento', desc: 'Captamos y depuramos interesados (compra, venta o parte de pago), preparamos el expediente para la entidad de financiamiento que elijas, agendamos test drive y llevamos inventario vivo.', simHref: '#sim-dealer', simLabel: 'Ver simulador Dealer', pageHref: '/captador-clientes-dealers-vehiculos-rd/', pageLabel: 'Ver página Captador para Dealers' },
     restaurante: { label: 'Restaurantes y entregas', title: 'Agente de voz y pedidos por WhatsApp para restaurantes', desc: 'Atiende llamadas y mensajes de pedidos al instante, pasa la orden a cocina/despacho y permite pago en línea o en efectivo contra entrega.', simHref: '#metricas', simLabel: 'Ver caso real Restaurante', pageHref: '/automatizacion-restaurantes-pedidos-whatsapp/', pageLabel: 'Ver página Restaurantes' },
-    seo: { label: 'SEO + Posicionamiento en IA', title: 'Posicionamiento en Google y para inteligencias artificiales', desc: 'Estructuramos tu web para subir en Google y para que cuando alguien pregunte a una IA por tu servicio, encuentre y recomiende tu empresa.', simHref: '#sim-seo', simLabel: 'Ver simulador SEO' },
+    distribuidora: { label: 'Distribuidoras', title: 'Pedidos, cartera y despachos conectados para distribuidoras', desc: 'Conecta pedidos por WhatsApp, pantalla de despacho, alertas de stock mínimo y recordatorios de cobro sobre las herramientas que ya usa tu equipo. Sin casos instalados publicados todavía en este sector.', simHref: '#sim-whatsapp-despacho', simLabel: 'Ver simulador Despacho', pageHref: '/automatizacion-distribuidoras-rd/', pageLabel: 'Ver solución Distribuidoras' },
+    inmobiliaria: { label: 'Inmobiliarias', title: 'CRM y seguimiento ordenado de prospectos para inmobiliarias', desc: 'Capta consultas por WhatsApp o formularios, califica presupuesto y zona, asigna cada prospecto al asesor, agenda visitas y da seguimiento. Sin casos instalados publicados todavía en este sector.', simHref: '#sim-crm', simLabel: 'Ver simulador CRM', pageHref: '/automatizacion-inmobiliarias-rd/', pageLabel: 'Ver solución Inmobiliarias' },
+    taller: { label: 'Talleres y oficios', title: 'Solicitudes con foto y dirección, presupuestos y recordatorios', desc: 'Para mecánicos, electricistas, fontaneros y otros oficios: recoge la solicitud completa por WhatsApp, envía el presupuesto aprobado y recuerda mantenimientos. Sin casos instalados publicados todavía en este sector.', simHref: '#sim-chatbot-whatsapp', simLabel: 'Ver simulador Chatbot', pageHref: '/automatizacion-talleres-oficios-rd/', pageLabel: 'Ver solución Talleres y oficios' },
+    seo: { label: 'SEO + Posicionamiento en IA', title: 'Posicionamiento en Google y para inteligencias artificiales', desc: 'Estructuramos tu web para subir en Google y para que cuando alguien pregunte a una IA por tu servicio, encuentre y recomiende tu empresa.', simHref: '#sim-seo', simLabel: 'Ver simulador SEO', pageHref: '/automatizacion-de-procesos-rd/', pageLabel: 'Ver hub de servicios' },
     ialocal: { label: 'Nuestro laboratorio · IA local', title: 'Inteligencia artificial local sin pagar ChatGPT, OpenAI ni Claude', desc: 'Procesamos tus automatizaciones e IA dentro de nuestro laboratorio propio, manteniendo tus datos privados y bajo tu control sin APIs externas.', simHref: '#ia-local', simLabel: 'Ver simulador IA Local', pageHref: '/ia-para-negocios-locales/', pageLabel: 'Ver página IA Local', keywords: 'ia local laboratorio data center privacidad sin pagar chatgpt openai claude anthropic nube servidor' },
-    neuromarketing: { label: 'Neuromarketing en punto de venta', title: 'Estudio de comportamiento del cliente en tienda (cámaras y pasillos)', desc: 'Monitoreo de pasillos con cámaras para analizar en qué zonas pasan más tiempo los clientes, qué recorridos hacen y cuánto duran frente a cada exhibición de productos en supermercados y comercios de alto tráfico.', simHref: '#sim-neuromarketing', simLabel: 'Ver mapa de calor demo', keywords: 'supermercado supermercados camaras neuromarketing comportamiento del cliente pasillos estudio de mercado exhibicion retail tienda mapa de calor zonas trafico' }
+    neuromarketing: { label: 'Neuromarketing en punto de venta', title: 'Estudio de comportamiento del cliente en tienda (cámaras y pasillos)', desc: 'Monitoreo de pasillos con cámaras privadas para analizar en qué zonas pasan más tiempo los clientes, qué recorridos hacen y cuánto duran frente a cada exhibición de productos en supermercados y comercios de alto tráfico.', simHref: '#sim-neuromarketing', simLabel: 'Ver mapa de calor demo', pageHref: '/automatizacion-supermercados-retail-rd/', pageLabel: 'Ver solución Supermercados y retail', keywords: 'supermercado supermercados camaras neuromarketing comportamiento del cliente pasillos estudio de mercado exhibicion retail tienda mapa de calor zonas trafico' }
   };
   const solutionKeywords = {
     whatsapp: 'whatsapp chat mensajes pedidos despacho bot chatbot atencion cliente responder',
@@ -275,8 +278,11 @@ document.addEventListener('DOMContentLoaded', () => {
     crm: 'crm leads prospectos clientes seguimiento ventas embudo integracion sistemas excel correo',
     llamadas: 'llamadas telefono voz call center recepcion contestar agente de voz',
     marketplace: 'marketplace tienda online ecommerce pasarela de pago carrito ventas internet tarjeta',
-    dealer: 'dealer dealers vehiculos carros autos concesionario financiamiento bancos test drive parte de pago',
+    dealer: 'dealer dealers vehiculos carros autos concesionario financiamiento entidad expediente test drive parte de pago',
     restaurante: 'restaurante restaurantes comida delivery pedidos llamadas cocina efectivo contra entrega hoteleria',
+    distribuidora: 'distribuidora distribuidoras mayorista pedidos despacho cartera cobros facturas inventario almacen stock vendedores rutas',
+    inmobiliaria: 'inmobiliaria inmobiliarias corredor corredores bienes raices propiedades apartamentos casas solares alquiler venta visitas prospectos leads crm',
+    taller: 'taller talleres oficio oficios mecanico mecanicos electricista electricistas fontanero plomero tecnico mantenimiento presupuesto foto direccion reparacion',
     seo: 'seo google posicionamiento buscadores web visibilidad trafico organico inteligencias artificiales'
   };
   Object.keys(solutionKeywords).forEach((k) => { if (finderSolutions[k]) finderSolutions[k].keywords = solutionKeywords[k]; });
@@ -366,15 +372,15 @@ document.addEventListener('DOMContentLoaded', () => {
     if (simLink) { simLink.href = sol.simHref; simLink.textContent = sol.simLabel; }
     const pageLink = document.getElementById('finder-res-page');
     if (pageLink) { pageLink.href = sol.pageHref || '/automatizacion-de-procesos-rd/'; pageLink.textContent = sol.pageLabel || 'Ver guía de servicios'; }
-    const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero coordinar el levantamiento de todos los servicios que nos pueden ofrecer.`;
+    const waMsg = `Hola Automatiza RD, me interesa automatizar: ${sol.title}. Quiero agendar el diagnóstico gratis de 15 minutos.`;
     const waBtn = document.getElementById('finder-res-wa');
     if (waBtn) {
       waBtn.href = buildWaUrl(waMsg);
       waBtn.dataset.solution = key;
       waBtn.setAttribute('aria-label', `Quiero este por WhatsApp: ${sol.title}`);
     }
-    const mailSub = `Solicitud de levantamiento — ${sol.label} (Automatiza RD)`;
-    const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero coordinar el levantamiento de todos los servicios que le pueden ofrecer a mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
+    const mailSub = `Diagnóstico gratis 15 min — ${sol.label} (Automatiza RD)`;
+    const mailBody = `Hola Automatiza RD,\n\nMe interesa automatizar: ${sol.title}.\nQuiero agendar el diagnóstico gratis de 15 minutos para evaluar cómo aplicarlo en mi empresa.\n\nNombre:\nEmpresa:\nWhatsApp:`;
     const mailBtn = document.getElementById('finder-res-mail');
     if (mailBtn) mailBtn.href = `mailto:automatizardrd@gmail.com?subject=${encodeURIComponent(mailSub)}&body=${encodeURIComponent(mailBody)}`;
     if (announce && finderStatus) finderStatus.textContent = `Solución seleccionada: ${sol.title}.`;
@@ -396,7 +402,8 @@ document.addEventListener('DOMContentLoaded', () => {
     set('finder-res-title', 'No encontramos ese servicio exacto en la lista');
     set('finder-res-desc', `No encontramos ese servicio exacto para «${rawQuery}», escríbenos por WhatsApp o correo y lo evaluamos para ti.`);
     const simLink = document.getElementById('finder-res-sim'); if (simLink) { simLink.href = '#contacto'; simLink.textContent = 'Ir al formulario de contacto'; }
-    const pageLink = document.getElementById('finder-res-page'); if (pageLink) { pageLink.href = '/automatizacion-de-procesos-rd/'; pageLink.textContent = 'Explorar guía completa'; }
+    const pageLink = document.getElementById('finder-res-page'); if (pageLink) { pageLink.href = '/automatizacion-de-procesos-rd/'; pageLink.textContent = 'Explorar guía por situación'; }
+    if (finderStatus) finderStatus.textContent = `0 coincidencias exactas para «${rawQuery}». Mostrando opciones para evaluación personalizada.`;
     const waBtn = document.getElementById('finder-res-wa');
     if (waBtn) {
       waBtn.href = buildWaUrl(`Hola Automatiza RD, busqué «${rawQuery}» en su página y quiero que evaluemos si pueden automatizarlo o desarrollarlo para mi empresa.`);
@@ -412,17 +419,41 @@ document.addEventListener('DOMContentLoaded', () => {
     const tokens = q.split(/\s+/).filter(Boolean), matchedKeys = [];
     finderChips.forEach((chip) => {
       const key = chip.dataset.solution, sol = finderSolutions[key];
+      if (!sol) { chip.classList.add('is-hidden'); return; }
       const hay = norm(`${chip.textContent} ${sol.label} ${sol.title} ${sol.desc} ${sol.keywords || ''}`);
       const ok = tokens.every((tok) => hay.includes(tok));
       chip.classList.toggle('is-hidden', !ok);
       if (ok) matchedKeys.push(key);
     });
-    if (finderMatchCount) { finderMatchCount.classList.add('show'); finderMatchCount.textContent = matchedKeys.length ? `${matchedKeys.length} ${matchedKeys.length === 1 ? 'solución encontrada' : 'soluciones encontradas'} para «${raw.trim()}»` : `0 coincidencias exactas para «${raw.trim()}»`; }
+    if (finderMatchCount) { finderMatchCount.classList.add('show'); finderMatchCount.textContent = matchedKeys.length ? `${matchedKeys.length} ${matchedKeys.length === 1 ? 'solución encontrada' : 'soluciones encontradas'} para «${raw.trim()}»` : `0 coincidencias exactas para «${raw.trim()}». Escríbenos para evaluarlo o limpia la búsqueda.`; }
     if (matchedKeys.length > 0) selectFinderSolution(matchedKeys[0]);
     else { finderChips.forEach((c) => { c.classList.remove('active'); c.setAttribute('aria-pressed', 'false'); }); showNoMatchState(raw.trim()); }
   }
   finderSearch?.addEventListener('input', (e) => filterFinderByText(e.target.value));
-  finderClear?.addEventListener('click', () => { if (finderSearch) { finderSearch.value = ''; finderSearch.focus(); } filterFinderByText(''); });
+  finderSearch?.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && finderSearch.value) {
+      e.preventDefault();
+      finderSearch.value = '';
+      filterFinderByText('');
+      if (finderStatus) finderStatus.textContent = 'Búsqueda limpiada. Mostrando todas las soluciones.';
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      const target = document.getElementById('finder-res-page') || document.getElementById('finder-res-wa');
+      target?.focus();
+    }
+  });
+  finderClear?.addEventListener('click', () => { if (finderSearch) { finderSearch.value = ''; finderSearch.focus(); } filterFinderByText(''); if (finderStatus) finderStatus.textContent = 'Búsqueda limpiada. Mostrando todas las soluciones.'; });
+  finderChips.forEach((chip) => {
+    chip.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft' && e.key !== 'Home' && e.key !== 'End') return;
+      const visible = Array.from(finderChips).filter((c) => !c.classList.contains('is-hidden'));
+      const i = visible.indexOf(chip);
+      if (i === -1 || !visible.length) return;
+      e.preventDefault();
+      const next = e.key === 'Home' ? 0 : e.key === 'End' ? visible.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + visible.length) % visible.length;
+      visible[next].focus();
+    });
+  });
 
   const servicesGrid = document.getElementById('services-grid');
   const toggleServicesBtn = document.getElementById('btn-toggle-services');
@@ -663,7 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
   function renderDealer() {
     const rows = [1, 2, 3, 4, 5].map((n) => document.getElementById(`sim-dlr-${n}`)), bdg = document.getElementById('sim-dlr-badge');
     rows.forEach((r, i) => { setStepState(r, i < dealerStep ? 'done' : i === dealerStep ? 'active' : 'pending', 'highlight', 'success'); });
-    if (bdg) { bdg.textContent = ['Consulta por WhatsApp', 'Lead calificado', 'Depurado en CRM', 'Enviado a bancos', 'Test drive agendado'][dealerStep]; bdg.classList.toggle('ok', dealerStep === 4); }
+    if (bdg) { bdg.textContent = ['Consulta por WhatsApp', 'Lead calificado', 'Depurado en CRM', 'Expediente listo', 'Test drive agendado'][dealerStep]; bdg.classList.toggle('ok', dealerStep === 4); }
   }
   document.getElementById('btn-sim-dealer')?.addEventListener('click', () => { dealerStep = (dealerStep + 1) % 5; renderDealer(); });
   document.getElementById('btn-reset-dealer')?.addEventListener('click', () => { dealerStep = 0; renderDealer(); });

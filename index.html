@@ -41,7 +41,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="/styles.css?v=20261222-v1">
+  <link rel="stylesheet" href="/styles.css?v=20261223-m1">
   <link rel="stylesheet" href="/depth.css?v=20261219-s1">
   <link rel="stylesheet" href="/consola.css?v=20261220-s2">
 
@@ -55,7 +55,7 @@
         "url": "https://automatizard.com/",
         "name": "Automatiza RD",
         "inLanguage": "es-DO",
-        "description": "Sitio oficial de Automatiza RD con buscador interactivo de soluciones (12 chips y búsqueda por palabras clave), 12 simuladores interactivos en vivo (incluido mapa de calor de neuromarketing en supermercado con datos de demostración) y catálogo de 13 servicios con vista enfocada y opción Ver todos los servicios (13).",
+        "description": "Sitio oficial de Automatiza RD con buscador interactivo de soluciones (15 chips y búsqueda por palabras clave), 12 simuladores interactivos en vivo (incluido mapa de calor de neuromarketing en supermercado con datos de demostración) y catálogo de 13 servicios con vista enfocada y opción Ver todos los servicios (13).",
         "publisher": {
           "@id": "https://automatizard.com/#organization"
         }
@@ -160,7 +160,8 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Captura y seguimiento automático de leads"
+                "name": "Captura y seguimiento automático de leads",
+                "url": "https://automatizard.com/agentes-ia-ventas-calificacion-seguimiento-leads-rd/"
               }
             },
             {
@@ -175,7 +176,8 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Automatización de inventario y reabastecimiento"
+                "name": "Automatización de inventario y reabastecimiento",
+                "url": "https://automatizard.com/control-inventario-ia-rd/"
               }
             },
             {
@@ -198,14 +200,16 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Desarrollo de marketplace con pasarela de pago"
+                "name": "Desarrollo de marketplace con pasarela de pago y tiendas online",
+                "url": "https://automatizard.com/automatizacion-tiendas-online-rd/"
               }
             },
             {
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Revisión y puesta en producción: auditoría de proyectos hechos con IA"
+                "name": "Revisión y puesta en producción: auditoría de proyectos hechos con IA",
+                "url": "https://automatizard.com/auditoria-proyectos-hechos-con-ia-rd/"
               }
             },
             {
@@ -228,7 +232,8 @@
               "@type": "Offer",
               "itemOffered": {
                 "@type": "Service",
-                "name": "Estudio de comportamiento del cliente en tienda (neuromarketing con cámaras en pasillos para supermercados y retail)"
+                "name": "Estudio de comportamiento del cliente en tienda (neuromarketing con cámaras en pasillos para supermercados y retail)",
+                "url": "https://automatizard.com/automatizacion-supermercados-retail-rd/"
               }
             },
             {
@@ -244,6 +249,46 @@
                 "@type": "Service",
                 "name": "Inteligencia artificial local en laboratorio y data center propio",
                 "url": "https://automatizard.com/ia-para-negocios-locales/"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Agentes de voz y call center con IA para llamadas",
+                "url": "https://automatizard.com/agentes-de-voz-call-center-ia-rd/"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Cobranzas, CRM y WhatsApp integrados con IA local",
+                "url": "https://automatizard.com/cobranzas-crm-whatsapp-ia-local/"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Automatización para distribuidoras: pedidos, cartera y despachos",
+                "url": "https://automatizard.com/automatizacion-distribuidoras-rd/"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Automatización y CRM para inmobiliarias",
+                "url": "https://automatizard.com/automatizacion-inmobiliarias-rd/"
+              }
+            },
+            {
+              "@type": "Offer",
+              "itemOffered": {
+                "@type": "Service",
+                "name": "Automatización para talleres y oficios",
+                "url": "https://automatizard.com/automatizacion-talleres-oficios-rd/"
               }
             }
           ]
@@ -466,12 +511,14 @@
             </div>
           </div>
           <div class="finder-search-bar">
+            <label for="finder-search" class="sr-only">Buscar servicio o sector por palabra clave</label>
             <input
               id="finder-search"
               class="finder-search-input"
               type="search"
-              placeholder="Ej.: cobranzas, citas, WhatsApp"
-              aria-label="Buscar servicio por palabra clave"
+              placeholder="Ej.: distribuidora, inmobiliaria, taller, cobranzas o WhatsApp"
+              autocomplete="off"
+              aria-describedby="finder-match-count"
             >
             <button id="finder-search-clear" class="finder-search-clear" type="button" aria-label="Limpiar búsqueda">&times;</button>
           </div>
@@ -488,6 +535,9 @@
               <button type="button" class="finder-chip" data-solution="marketplace" aria-pressed="false" aria-controls="finder-result">Marketplace</button>
               <button type="button" class="finder-chip" data-solution="dealer" aria-pressed="false" aria-controls="finder-result">Dealer / Vehículos</button>
               <button type="button" class="finder-chip" data-solution="restaurante" aria-pressed="false" aria-controls="finder-result">Restaurante</button>
+              <button type="button" class="finder-chip" data-solution="distribuidora" aria-pressed="false" aria-controls="finder-result">Distribuidoras</button>
+              <button type="button" class="finder-chip" data-solution="inmobiliaria" aria-pressed="false" aria-controls="finder-result">Inmobiliarias</button>
+              <button type="button" class="finder-chip" data-solution="taller" aria-pressed="false" aria-controls="finder-result">Talleres y oficios</button>
               <button type="button" class="finder-chip" data-solution="neuromarketing" aria-pressed="false" aria-controls="finder-result">Supermercado / Cliente en tienda</button>
               <button type="button" class="finder-chip" data-solution="seo" aria-pressed="false" aria-controls="finder-result">SEO</button>
               <button type="button" class="finder-chip" data-solution="ialocal" aria-pressed="false" aria-controls="finder-result">IA Local</button>
@@ -502,7 +552,7 @@
             </div>
             <div class="finder-res-actions">
               <div class="finder-res-row">
-                <a id="finder-res-wa" class="btn-sim-cta" data-solution="whatsapp" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20me%20interesa%20automatizar%3A%20Agente%20de%20IA%20para%20WhatsApp%20y%20pedidos%20a%20despacho.%20Quiero%20coordinar%20el%20levantamiento%20de%20todos%20los%20servicios%20que%20nos%20pueden%20ofrecer.%20P%C3%A1gina%3A%20inicio" target="_blank" rel="noopener noreferrer" aria-label="Quiero este por WhatsApp: Agente de IA para WhatsApp y pedidos a despacho">Quiero este por WhatsApp &rarr;</a>
+                <a id="finder-res-wa" class="btn-sim-cta" data-solution="whatsapp" href="https://wa.me/18498028229?text=Hola%20Automatiza%20RD%2C%20me%20interesa%20automatizar%3A%20Agente%20de%20IA%20para%20WhatsApp%20y%20pedidos%20a%20despacho.%20Quiero%20agendar%20el%20diagn%C3%B3stico%20gratis%20de%2015%20minutos.%20P%C3%A1gina%3A%20inicio" target="_blank" rel="noopener noreferrer" aria-label="Quiero este por WhatsApp: Agente de IA para WhatsApp y pedidos a despacho">Quiero este por WhatsApp &rarr;</a>
                 <!--email_off--><a id="finder-res-mail" class="btn-sim-action" href="mailto:automatizardrd@gmail.com">Enviar por correo</a><!--/email_off-->
               </div>
               <div class="finder-res-links">
@@ -2041,7 +2091,7 @@
 
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" integrity="sha384-pEQB1h4Zmn9xhS6jotzltHSIQq6N0Oh3BXkCNOH5LKI81R2NRbb9efarAJYw9gTY" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" integrity="sha384-TgZ1GoXcDnrw/czNfaiSZSFV1zgIRv8aQOevBA8ppS4SkNONmzYfjARpXsDfdnUE" crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
-  <script src="/script.js?v=20261222-c1" defer></script>
+  <script src="/script.js?v=20261223-m1" defer></script>
   <script src="/depth.js?v=20261219-s1" defer></script>
   <script src="/consola.js?v=20261222-s1" defer></script>
 </body>

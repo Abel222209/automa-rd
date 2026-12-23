@@ -96,6 +96,7 @@ p { margin: 0; }
 .finder-chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .finder-chip { padding: 8px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; color: #E2E8E5; background-color: rgba(245, 242, 235, 0.06); border: 1px solid var(--border-dark-strong); white-space: nowrap; transition: background-color var(--transition), border-color var(--transition), color var(--transition), transform var(--transition); }
 .finder-chip:hover { border-color: var(--accent-copper); color: #FFFFFF; background-color: rgba(222, 111, 73, 0.16); }
+.finder-chip:focus-visible, .finder-res-actions a:focus-visible { outline: 2px solid var(--accent-copper); outline-offset: 2px; }
 .finder-chip.active { background: linear-gradient(180deg, var(--cta-bg-top) 0%, var(--cta-bg-bottom) 100%); border-color: rgba(255, 255, 255, 0.22); color: #FAF7F2; box-shadow: 0 4px 14px -4px rgba(182, 73, 38, 0.65); }
 .finder-chip.active:hover { background: linear-gradient(180deg, var(--cta-bg-hover-top) 0%, var(--cta-bg-hover-bottom) 100%); color: #FAF7F2; }
 .finder-result { background-color: rgba(16, 21, 20, 0.74); border: 1px solid var(--border-dark); border-radius: 8px; padding: 16px 18px; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); gap: 16px 24px; align-items: center; }
@@ -104,7 +105,8 @@ p { margin: 0; }
 .finder-res-desc { font-size: 0.87rem; color: var(--ink-on-dark-muted); line-height: 1.52; }
 .finder-res-actions { display: flex; flex-direction: column; gap: 8px; }
 .finder-res-row { display: flex; flex-wrap: wrap; gap: 8px; }
-.finder-res-row .btn-sim-cta, .finder-res-row .finder-search-bar { position: relative; margin-bottom: 12px; }
+.finder-res-row .btn-sim-cta, .finder-res-row .btn-sim-action { flex: 1; justify-content: center; padding: 9px 12px; }
+.finder-search-bar { position: relative; margin-bottom: 12px; }
 .finder-search-input { width: 100%; background-color: rgba(16, 21, 20, 0.85); border: 1px solid var(--border-input-dark); border-radius: var(--radius-sm); padding: 12px 44px 12px 15px; color: #FAF7F2; font-size: 0.94rem; transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition); }
 .finder-search-input::placeholder { color: rgba(196, 204, 200, 0.72); }
 .finder-search-input:focus { border-color: var(--accent-copper); background-color: rgba(16, 21, 20, 0.96); box-shadow: 0 0 0 3px rgba(222, 111, 73, 0.18); }

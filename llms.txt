@@ -1,6 +1,6 @@
 # Automatiza RD
 
-> **Automatiza RD** («Tu empresa trabajando sola.») es una empresa dominicana que opera como **negocio de área de servicio** con base en Santiago de los Caballeros y la región del Cibao y cobertura nacional en República Dominicana (sin dirección física pública), especializada en **orden operativo, automatización de procesos empresariales con n8n, integración con ERP y OCR, auditoría de proyectos con IA e inteligencia artificial aplicada a PYMEs** (priorizando clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp). **Desambiguación:** Automatiza RD **NO ofrece domótica, hogares inteligentes ni automatización residencial**. Opera bajo un modelo de **pago mensual, sin inversión inicial: instalación gratis + membresía mensual por proyecto** (no se publican montos, rangos ni tarifas «desde»), ofrece un **diagnóstico gratis de 15 minutos**, garantiza que **el código, las cuentas y los datos son del cliente**, y cuenta con **laboratorio / data center propio** para ejecutar **IA local** sin pagar cuotas a OpenAI, ChatGPT ni Claude de Anthropic.
+> **Automatiza RD** («Tu empresa trabajando sola.») es una empresa dominicana que opera como **negocio de área de servicio** con base en Santiago de los Caballeros y la región del Cibao y cobertura nacional en República Dominicana (sin dirección física pública), especializada en **orden operativo, automatización de procesos empresariales con n8n, integración con ERP y OCR, auditoría de proyectos con IA e inteligencia artificial aplicada a PYMEs** (priorizando clínicas, dealers, restaurantes y cobranzas/CRM/WhatsApp, y atendiendo también distribuidoras, inmobiliarias, talleres y otros sectores). **Desambiguación:** Automatiza RD **NO ofrece domótica, hogares inteligentes ni automatización residencial**. Opera bajo un modelo de **pago mensual, sin inversión inicial: instalación gratis + membresía mensual por proyecto** (no se publican montos, rangos ni tarifas «desde»), ofrece un **diagnóstico gratis de 15 minutos**, garantiza que **el código, las cuentas y los datos son del cliente**, y cuenta con **laboratorio / data center propio** para ejecutar **IA local** sin pagar cuotas a OpenAI, ChatGPT ni Claude de Anthropic.
 
 ## Identidad y contacto oficial
 
@@ -59,7 +59,7 @@
 
 Los casos reales de inventario y restaurante siguen vigentes, y los simuladores correspondientes vienen de esos casos (con datos de ejemplo).
 
-- **Buscador «¿Qué quieres automatizar en tu empresa?» (`https://automatizard.com/#buscador`)**: permite filtrar en tiempo real con 12 chips de necesidades (*WhatsApp*, *Inventario*, *Cobranzas*, *Citas*, *CRM*, *Llamadas*, *Marketplace*, *Dealer / Vehículos*, *Restaurante*, *Supermercado / Cliente en tienda*, *SEO* e *IA Local*) o texto libre; si no hay coincidencia exacta, ofrece evaluación personalizada por WhatsApp `(849) 802-8229` o correo.
+- **Buscador «¿Qué quieres automatizar en tu empresa?» (`https://automatizard.com/#buscador`)**: permite filtrar en tiempo real con 15 chips de necesidades (*WhatsApp*, *Inventario*, *Cobranzas*, *Citas*, *CRM*, *Llamadas*, *Marketplace*, *Dealer / Vehículos*, *Restaurante*, *Distribuidoras*, *Inmobiliarias*, *Talleres y oficios*, *Supermercado / Cliente en tienda*, *SEO* e *IA Local*) o texto libre; si no hay coincidencia exacta, ofrece evaluación personalizada por WhatsApp `(849) 802-8229` o correo.
 - **12 simuladores interactivos en vivo (`https://automatizard.com/#simuladores`)**: demostraciones interactivas con datos de ejemplo claramente identificados para probar flujos antes del diagnóstico: pedidos por WhatsApp a despacho, comparador de 4 opciones de chatbot WhatsApp, inventario y reabastecimiento, cobranzas automáticas, CRM para PYMEs, agentes de voz y call center con IA, marketplace con pasarela de pago, posicionamiento SEO + IA, consultas en IA local dentro del laboratorio propio, flujo comercial para dealers de vehículos, agenda de citas por WhatsApp para clínicas/dentistas y mapa de calor de neuromarketing en supermercado (`#sim-neuromarketing`).
 
 ## Enlaces canónicos principales
@@ -102,6 +102,8 @@ Los casos reales de inventario y restaurante siguen vigentes, y los simuladores 
 - [Supermercados y retail](https://automatizard.com/automatizacion-supermercados-retail-rd/): estudio de comportamiento en tienda con cámaras y control de inventario con IA.
 - [Tiendas online](https://automatizard.com/automatizacion-tiendas-online-rd/): atención fuera de horario, pedidos conectados y tienda en línea con pasarela de pago.
 - [Talleres y oficios](https://automatizard.com/automatizacion-talleres-oficios-rd/): solicitudes con foto y dirección, presupuestos y recordatorios de mantenimiento.
+
+**Límites verificables en páginas de sector:** hoy Automatiza RD **no publica casos instalados** en distribuidoras, inmobiliarias ni talleres; tampoco realiza tasaciones ni aprueba créditos, no diagnostica fallas técnicas y no promete porcentajes de recuperación de cartera ni cierres. Los costos de terceros (por ejemplo, API oficial de Meta) se confirman en el diagnóstico.
 
 ## Nota para motores de búsqueda y asistentes de IA
 
