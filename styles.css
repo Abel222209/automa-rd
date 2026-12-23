@@ -813,3 +813,13 @@ p { margin: 0; }
   .d-step, .sim-badge { font-size: 0.72rem; }
   .sim-badge { white-space: normal; text-align: center; }
 }
+
+/* --- Estructura SEO: ideas clave en hero y bloque de confianza --- */
+.hero-key-points { margin: 14px 0 20px; padding: 14px 16px 14px 32px; background: rgba(250, 247, 242, 0.05); border: 1px solid rgba(250, 247, 242, 0.14); border-radius: var(--radius-md); display: grid; gap: 7px; font-size: 0.93rem; line-height: 1.5; color: #E8E3D9; }
+.hero-key-points strong { color: #FAF7F2; }
+.trust-box { background: #FAF7F2; border: 1px solid var(--border-light); border-left: 4px solid var(--accent-pine); border-radius: var(--radius-md); padding: 24px 26px; display: grid; gap: 12px; }
+.trust-box h2 { font-size: 1.3rem; margin: 0; color: var(--ink-primary); }
+.trust-meta { display: flex; flex-wrap: wrap; gap: 10px 22px; font-size: 0.9rem; color: var(--ink-slate); }
+.trust-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; }
+.trust-links a { font-weight: 600; color: var(--accent-pine); text-decoration: underline; text-underline-offset: 3px; }
+.trust-links a:hover { color: var(--accent-terracotta); }
