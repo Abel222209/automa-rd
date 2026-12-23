@@ -1,5 +1,25 @@
 # Changelog — Automatiza RD
 
+## [2026-12-23] — Misión SEO estructura Reel (`837010c`) y sincronización `llms.txt` / `llms-full.txt` (`a6236ea`)
+
+> **Estado:** **desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-23`** (`837010c` a las `21:19:41Z` y `a6236ea` a las `21:45:32Z`; respaldos `pre-20261223-837010c.tgz` y `pre-20261223-a6236ea.tgz`; `DEPLOY_OK`; `python3 scripts/validate_site.py` → `30 páginas revisadas; 0 problemas`). Detalle completo en [docs/HANDOFF-2026-12-23.md](docs/HANDOFF-2026-12-23.md).
+
+### Cambios en `main` el 2026-12-23
+- **Línea base GSC (28 días):** `1` clic, `41` impresiones, posición media `16.5` (`automatizacion con ia para empresas` pos `18.4`, `agente ia atencion cliente` pos `12.5`, `automatizar whatsapp negocio` pos `15.7`, `chatbot whatsapp empresas republica dominicana` pos `21`).
+- **Commit `837010c` (SEO + estructura del Reel en 3 páginas + `styles.css` + `sitemap.xml`):**
+  - Aplicada estructura completa (título `<60` chars con consulta + beneficio + `(2026)`, H1 frase exacta, respuesta directa 40–60 palabras con datos reales, viñetas de ideas clave + oferta visible arriba, H2 en forma de pregunta, tablas comparativas numeradas, FAQPage de 6–7 preguntas y bloque de confianza final) en `index.html`, `automatizacion-de-procesos-rd/index.html` (equivalente real de `servicios.html`, que no existe) y `chatbot-whatsapp-empresas-rd/index.html`.
+  - Títulos nuevos: portada `Automatización con IA para empresas sin pago inicial (2026)`, hub `Automatizar WhatsApp negocio y agente IA: $0 inicio (2026)`, chatbot `Chatbot WhatsApp empresas RD: instalación $0 (2026)`.
+  - Añadidos `.hero-key-points` y `.trust-box` en `styles.css` (`?v=20261223-m2`) y `<lastmod>2026-12-23</lastmod>` en `sitemap.xml`.
+- **Commit `a6236ea` (`llms.txt` y `llms-full.txt`):**
+  - Añadidas las frases exactas (con y sin acentos), enlaces con los títulos nuevos (2026) a portada, hub de servicios y página chatbot, y oferta vigente (instalación gratis + membresía mensual, sin permanencia, IA local).
+- **Notas operativas registradas hoy:**
+  - Instagram propio de Automatiza RD ya no existe (se convirtió en `@solcariberd.do` de Sol Caribe); no referenciarlo como activo.
+  - Agente de voz **Pizza Getto** publicado en Firebase (`pizzeria-getto-demo`) con menú público de Uber Eats Padre Las Casas y número DIDLogic `849-941-8293` hacia Retell.
+
+### Verificación en producción y pendientes
+- **En vivo:** HTTP `200` verificado en `/`, `/automatizacion-de-procesos-rd/`, `/chatbot-whatsapp-empresas-rd/`, `/styles.css?v=20261223-m2`, `/sitemap.xml`, `/llms.txt` y `/llms-full.txt` con títulos, frases, enlaces y oferta correctos.
+- **Pendientes:** monitorear Search Console tras los cambios, reenviar `sitemap.xml` / ejecutar `scripts/indexnow.sh`, retirar referencias heredadas a Instagram en web/schema/`llms*.txt` cuando Abel lo indique, y dar seguimiento a los pendientes externos heredados en `docs/HANDOFF-2026-12-23.md`.
+
 ## [2026-12-21] — Fase 1 posicionamiento: desambiguación no-domótica, área de servicio SAB, schema/llms (`881aa98`, PR #40) y ajustes MCP
 
 > **Estado:** **PR #40 mergeado en `main`** (`881aa9828660d67bff15d7cd4d2f0b7a3f20191f`, `2026-12-21T22:56:03Z` / `18:56:03 -04:00` RD; CI `Validar sitio` `SUCCESS`: PR `50918844902`, `main` `50919604601`). **Desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-21T23:02:54Z`** (`19:02:54 -04:00` AST RD; respaldo `pre-20261221-881aa98.tgz`, `1.2M`; `DEPLOY_OK`; `CMP_OK_COUNT=10/10`; `.htaccess` y `.ftpquota` preservados).
