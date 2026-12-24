@@ -1,5 +1,14 @@
 # Changelog — Automatiza RD
 
+## [2026-12-21 a 2026-12-23] — Páginas por sector, veracidad y confirmaciones de Abel (PR #44, #45, #46)
+
+> **Estado:** los tres PR están en `main` y en producción. El **2026-12-24 01:32 UTC** (23-dic, 9:32 p. m. RD) los 49 archivos comparados del sitio coincidían con `main` (`1123ab8`). IndexNow enviado a las **01:33 UTC**: `HTTP 200`, 30 URLs.
+
+- **PR #44 (`e81fe78`):** índice `/sectores/` y 5 páginas (distribuidoras, inmobiliarias, supermercados y retail, tiendas online, talleres y oficios); correcciones móvil/desktop y SEO.
+- **PR #45 (`a254399`):** retiradas o reescritas las afirmaciones sin respaldo (resultados prometidos, barras de porcentajes, contador «100%»). IndexNow `HTTP 200` el 22-dic 01:52 UTC.
+- **PR #46 (`2ba26ea`):** confirmaciones de Abel (detalle en [docs/HANDOFF-2026-12-23.md](docs/HANDOFF-2026-12-23.md), sección 5).
+- **Sitemap:** reenviado en Google Search Console (Correcto, 30 páginas) y Bing Webmaster Tools (quedó en *Processing*) el 21-dic, antes de los cambios del 23-dic.
+
 ## [2026-12-23] — Misión SEO estructura Reel (`837010c`) y sincronización `llms.txt` / `llms-full.txt` (`a6236ea`)
 
 > **Estado:** **desplegado y verificado en producción (`https://automatizard.com/`)** el **`2026-12-23`** (`837010c` a las `21:19:41Z` y `a6236ea` a las `21:45:32Z`; respaldos `pre-20261223-837010c.tgz` y `pre-20261223-a6236ea.tgz`; `DEPLOY_OK`; `python3 scripts/validate_site.py` → `30 páginas revisadas; 0 problemas`). Detalle completo en [docs/HANDOFF-2026-12-23.md](docs/HANDOFF-2026-12-23.md).
@@ -18,7 +27,7 @@
 
 ### Verificación en producción y pendientes
 - **En vivo:** HTTP `200` verificado en `/`, `/automatizacion-de-procesos-rd/`, `/chatbot-whatsapp-empresas-rd/`, `/styles.css?v=20261223-m2`, `/sitemap.xml`, `/llms.txt` y `/llms-full.txt` con títulos, frases, enlaces y oferta correctos.
-- **Pendientes:** monitorear Search Console tras los cambios, reenviar `sitemap.xml` / ejecutar `scripts/indexnow.sh`, retirar referencias heredadas a Instagram en web/schema/`llms*.txt` cuando Abel lo indique, y dar seguimiento a los pendientes externos heredados en `docs/HANDOFF-2026-12-23.md`.
+- **Pendientes:** monitorear Search Console tras los cambios, reenviar `sitemap.xml` en GSC/Bing (`scripts/indexnow.sh` ya se ejecutó: `HTTP 200`, 24-dic 01:33 UTC), retirar referencias heredadas a Instagram en web/schema/`llms*.txt` cuando Abel lo indique, y dar seguimiento a los pendientes externos heredados en `docs/HANDOFF-2026-12-23.md`.
 
 ## [2026-12-21] — Fase 1 posicionamiento: desambiguación no-domótica, área de servicio SAB, schema/llms (`881aa98`, PR #40) y ajustes MCP
 
