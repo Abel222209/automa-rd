@@ -474,6 +474,19 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  // En móvil, la rejilla de sectores muestra 6 tarjetas hasta pulsar el botón (sin JS se ven todas).
+  const sectorsGrid = document.getElementById('sectors-grid');
+  const toggleSectorsBtn = document.getElementById('btn-toggle-sectors');
+  if (sectorsGrid && toggleSectorsBtn) {
+    sectorsGrid.classList.add('is-collapsible');
+    toggleSectorsBtn.addEventListener('click', () => {
+      const expanded = sectorsGrid.classList.toggle('show-all');
+      toggleSectorsBtn.setAttribute('aria-expanded', String(expanded));
+      toggleSectorsBtn.textContent = expanded ? 'Mostrar menos sectores' : 'Ver los 16 sectores';
+      if (typeof window.ScrollTrigger !== 'undefined') window.ScrollTrigger.refresh();
+    });
+  }
+
   const heatZonesData = {
     entrada: { name: 'Entrada y bienvenida', time: '0 min 35 s (demo)', level: 'Atención media', note: 'Zona de transición rápida donde el cliente orienta su recorrido inicial.' },
     pasillo: { name: 'Pasillo central', time: '2 min 40 s (demo)', level: 'Atención alta', note: 'Alto flujo de paso y paradas frecuentes frente a cabeceras de góndola.' },

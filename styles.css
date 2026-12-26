@@ -823,3 +823,15 @@ p { margin: 0; }
 .trust-links { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0; padding: 0; list-style: none; font-size: 0.9rem; }
 .trust-links a { font-weight: 600; color: var(--accent-pine); text-decoration: underline; text-underline-offset: 3px; }
 .trust-links a:hover { color: var(--accent-terracotta); }
+
+/* 2026-12-26: portada con el botón principal visible en la primera pantalla y sectores plegables en móvil */
+.hero-grid { align-items: start; }
+.hero-content .hero-actions { margin-bottom: 0; }
+.hero-content .hero-note { margin: 14px 0 0; }
+.hero-content .hero-key-points { margin: 22px 0 0; }
+.sectors-toggle-row { display: none; }
+@media (min-width: 1000px) { .hero-grid .sim-stage { margin-top: 48px; } }
+@media (max-width: 680px) {
+  .sectors-grid-15.is-collapsible:not(.show-all) .sector-card:nth-child(n+7):not(.sector-card-cta) { display: none; }
+  .sectors-grid-15.is-collapsible ~ .sectors-toggle-row { display: flex; justify-content: center; margin-top: 18px; }
+}

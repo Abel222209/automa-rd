@@ -176,6 +176,20 @@ for f in ['llms.txt', 'llms-full.txt']:
         if full_u not in txt: errs.append(f'{f}: falta URL {full_u}')
 cp = open('.cpanel.yml', encoding='utf-8').read()
 errs += [f'.cpanel.yml no copia {u.strip("/")}' for u in urls if u != '/' and u.strip('/') + '/index.html' not in cp]
+# Recursos y enlaces locales: que existan, que el ancla exista y que el despliegue los copie.
+for f in list(pages) + ['404.html', 'depth.js']:
+    t = open(f, encoding='utf-8').read()
+    for bad in ('instagram.com/', 'youtube.com/'):
+        if bad in t: errs.append(f'{f}: enlaza {bad} (Automatiza RD no tiene ese perfil)')
+    for ref in set(re.findall(r'(?:href|src)\s*=\s*["\'](/[^"\']*|#[^"\']+)["\']', t)):
+        path, _, frag = ref.partition('#')
+        path = path.split('?')[0]
+        if path.startswith('/cdn-cgi/'): continue
+        target = f if not path else (path.lstrip('/') + 'index.html' if path.endswith('/') else path.lstrip('/'))
+        if not os.path.isfile(target): errs.append(f'{f}: enlace local roto {ref}'); continue
+        if frag.startswith('sim-') and f"'{frag}'" in open('consola.js', encoding='utf-8').read(): continue  # lo resuelve consola.js
+        if frag and f'id="{frag}"' not in open(target, encoding='utf-8').read(): errs.append(f'{f}: ancla inexistente {ref}')
+        if target.startswith('assets/') and f'assets/*{os.path.splitext(target)[1]}' not in cp: errs.append(f'.cpanel.yml no copia {target}')
 print(f'{len(pages)} páginas revisadas; {len(errs)} problemas')
 for e in errs: print(' -', e)
 sys.exit(1 if errs else 0)

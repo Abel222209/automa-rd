@@ -1,5 +1,12 @@
 # Changelog — Automatiza RD
 
+## [2026-12-26] — SEO/GEO, diseño y rendimiento
+
+> **Estado:** en `main`, **pendiente de desplegar**. Despliegue, verificación y rollback en [docs/HANDOFF-2026-12-26.md](docs/HANDOFF-2026-12-26.md).
+
+- **PR #48 (`d007179`):** marca en la portada, FAQ citables, sin Instagram ni YouTube y 301 para URLs antiguas en 404.
+- **Lote 2:** botón principal visible al entrar, enlaces `/#sim-…` arreglados, sectores plegables en móvil, imagen de 420 KB a 12 KB y validador de enlaces locales.
+
 ## [2026-12-21 a 2026-12-23] — Páginas por sector, veracidad y confirmaciones de Abel (PR #44, #45, #46)
 
 > **Estado:** los tres PR están en `main` y en producción. El **2026-12-24 01:32 UTC** (23-dic, 9:32 p. m. RD) los 49 archivos comparados del sitio coincidían con `main` (`1123ab8`). IndexNow enviado a las **01:33 UTC**: `HTTP 200`, 30 URLs.

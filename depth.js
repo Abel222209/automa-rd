@@ -6,6 +6,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const ST = window.ScrollTrigger;
   const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!gsap || !ST || reduce) return;
+  // En pantallas estrechas esta capa es solo decorativa y retrasaba la respuesta al toque.
+  if (window.innerWidth < 760) return;
   gsap.registerPlugin(ST);
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
   const wide = () => window.innerWidth >= 760;
@@ -45,7 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (hero) {
     const wm = document.createElement('img');
     wm.className = 'depth-logo';
-    wm.src = '/assets/logo-automatiza-rd-verde-transparente.png?v=20261217-m15';
+    wm.src = '/assets/logo-automatiza-rd-marca-620.webp?v=20261226-d1';
     wm.alt = '';
     wm.setAttribute('aria-hidden', 'true');
     hero.insertBefore(wm, hero.firstChild);
