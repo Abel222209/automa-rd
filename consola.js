@@ -238,4 +238,8 @@
 
   select(root.getAttribute('data-default') || items[0].getAttribute('data-sim'), { silent: true });
   fromHash(false);
+  // Al llegar desde otra página (/#sim-crm) no existe un elemento con ese id: hay que llevar la vista a la consola.
+  if (LEGACY[(location.hash || '').replace('#', '')]) {
+    window.addEventListener('load', function () { root.scrollIntoView({ behavior: 'auto', block: 'start' }); });
+  }
 })();
