@@ -1,0 +1,11 @@
+# BEGIN automatiza-legacy-301
+# URLs antiguas que Search Console aún muestra y hoy responden 404.
+RedirectMatch 301 "^/sectores\.html$" "https://automatizard.com/sectores/"
+RedirectMatch 301 "^/servicios\.html$" "https://automatizard.com/automatizacion-de-procesos-rd/"
+RedirectMatch 301 "^/simuladores(\.html|/)?$" "https://automatizard.com/#simuladores"
+RedirectMatch 301 "^/sector-clinicas\.html$" "https://automatizard.com/citas-clinicas-dentistas-whatsapp/"
+RedirectMatch 301 "^/sector-inmobiliaria\.html$" "https://automatizard.com/automatizacion-inmobiliarias-rd/"
+RedirectMatch 301 "^/sector-restaurante\.html$" "https://automatizard.com/automatizacion-restaurantes-pedidos-whatsapp/"
+RedirectMatch 301 "^/sector-ventas\.html$" "https://automatizard.com/sistema-comercial-automatizado-agentes-ia-rd/"
+# sector-hotel.html, sector-seguros.html y /de/ no tienen página equivalente: se quedan en 404.
+# END automatiza-legacy-301
