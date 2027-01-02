@@ -1,0 +1,8 @@
+﻿Tipo de fila,Proceso,Tareas por día,Minutos promedio antes,Días laborables al mes,Horas mensuales antes,Minutos promedio después (incluye revisión),Horas mensuales después,Horas recuperables estimadas,Costo interno por hora RD$,Costo total mensual automatización RD$,Indicador de calidad,Responsable,Observaciones
+Ejemplo ilustrativo (no cliente),Solicitudes administrativas,60,3,22,66,1,22,44,,,Solicitudes correctamente registradas,,Sustituye valores; incluye excepciones y revisión
+Completar,Atención WhatsApp,,,,,,,,,,,,
+Completar,Citas y recordatorios,,,,,,,,,,,,
+Completar,Cobros,,,,,,,,,,,,
+Completar,Inventario,,,,,,,,,,,,
+Completar,Integración CRM / ERP,,,,,,,,,,,,
+Completar,Otro proceso,,,,,,,,,,,,
