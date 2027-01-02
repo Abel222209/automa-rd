@@ -76,7 +76,7 @@ Los casos reales de inventario y restaurante siguen vigentes, y los simuladores 
 - [Documentación completa para IA (llms-full.txt)](https://automatizard.com/llms-full.txt)
 
 ### Guías y páginas estratégicas GEO
-- [Automatización en Santiago y el Cibao (agencia en Santiago de los Caballeros)](https://automatizard.com/agencia-automatizacion-santiago/)
+- [Agencia de automatización en Santiago (agencia en Santiago de los Caballeros)](https://automatizard.com/agencia-automatizacion-santiago/)
 - [IA para negocios locales en República Dominicana](https://automatizard.com/ia-para-negocios-locales/)
 - [Automatización con n8n, integración con ERP y OCR](https://automatizard.com/automatizacion-n8n-erp-ocr/)
 - [Casos reales de automatización en República Dominicana](https://automatizard.com/casos-automatizacion-rd/)
