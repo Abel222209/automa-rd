@@ -70,6 +70,13 @@ for f in pages:
     if not t or not d: errs.append(f'{f}: falta title/description'); continue
     titles.setdefault(t[1], []).append(f); descs.setdefault(d[1], []).append(f)
     if len(t[1]) > 62: errs.append(f'{f}: title >62 ({len(t[1])})')
+    for meta_attr in ('property="og:title"', 'name="twitter:title"'):
+        mt = re.search(meta_attr + r' content="(.*?)"', s)
+        if not mt or mt[1] != t[1]:
+            errs.append(f'{f}: {meta_attr} no coincide con title')
+    if re.search(r'\(2026\)$', t[1]):
+        errs.append(f'{f}: title comercial con año vencido')
+
     if len(d[1]) > 165: errs.append(f'{f}: description >165 ({len(d[1])})')
     h = re.findall(r'<h1[^>]*>(.*?)</h1>', s, re.S)
     if len(h) != 1: errs.append(f'{f}: {len(h)} H1')
@@ -190,6 +197,34 @@ for f in list(pages) + ['404.html', 'depth.js']:
         if frag.startswith('sim-') and f"'{frag}'" in open('consola.js', encoding='utf-8').read(): continue  # lo resuelve consola.js
         if frag and f'id="{frag}"' not in open(target, encoding='utf-8').read(): errs.append(f'{f}: ancla inexistente {ref}')
         if target.startswith('assets/') and f'assets/*{os.path.splitext(target)[1]}' not in cp: errs.append(f'.cpanel.yml no copia {target}')
+# Las restricciones de robots no son control de acceso; cada grupo explícito debe aplicarlas.
+robot_text = open('robots.txt', encoding='utf-8').read()
+for group in re.split(r'\n\s*\n', robot_text):
+    if 'User-agent:' not in group:
+        continue
+    for path in ('/cgi-bin/', '/admin/', '/private/'):
+        if f'Disallow: {path}' not in group:
+            errs.append(f'robots.txt: grupo {group.splitlines()[0]} sin exclusión {path}')
+agency_text = open('agencia-automatizacion-ia-rd/index.html', encoding='utf-8').read()
+if re.search(r'perfiles oficiales[^<]{0,180}(?:Instagram|YouTube)', agency_text, re.I):
+    errs.append('agencia: anuncia perfiles propios de Instagram o YouTube inexistentes')
+# La matriz debe ser una plantilla sin datos de clientes, y el ejemplo ha de ser reproducible.
+import csv
+matrix_path = 'assets/matriz-diagnostico-automatizacion-rd.csv'
+with open(matrix_path, encoding='utf-8-sig', newline='') as csv_fp:
+    matrix_rows = list(csv.reader(csv_fp))
+if len(matrix_rows) < 3 or any(len(row) != len(matrix_rows[0]) for row in matrix_rows):
+    errs.append('matriz de diagnóstico: filas de longitud inconsistente')
+else:
+    example = matrix_rows[1]
+    try:
+        count, minutes_before, days, hours_before, minutes_after, hours_after, reclaimed = map(float, example[2:9])
+        if not example[0].startswith('Ejemplo ilustrativo') or abs(count*minutes_before*days/60-hours_before)>0.001 or abs(count*minutes_after*days/60-hours_after)>0.001 or abs(hours_before-hours_after-reclaimed)>0.001:
+            errs.append('matriz de diagnóstico: ejemplo no reproduce las horas publicadas')
+    except ValueError:
+        errs.append('matriz de diagnóstico: valores de ejemplo inválidos')
+    if any(cell.strip() for row in matrix_rows[2:] for cell in row[2:]):
+        errs.append('matriz de diagnóstico: filas plantilla contienen datos')
 print(f'{len(pages)} páginas revisadas; {len(errs)} problemas')
 for e in errs: print(' -', e)
 sys.exit(1 if errs else 0)

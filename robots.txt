@@ -4,50 +4,74 @@
 User-agent: Googlebot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Applebot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: DuckDuckBot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Slurp
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: GPTBot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: ClaudeBot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Claude-SearchBot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /cgi-bin/
+Disallow: /admin/
+Disallow: /private/
 
 User-agent: *
 Allow: /
